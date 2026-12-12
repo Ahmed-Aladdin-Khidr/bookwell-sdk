@@ -23,6 +23,7 @@ jobs:
       - run: npm run generate
       - run: npm ci --prefix clients/typescript
       - run: npm run build --prefix clients/typescript
+      - run: npm run package:client
       - run: node --test test/*.test.mjs
       - name: Dart client verification
         working-directory: clients/dart

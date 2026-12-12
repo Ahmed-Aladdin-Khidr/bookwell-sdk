@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "validate": "node tools/validate.mjs",
-    "generate": "node tools/generate.mjs"
+    "generate": "node tools/generate.mjs",
+    "package:client": "node tools/package-client.mjs"
   },
   "devDependencies": {
     "@apidevtools/swagger-parser": "12.1.0",
@@ -19,6 +20,10 @@
     "./validators/profile-update": "./validators/profile-update.mjs",
     "./schemas/profile-update.json": "./schemas/profile-update.json",
     "./validators/clinic-create": "./validators/clinic-create.mjs",
-    "./schemas/clinic-create.json": "./schemas/clinic-create.json"
+    "./schemas/clinic-create.json": "./schemas/clinic-create.json",
+    "./client": {
+      "types": "./clients/typescript/types/index.d.ts",
+      "import": "./clients/typescript/bookwell-client.mjs"
+    }
   }
 }
