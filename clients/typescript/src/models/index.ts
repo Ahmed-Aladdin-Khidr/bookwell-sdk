@@ -45,6 +45,7 @@ export * from './PublicSlotPage';
 export * from './SlotCreate';
 export * from './StaffAppointment';
 export * from './StaffAppointmentPage';
+export * from './StaffClinicQueue';
 export * from './StaffInvitation';
 export * from './StaffMember';
 export * from './StaffPage';

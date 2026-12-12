@@ -49,3 +49,15 @@ test('consultation UI capability stays staff-only, optional and boolean without 
  assert.equal(validatePatient({...appointment,canManageConsultation:true}),false);
  assert.equal(validateStart({confirmStart:true,canManageConsultation:true}),false);
 });
+
+test('private live staff queue is bounded, typed and cannot become a public queue projection',async()=>{
+ const validateStaffQueue=(await import('../validators/staff-clinic-queue.mjs')).default;
+ const page={queue,arrivalRequests:1,appointments:[{...staff,canManageConsultation:true}],nextAfter:null};
+ assert.equal(validateStaffQueue(page),true);assert.equal(validateStaffQueue({...page,appointments:Array(51).fill(staff)}),false);
+ assert.equal(validateStaffQueue({...page,appointments:[{...staff,patient:{...staff.patient,medicalNotes:'PRIVATE'}}]}),false);
+ assert.equal(validateQueue({...queue,appointments:[staff]}),false);
+ const calls=[];const api=new QueueApi(new Configuration({basePath:'https://api.example.invalid/v1',accessToken:'synthetic-token',fetchApi:async(url,options)=>{calls.push({url,options});return Response.json(page);}}));
+ const result=await api.getStaffClinicQueue({clinicId:7,limit:20,after:'synthetic-cursor'});
+ assert.equal(result.appointments[0].canManageConsultation,true);assert.equal(calls[0].options.headers.Authorization,'Bearer synthetic-token');
+ assert.equal(new URL(calls[0].url).pathname,'/v1/clinics/7/queue');assert.equal(new URL(calls[0].url).searchParams.get('after'),'synthetic-cursor');
+});

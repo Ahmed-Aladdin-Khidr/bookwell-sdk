@@ -3214,6 +3214,43 @@ function MyAppointmentQueueToJSONTyped(value, ignoreDiscriminator = false) {
   };
 }
 
+// clients/typescript/src/models/StaffClinicQueue.ts
+function instanceOfStaffClinicQueue(value) {
+  if (!("queue" in value) || value["queue"] === void 0) return false;
+  if (!("arrivalRequests" in value) || value["arrivalRequests"] === void 0) return false;
+  if (!("appointments" in value) || value["appointments"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function StaffClinicQueueFromJSON(json) {
+  return StaffClinicQueueFromJSONTyped(json, false);
+}
+function StaffClinicQueueFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "queue": ClinicQueueFromJSON(json["queue"]),
+    "arrivalRequests": json["arrivalRequests"],
+    "appointments": json["appointments"].map(StaffAppointmentFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function StaffClinicQueueToJSON(json) {
+  return StaffClinicQueueToJSONTyped(json, false);
+}
+function StaffClinicQueueToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "queue": ClinicQueueToJSON(value["queue"]),
+    "arrivalRequests": value["arrivalRequests"],
+    "appointments": value["appointments"].map(StaffAppointmentToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
 // clients/typescript/src/apis/QueueApi.ts
 var QueueApi = class extends BaseAPI {
   /**
@@ -3293,6 +3330,55 @@ var QueueApi = class extends BaseAPI {
    */
   async getPublicClinicQueue(requestParameters, initOverrides) {
     const response = await this.getPublicClinicQueueRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getStaffClinicQueue without sending the request
+   */
+  async getStaffClinicQueueRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling getStaffClinicQueue().'
+      );
+    }
+    const queryParameters = {};
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/queue`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Private live physical presence view. Current clinic owners/receptionists see current-day arrival requests awaiting reception, checked-in patients and every ongoing consultation, including overnight sessions; other practitioners see only their assigned patients. Counts are clinic-wide. Each page\'s counts and contact rows share one database snapshot; live role/identity revocation discards the response. Owner withdrawal/platform pause does not remove existing staff care access. In-consultation rows sort first, then checked-in patients, then unconfirmed arrival requests. Within each group use first check-in/arrival-request timestamp (known start/scheduled time only as a legacy ordering fallback), then appointment ID. No historical timestamp is fabricated. The continuation is opaque and private; never put it in browser navigation or analytics.
+   */
+  async getStaffClinicQueueRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getStaffClinicQueueRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => StaffClinicQueueFromJSON(jsonValue));
+  }
+  /**
+   * Private live physical presence view. Current clinic owners/receptionists see current-day arrival requests awaiting reception, checked-in patients and every ongoing consultation, including overnight sessions; other practitioners see only their assigned patients. Counts are clinic-wide. Each page\'s counts and contact rows share one database snapshot; live role/identity revocation discards the response. Owner withdrawal/platform pause does not remove existing staff care access. In-consultation rows sort first, then checked-in patients, then unconfirmed arrival requests. Within each group use first check-in/arrival-request timestamp (known start/scheduled time only as a legacy ordering fallback), then appointment ID. No historical timestamp is fabricated. The continuation is opaque and private; never put it in browser navigation or analytics.
+   */
+  async getStaffClinicQueue(requestParameters, initOverrides) {
+    const response = await this.getStaffClinicQueueRaw(requestParameters, initOverrides);
     return await response.value();
   }
 };
@@ -4470,6 +4556,10 @@ export {
   StaffAppointmentPageToJSONTyped,
   StaffAppointmentToJSON,
   StaffAppointmentToJSONTyped,
+  StaffClinicQueueFromJSON,
+  StaffClinicQueueFromJSONTyped,
+  StaffClinicQueueToJSON,
+  StaffClinicQueueToJSONTyped,
   StaffInvitationFromJSON,
   StaffInvitationFromJSONTyped,
   StaffInvitationRoleEnum,
@@ -4557,6 +4647,7 @@ export {
   instanceOfSlotCreate,
   instanceOfStaffAppointment,
   instanceOfStaffAppointmentPage,
+  instanceOfStaffClinicQueue,
   instanceOfStaffInvitation,
   instanceOfStaffMember,
   instanceOfStaffPage,
