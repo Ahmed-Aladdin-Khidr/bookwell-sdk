@@ -1,12 +1,12 @@
 # Bookwell API contract and clients
 
-Versioned OpenAPI is the shared source for the independent Node-compatible backend, React and native Flutter clients. Initial scope is health, accounts and clinic creation; this is not the complete clinic API yet.
+Versioned OpenAPI is the shared source for the independent Node-compatible backend, React and native Flutter clients. Current scope includes accounts, private clinic workspaces, staff invitations, public clinic listings and appointment availability; booking, queue and consultation workflows remain incomplete.
 
 `npm ci && npm run validate` validates the YAML and authenticated operation identities. TypeScript Fetch and Dart Dio clients are generated with OpenAPI Generator7.28.0. Run `npm run generate`; CI builds both clients and rejects generated-source drift. Generated clients are published as reviewed Git source. Consumers pin a reviewed tag/commit; never follow an unpinned default branch during release builds.
 
 Feature modules own their UI and workflow state. Flutter uses Riverpod generation for typed asynchronous providers and explicit notifiers for mutation workflows. The contract describes network data; it does not invent booking, admission or deletion state machines. Generated files are not hand-edited. CI must regenerate and fail on drift before client publication.
 
-The production server URL is planned, not deployed. Existing WordPress records require a verified migration before backend cutover.
+The independent API is deployed at https://api.booking.aladdinpop.com/v1 on a free Cloudflare Worker with dedicated D1 storage. Account writes remain disabled until identity and WordPress-record migration acceptance. A contract addition does not by itself deploy or activate a feature.
 
 The three Dart templates are overrides of OpenAPI Generator7.28.0: the pubspec targets the pinned Dart3.12 SDK and compatible copy-with tooling; the API template suppresses only generator-produced unused imports, removing redundant per-import ignores. Generated API files are never edited directly. Client contract tests cover typed Arabic account round trips, unknown role rejection, bearer propagation and authorization errors. Generated Dart serializer files and dependency locks are committed for reproducible Git consumption.
 
@@ -27,3 +27,9 @@ English/Arabic fields, bounded specialty/location filters and12-item default pag
 Discovery analytics vocabulary (contract0.5): directory, public-profile publication and team/invitation actions use fixed categories. Events cannot include clinic IDs/slugs, invitation tokens, specialty/filter values or contact information. The API collector must deploy this schema before clients emit the new categories. Public browsing never creates a Firebase guest identity.
 
 Contract version updates have one source: edit `info.version` in `spec/openapi.yaml` and run `npm run generate`. The generator synchronizes root package/lock and TS/Dart generator metadata before generating clients. It never changes unrelated dependency versions. Run `npm run verify:clients` and review generated drift before publishing a focused PR.
+
+## Appointment availability (0.6)
+
+Owners and practitioners can create explicitly labelled clinic/video slots. Owners may assign current practitioners; other practitioners manage only their own slots, while receptionists can inspect clinic availability. Public browsing lists upcoming open slots only for published clinics, with separate projections excluding staff account IDs, patient fields and booking records. Every instant is an exact UTC epoch millisecond number; clients display it in the clinic timezone. Bounded chronological cursor pagination supports mobile loading.
+
+Creation needs explicit consent, a stable idempotency key and a5–180minute duration in5minute steps. Server rules additionally enforce the90day horizon, active clinic membership, cross-clinic practitioner overlap protection and atomic authorization in writes. Cancelling a booked slot conflicts; patient booking/cancellation is a separate feature. Shared structural validators cannot establish those storage/state guarantees. New availability analytics categories must be deployed to the collector before client instrumentation is enabled.

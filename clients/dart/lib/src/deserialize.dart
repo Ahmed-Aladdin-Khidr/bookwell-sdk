@@ -14,9 +14,14 @@ import 'package:bookwell_sdk/src/model/invitation_create.dart';
 import 'package:bookwell_sdk/src/model/invitation_created.dart';
 import 'package:bookwell_sdk/src/model/invitation_preview.dart';
 import 'package:bookwell_sdk/src/model/invitations_page.dart';
+import 'package:bookwell_sdk/src/model/managed_slot.dart';
+import 'package:bookwell_sdk/src/model/managed_slot_page.dart';
 import 'package:bookwell_sdk/src/model/profile_update.dart';
 import 'package:bookwell_sdk/src/model/public_clinic.dart';
 import 'package:bookwell_sdk/src/model/public_clinic_summary.dart';
+import 'package:bookwell_sdk/src/model/public_slot.dart';
+import 'package:bookwell_sdk/src/model/public_slot_page.dart';
+import 'package:bookwell_sdk/src/model/slot_create.dart';
 import 'package:bookwell_sdk/src/model/staff_invitation.dart';
 import 'package:bookwell_sdk/src/model/staff_member.dart';
 import 'package:bookwell_sdk/src/model/staff_page.dart';
@@ -74,12 +79,22 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return InvitationPreview.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'InvitationsPage':
           return InvitationsPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ManagedSlot':
+          return ManagedSlot.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ManagedSlotPage':
+          return ManagedSlotPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProfileUpdate':
           return ProfileUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicClinic':
           return PublicClinic.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicClinicSummary':
           return PublicClinicSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicSlot':
+          return PublicSlot.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicSlotPage':
+          return PublicSlotPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SlotCreate':
+          return SlotCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffInvitation':
           return StaffInvitation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffMember':
