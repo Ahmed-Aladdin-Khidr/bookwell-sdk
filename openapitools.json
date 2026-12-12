@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+  "spaces": 2,
+  "generator-cli": {
+    "version": "7.28.0",
+    "generators": {
+      "typescript": {
+        "generatorName": "typescript-fetch",
+        "inputSpec": "spec/openapi.yaml",
+        "output": "clients/typescript",
+        "additionalProperties": {
+          "npmName": "@aladdin/bookwell-client",
+          "npmVersion": "0.1.0",
+          "supportsES6": true,
+          "hideGenerationTimestamp": true,
+          "gitUserId": "Ahmed-Aladdin-Khidr",
+          "gitRepoId": "bookwell-sdk"
+        },
+        "globalProperty": {
+          "apiTests": "false",
+          "modelTests": "false"
+        }
+      },
+      "dart": {
+        "generatorName": "dart-dio",
+        "inputSpec": "spec/openapi.yaml",
+        "output": "clients/dart",
+        "additionalProperties": {
+          "pubName": "bookwell_sdk",
+          "pubVersion": "0.1.0",
+          "serializationLibrary": "json_serializable",
+          "hideGenerationTimestamp": true,
+          "gitUserId": "Ahmed-Aladdin-Khidr",
+          "gitRepoId": "bookwell-sdk",
+          "pubHomepage": "https://github.com/Ahmed-Aladdin-Khidr/bookwell-sdk"
+        },
+        "templateDir": "tools/templates/dart-dio",
+        "globalProperty": {
+          "apiTests": "false",
+          "modelTests": "false"
+        }
+      }
+    }
+  }
+}
