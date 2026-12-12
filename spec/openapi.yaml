@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.7.0
+  version: 0.7.1
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
     Reception check-in, live queue and consultation operations follow in their own feature PRs.
@@ -478,6 +478,33 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/PatientAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /directory/{slug}/availability/{slotId}:
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema: {type: string, pattern: '^clinic-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'}
+      - name: slotId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    get:
+      operationId: getPublicSlot
+      tags: [Availability]
+      security: []
+      description: >-
+        Retrieve one current upcoming open slot from its published clinic, including times selected
+        from later availability pages. Allows confirmation after sign-in without trusting labels or
+        timestamps from a URL or scanning arbitrary pages. Same publication/current-practitioner
+        and90day rules as public listing; booked, withdrawn, past, mismatched and private slots
+        are not found. No patient, booking, account or private staff fields are exposed.
+      responses:
+        '200':
+          description: Deliberately public slot projection, without creating a Firebase guest identity.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PublicSlot'}
         default: {$ref: '#/components/responses/ApiError'}
 components:
   parameters:

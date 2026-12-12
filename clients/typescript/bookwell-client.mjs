@@ -1651,6 +1651,49 @@ var AvailabilityApi = class extends BaseAPI {
     return await response.value();
   }
   /**
+   * Creates request options for getPublicSlot without sending the request
+   */
+  async getPublicSlotRequestOpts(requestParameters) {
+    if (requestParameters["slug"] == null) {
+      throw new RequiredError(
+        "slug",
+        'Required parameter "slug" was null or undefined when calling getPublicSlot().'
+      );
+    }
+    if (requestParameters["slotId"] == null) {
+      throw new RequiredError(
+        "slotId",
+        'Required parameter "slotId" was null or undefined when calling getPublicSlot().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    let urlPath = `/directory/{slug}/availability/{slotId}`;
+    urlPath = urlPath.replace("{slug}", encodeURIComponent(String(requestParameters["slug"])));
+    urlPath = urlPath.replace("{slotId}", encodeURIComponent(String(requestParameters["slotId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Retrieve one current upcoming open slot from its published clinic, including times selected from later availability pages. Allows confirmation after sign-in without trusting labels or timestamps from a URL or scanning arbitrary pages. Same publication/current-practitioner and90day rules as public listing; booked, withdrawn, past, mismatched and private slots are not found. No patient, booking, account or private staff fields are exposed.
+   */
+  async getPublicSlotRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getPublicSlotRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PublicSlotFromJSON(jsonValue));
+  }
+  /**
+   * Retrieve one current upcoming open slot from its published clinic, including times selected from later availability pages. Allows confirmation after sign-in without trusting labels or timestamps from a URL or scanning arbitrary pages. Same publication/current-practitioner and90day rules as public listing; booked, withdrawn, past, mismatched and private slots are not found. No patient, booking, account or private staff fields are exposed.
+   */
+  async getPublicSlot(requestParameters, initOverrides) {
+    const response = await this.getPublicSlotRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
    * Creates request options for listManagedSlots without sending the request
    */
   async listManagedSlotsRequestOpts(requestParameters) {

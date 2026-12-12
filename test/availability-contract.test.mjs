@@ -31,3 +31,8 @@ test('generated slot mutations keep private clinic IDs in the authenticated rout
  await api.createSlot({clinicId:7,slotCreate:input});await api.cancelSlot({clinicId:7,slotId:id});
  assert.equal(calls[0].url,'https://api.example.invalid/v1/clinics/7/slots');assert.equal(calls[0].options.headers.Authorization,'Bearer synthetic-token');assert.deepEqual(JSON.parse(calls[0].options.body),input);assert.equal(calls[1].options.method,'DELETE');assert.equal(calls[1].options.body,undefined);
 });
+
+test('generated exact public slot lookup never reads a bearer token or requires page scanning',async()=>{
+ let reads=0,sent;const api=new AvailabilityApi(new Configuration({basePath:'https://api.example.invalid/v1',accessToken:async()=>{reads++;return 'private';},fetchApi:async(url,options)=>{sent={url,options};return Response.json(slot);}}));
+ const result=await api.getPublicSlot({slug:'clinic-'+id,slotId:id});assert.equal(result.id,id);assert.equal(reads,0);assert.equal(sent.options.headers.Authorization,undefined);assert.equal(sent.url,'https://api.example.invalid/v1/directory/clinic-'+id+'/availability/'+id);
+});
