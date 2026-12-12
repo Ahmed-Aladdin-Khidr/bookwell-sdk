@@ -304,7 +304,15 @@ appointment(r'appointment'),
 @JsonValue(r'video')
 video(r'video'),
 @JsonValue(r'downloads')
-downloads(r'downloads');
+downloads(r'downloads'),
+@JsonValue(r'clinic_directory')
+clinicDirectory(r'clinic_directory'),
+@JsonValue(r'clinic_publication')
+clinicPublication(r'clinic_publication'),
+@JsonValue(r'staff_team')
+staffTeam(r'staff_team'),
+@JsonValue(r'staff_join')
+staffJoin(r'staff_join');
 
 const UsageEventScreenEnum(this.value);
 
@@ -472,7 +480,27 @@ downloadAndroid(r'download_android'),
 @JsonValue(r'install_pwa')
 installPwa(r'install_pwa'),
 @JsonValue(r'tutorial')
-tutorial(r'tutorial');
+tutorial(r'tutorial'),
+@JsonValue(r'browse_clinics')
+browseClinics(r'browse_clinics'),
+@JsonValue(r'filter_clinics')
+filterClinics(r'filter_clinics'),
+@JsonValue(r'view_clinic')
+viewClinic(r'view_clinic'),
+@JsonValue(r'load_more_clinics')
+loadMoreClinics(r'load_more_clinics'),
+@JsonValue(r'publish_clinic')
+publishClinic(r'publish_clinic'),
+@JsonValue(r'withdraw_clinic')
+withdrawClinic(r'withdraw_clinic'),
+@JsonValue(r'save_private_profile')
+savePrivateProfile(r'save_private_profile'),
+@JsonValue(r'revoke_invite')
+revokeInvite(r'revoke_invite'),
+@JsonValue(r'remove_staff')
+removeStaff(r'remove_staff'),
+@JsonValue(r'review_invite')
+reviewInvite(r'review_invite');
 
 const UsageEventActionEnum(this.value);
 
