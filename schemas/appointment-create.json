@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slotId",
+    "confirmClinicAccess",
+    "requestId"
+  ],
+  "properties": {
+    "slotId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "confirmClinicAccess": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    }
+  }
+}

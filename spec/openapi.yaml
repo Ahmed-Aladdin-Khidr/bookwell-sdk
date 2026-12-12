@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.6.0
+  version: 0.7.0
   description: >-
-    Account, clinic workspace and appointment availability contract for the independent backend.
-    Appointment, queue and consultation operations will be added in their feature PRs.
+    Account, clinic workspace, availability and patient booking contract for the independent backend.
+    Reception check-in, live queue and consultation operations follow in their own feature PRs.
     Firebase authenticates users; server membership grants clinic permissions.
 servers:
   - url: https://api.booking.aladdinpop.com/v1
@@ -17,6 +17,7 @@ tags:
   - name: Clinics
   - name: Staff
   - name: Directory
+  - name: Appointments
   - name: Availability
   - name: Analytics
 paths:
@@ -399,6 +400,85 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/ManagedSlot'}
         default: {$ref: '#/components/responses/ApiError'}
+  /appointments:
+    post:
+      operationId: bookAppointment
+      tags: [Appointments]
+      description: >-
+        A verified account books one upcoming open slot from a published clinic, with explicit
+        consent to share its profile/contact details with that clinic team. The patient identity,
+        clinic, clinician, public clinic contact snapshot and exact instants are derived by the server.
+        Never submit a patient/account ID, role, status or replacement contact fields. The write
+        atomically claims the slot, rejects overlapping active patient appointments across clinics
+        and adds patient membership only if no membership exists, without changing staff roles.
+        A matching patient/requestId retry returns the original appointment in its current state;
+        changed input conflicts and a cancelled intent is never silently reopened. Booking creates
+        scheduled status; it does not confirm physical arrival or send a booking email.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AppointmentCreate'}
+      responses:
+        '201':
+          description: Created appointment or matching idempotent replay, visible only to its patient.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PatientAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /me/appointments:
+    get:
+      operationId: listMyAppointments
+      tags: [Appointments]
+      description: >-
+        Only appointments owned by the verified account, including cancelled/history records.
+        Chronological pages use startsAt/id; refresh from the first page to reconcile later state
+        changes. Other patients, private staff contacts and internal clinic labels are excluded.
+      parameters:
+        - {$ref: '#/components/parameters/SlotAfter'}
+        - {$ref: '#/components/parameters/SlotLimit'}
+      responses:
+        '200':
+          description: Bounded patient-owned appointment page.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PatientAppointmentPage'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /me/appointments/{appointmentId}:
+    parameters:
+      - name: appointmentId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    get:
+      operationId: getMyAppointment
+      tags: [Appointments]
+      description: >-
+        Patient ownership is checked on the server; an unrelated appointment is not found.
+        Withdrawing public discovery never erases an existing patient's private appointment.
+      responses:
+        '200':
+          description: The patient's appointment and deliberate public clinic contact snapshot.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PatientAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
+    delete:
+      operationId: cancelMyAppointment
+      tags: [Appointments]
+      description: >-
+        A patient may cancel their own scheduled or checked-in appointment, never another patient's
+        record or an in-progress/completed consultation. Repeated cancellation is idempotent.
+        State and ownership are rechecked inside the write. Only a still-future slot assigned to
+        a current non-revoked practitioner can reopen; otherwise it is withdrawn. Records remain
+        durable. Staff cancellation, arrival confirmation and handover are separate operations.
+      responses:
+        '200':
+          description: Cancelled patient-owned appointment.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PatientAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
 components:
   parameters:
     SlotFrom:
@@ -437,6 +517,65 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/ApiError'}
   schemas:
+    AppointmentCreate:
+      type: object
+      additionalProperties: false
+      required: [slotId, confirmClinicAccess, requestId]
+      properties:
+        slotId: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+        confirmClinicAccess: {type: boolean, enum: [true]}
+        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
+    AppointmentClinic:
+      type: object
+      additionalProperties: false
+      description: Deliberate public contact/location snapshot at booking, never the private workspace/account profile.
+      required: [clinicId, slug, name, nameAr, location, locationAr, publicPhone, publicEmail, timezone]
+      properties:
+        clinicId: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        slug: {type: string, pattern: '^clinic-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'}
+        name: {type: string, minLength: 2, maxLength: 100}
+        nameAr: {type: string, maxLength: 100}
+        location: {type: string, minLength: 2, maxLength: 160}
+        locationAr: {type: string, maxLength: 160}
+        publicPhone: {type: string, maxLength: 30, pattern: '^[0-9+() .-]*$'}
+        publicEmail: {type: string, maxLength: 254, pattern: '^(?:$|[^\s@]+@[^\s@]+\.[^\s@]+)$'}
+        timezone: {type: string, minLength: 1, maxLength: 100}
+    AppointmentPractitioner:
+      type: object
+      additionalProperties: false
+      required: [publicName, publicNameAr]
+      properties:
+        publicName: {type: string, minLength: 2, maxLength: 100}
+        publicNameAr: {type: string, maxLength: 100}
+    PatientAppointment:
+      type: object
+      additionalProperties: false
+      required: [id, slotId, clinic, practitioner, startsAt, endsAt, kind, status, practitionerAvailable]
+      properties:
+        id: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+        slotId: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+        clinic: {$ref: '#/components/schemas/AppointmentClinic'}
+        practitioner: {$ref: '#/components/schemas/AppointmentPractitioner'}
+        startsAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        endsAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        kind: {type: string, enum: [clinic, video]}
+        status:
+          type: string
+          description: Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.
+          enum: [scheduled, checked_in, in_consultation, completed, cancelled, no_show]
+        practitionerAvailable:
+          type: boolean
+          description: Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared.
+    PatientAppointmentPage:
+      type: object
+      additionalProperties: false
+      required: [appointments, nextAfter]
+      properties:
+        appointments:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/PatientAppointment'}
+        nextAfter: {type: string, nullable: true, maxLength: 128, pattern: '^[A-Za-z0-9_-]+$'}
     SlotCreate:
       type: object
       additionalProperties: false

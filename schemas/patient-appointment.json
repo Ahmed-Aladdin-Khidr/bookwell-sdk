@@ -1,0 +1,140 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slotId",
+    "clinic",
+    "practitioner",
+    "startsAt",
+    "endsAt",
+    "kind",
+    "status",
+    "practitionerAvailable"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "slotId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "clinic": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Deliberate public contact/location snapshot at booking, never the private workspace/account profile.",
+      "required": [
+        "clinicId",
+        "slug",
+        "name",
+        "nameAr",
+        "location",
+        "locationAr",
+        "publicPhone",
+        "publicEmail",
+        "timezone"
+      ],
+      "properties": {
+        "clinicId": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^clinic-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nameAr": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "locationAr": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "publicPhone": {
+          "type": "string",
+          "maxLength": 30,
+          "pattern": "^[0-9+() .-]*$"
+        },
+        "publicEmail": {
+          "type": "string",
+          "maxLength": 254,
+          "pattern": "^(?:$|[^\\s@]+@[^\\s@]+\\.[^\\s@]+)$"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "practitioner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publicName",
+        "publicNameAr"
+      ],
+      "properties": {
+        "publicName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "publicNameAr": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "startsAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "endsAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "clinic",
+        "video"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "description": "Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.",
+      "enum": [
+        "scheduled",
+        "checked_in",
+        "in_consultation",
+        "completed",
+        "cancelled",
+        "no_show"
+      ]
+    },
+    "practitionerAvailable": {
+      "type": "boolean",
+      "description": "Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared."
+    }
+  }
+}
