@@ -6,6 +6,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 |------------- | ------------- | -------------|
 | [**cancelSlot**](AvailabilityApi.md#cancelslot) | **DELETE** /clinics/{clinicId}/slots/{slotId} |  |
 | [**createSlot**](AvailabilityApi.md#createslot) | **POST** /clinics/{clinicId}/slots |  |
+| [**getPublicSlot**](AvailabilityApi.md#getpublicslot) | **GET** /directory/{slug}/availability/{slotId} |  |
 | [**listManagedSlots**](AvailabilityApi.md#listmanagedslots) | **GET** /clinics/{clinicId}/slots |  |
 | [**listPublicSlots**](AvailabilityApi.md#listpublicslots) | **GET** /directory/{slug}/availability |  |
 
@@ -156,6 +157,77 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Created slot or matching idempotent replay. |  -  |
+| **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getPublicSlot
+
+> PublicSlot getPublicSlot(slug, slotId)
+
+
+
+Retrieve one current upcoming open slot from its published clinic, including times selected from later availability pages. Allows confirmation after sign-in without trusting labels or timestamps from a URL or scanning arbitrary pages. Same publication/current-practitioner and90day rules as public listing; booked, withdrawn, past, mismatched and private slots are not found. No patient, booking, account or private staff fields are exposed.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AvailabilityApi,
+} from '@aladdin/bookwell-client';
+import type { GetPublicSlotRequest } from '@aladdin/bookwell-client';
+
+async function example() {
+  console.log("🚀 Testing @aladdin/bookwell-client SDK...");
+  const api = new AvailabilityApi();
+
+  const body = {
+    // string
+    slug: slug_example,
+    // string
+    slotId: slotId_example,
+  } satisfies GetPublicSlotRequest;
+
+  try {
+    const data = await api.getPublicSlot(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **slug** | `string` |  | [Defaults to `undefined`] |
+| **slotId** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**PublicSlot**](PublicSlot.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Deliberately public slot projection, without creating a Firebase guest identity. |  -  |
 | **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

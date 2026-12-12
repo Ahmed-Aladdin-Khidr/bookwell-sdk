@@ -11,6 +11,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**cancelSlot**](AvailabilityApi.md#cancelslot) | **DELETE** /clinics/{clinicId}/slots/{slotId} |
 [**createSlot**](AvailabilityApi.md#createslot) | **POST** /clinics/{clinicId}/slots |
+[**getPublicSlot**](AvailabilityApi.md#getpublicslot) | **GET** /directory/{slug}/availability/{slotId} |
 [**listManagedSlots**](AvailabilityApi.md#listmanagedslots) | **GET** /clinics/{clinicId}/slots |
 [**listPublicSlots**](AvailabilityApi.md#listpublicslots) | **GET** /directory/{slug}/availability |
 
@@ -101,6 +102,51 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getPublicSlot**
+> PublicSlot getPublicSlot(slug, slotId)
+
+
+
+Retrieve one current upcoming open slot from its published clinic, including times selected from later availability pages. Allows confirmation after sign-in without trusting labels or timestamps from a URL or scanning arbitrary pages. Same publication/current-practitioner and90day rules as public listing; booked, withdrawn, past, mismatched and private slots are not found. No patient, booking, account or private staff fields are exposed.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getAvailabilityApi();
+final String slug = slug_example; // String |
+final String slotId = slotId_example; // String |
+
+try {
+    final response = api.getPublicSlot(slug, slotId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AvailabilityApi->getPublicSlot: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **slug** | **String**|  |
+ **slotId** | **String**|  |
+
+### Return type
+
+[**PublicSlot**](PublicSlot.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
