@@ -808,7 +808,9 @@ var UsageEventActionEnum = {
   ViewPlatform: "view_platform",
   BrowsePlatformClinics: "browse_platform_clinics",
   ModerateClinic: "moderate_clinic",
-  ViewPlatformAudit: "view_platform_audit"
+  ViewPlatformAudit: "view_platform_audit",
+  ViewQueue: "view_queue",
+  RefreshQueue: "refresh_queue"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;
@@ -1960,6 +1962,247 @@ var ClinicsApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/ConsultationComplete.ts
+function instanceOfConsultationComplete(value) {
+  if (!("confirmComplete" in value) || value["confirmComplete"] === void 0) return false;
+  return true;
+}
+function ConsultationCompleteFromJSON(json) {
+  return ConsultationCompleteFromJSONTyped(json, false);
+}
+function ConsultationCompleteFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmComplete": json["confirmComplete"]
+  };
+}
+function ConsultationCompleteToJSON(json) {
+  return ConsultationCompleteToJSONTyped(json, false);
+}
+function ConsultationCompleteToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmComplete": value["confirmComplete"]
+  };
+}
+
+// clients/typescript/src/models/ConsultationStart.ts
+function instanceOfConsultationStart(value) {
+  if (!("confirmStart" in value) || value["confirmStart"] === void 0) return false;
+  return true;
+}
+function ConsultationStartFromJSON(json) {
+  return ConsultationStartFromJSONTyped(json, false);
+}
+function ConsultationStartFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmStart": json["confirmStart"]
+  };
+}
+function ConsultationStartToJSON(json) {
+  return ConsultationStartToJSONTyped(json, false);
+}
+function ConsultationStartToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmStart": value["confirmStart"]
+  };
+}
+
+// clients/typescript/src/models/AppointmentPatientContact.ts
+function instanceOfAppointmentPatientContact(value) {
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("email" in value) || value["email"] === void 0) return false;
+  if (!("phone" in value) || value["phone"] === void 0) return false;
+  return true;
+}
+function AppointmentPatientContactFromJSON(json) {
+  return AppointmentPatientContactFromJSONTyped(json, false);
+}
+function AppointmentPatientContactFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "name": json["name"],
+    "email": json["email"],
+    "phone": json["phone"]
+  };
+}
+function AppointmentPatientContactToJSON(json) {
+  return AppointmentPatientContactToJSONTyped(json, false);
+}
+function AppointmentPatientContactToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "name": value["name"],
+    "email": value["email"],
+    "phone": value["phone"]
+  };
+}
+
+// clients/typescript/src/models/StaffAppointment.ts
+function instanceOfStaffAppointment(value) {
+  if (!("appointment" in value) || value["appointment"] === void 0) return false;
+  if (!("patient" in value) || value["patient"] === void 0) return false;
+  return true;
+}
+function StaffAppointmentFromJSON(json) {
+  return StaffAppointmentFromJSONTyped(json, false);
+}
+function StaffAppointmentFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "appointment": PatientAppointmentFromJSON(json["appointment"]),
+    "patient": AppointmentPatientContactFromJSON(json["patient"])
+  };
+}
+function StaffAppointmentToJSON(json) {
+  return StaffAppointmentToJSONTyped(json, false);
+}
+function StaffAppointmentToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "appointment": PatientAppointmentToJSON(value["appointment"]),
+    "patient": AppointmentPatientContactToJSON(value["patient"])
+  };
+}
+
+// clients/typescript/src/apis/ConsultationsApi.ts
+var ConsultationsApi = class extends BaseAPI {
+  /**
+   * Creates request options for completeClinicConsultation without sending the request
+   */
+  async completeClinicConsultationRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling completeClinicConsultation().'
+      );
+    }
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling completeClinicConsultation().'
+      );
+    }
+    if (requestParameters["consultationComplete"] == null) {
+      throw new RequiredError(
+        "consultationComplete",
+        'Required parameter "consultationComplete" was null or undefined when calling completeClinicConsultation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/appointments/{appointmentId}/consultation/complete`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: ConsultationCompleteToJSON(requestParameters["consultationComplete"])
+    };
+  }
+  /**
+   * Complete only an already started physical consultation; an overnight consultation can still be completed. The current assigned practitioner must be live and authorized. Clinic ownership alone and reception roles do not grant clinical transitions. Server timestamps and state are authoritative; no patient IDs, replacement clinician, diagnosis or medical notes are accepted. A clinician cannot start a second simultaneous consultation, including in another clinic. Identical retries return current state without moving completed/cancelled records backwards. Video admission is a separate feature.
+   */
+  async completeClinicConsultationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.completeClinicConsultationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => StaffAppointmentFromJSON(jsonValue));
+  }
+  /**
+   * Complete only an already started physical consultation; an overnight consultation can still be completed. The current assigned practitioner must be live and authorized. Clinic ownership alone and reception roles do not grant clinical transitions. Server timestamps and state are authoritative; no patient IDs, replacement clinician, diagnosis or medical notes are accepted. A clinician cannot start a second simultaneous consultation, including in another clinic. Identical retries return current state without moving completed/cancelled records backwards. Video admission is a separate feature.
+   */
+  async completeClinicConsultation(requestParameters, initOverrides) {
+    const response = await this.completeClinicConsultationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for startClinicConsultation without sending the request
+   */
+  async startClinicConsultationRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling startClinicConsultation().'
+      );
+    }
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling startClinicConsultation().'
+      );
+    }
+    if (requestParameters["consultationStart"] == null) {
+      throw new RequiredError(
+        "consultationStart",
+        'Required parameter "consultationStart" was null or undefined when calling startClinicConsultation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/appointments/{appointmentId}/consultation/start`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: ConsultationStartToJSON(requestParameters["consultationStart"])
+    };
+  }
+  /**
+   * Start only a physically checked-in appointment on its clinic-local day. The current assigned practitioner must be live and authorized. Clinic ownership alone and reception roles do not grant clinical transitions. Server timestamps and state are authoritative; no patient IDs, replacement clinician, diagnosis or medical notes are accepted. A clinician cannot start a second simultaneous consultation, including in another clinic. Identical retries return current state without moving completed/cancelled records backwards. Video admission is a separate feature.
+   */
+  async startClinicConsultationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.startClinicConsultationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => StaffAppointmentFromJSON(jsonValue));
+  }
+  /**
+   * Start only a physically checked-in appointment on its clinic-local day. The current assigned practitioner must be live and authorized. Clinic ownership alone and reception roles do not grant clinical transitions. Server timestamps and state are authoritative; no patient IDs, replacement clinician, diagnosis or medical notes are accepted. A clinician cannot start a second simultaneous consultation, including in another clinic. Identical retries return current state without moving completed/cancelled records backwards. Video admission is a separate feature.
+   */
+  async startClinicConsultation(requestParameters, initOverrides) {
+    const response = await this.startClinicConsultationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
 // clients/typescript/src/models/PublicClinicSummary.ts
 function instanceOfPublicClinicSummary(value) {
   if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
@@ -2874,6 +3117,184 @@ var PlatformApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/ClinicQueue.ts
+var ClinicQueueRefreshAfterSecondsEnum = {
+  NUMBER_15: 15
+};
+function instanceOfClinicQueue(value) {
+  if (!("clinicDay" in value) || value["clinicDay"] === void 0) return false;
+  if (!("waiting" in value) || value["waiting"] === void 0) return false;
+  if (!("inConsultation" in value) || value["inConsultation"] === void 0) return false;
+  if (!("generatedAt" in value) || value["generatedAt"] === void 0) return false;
+  if (!("refreshAfterSeconds" in value) || value["refreshAfterSeconds"] === void 0) return false;
+  if (value["refreshAfterSeconds"] !== 15) return false;
+  return true;
+}
+function ClinicQueueFromJSON(json) {
+  return ClinicQueueFromJSONTyped(json, false);
+}
+function ClinicQueueFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicDay": json["clinicDay"],
+    "waiting": json["waiting"],
+    "inConsultation": json["inConsultation"],
+    "generatedAt": json["generatedAt"],
+    "refreshAfterSeconds": json["refreshAfterSeconds"]
+  };
+}
+function ClinicQueueToJSON(json) {
+  return ClinicQueueToJSONTyped(json, false);
+}
+function ClinicQueueToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicDay": value["clinicDay"],
+    "waiting": value["waiting"],
+    "inConsultation": value["inConsultation"],
+    "generatedAt": value["generatedAt"],
+    "refreshAfterSeconds": value["refreshAfterSeconds"]
+  };
+}
+
+// clients/typescript/src/models/MyAppointmentQueue.ts
+var MyAppointmentQueueStatusEnum = {
+  Scheduled: "scheduled",
+  CheckedIn: "checked_in",
+  InConsultation: "in_consultation",
+  Completed: "completed",
+  Cancelled: "cancelled",
+  NoShow: "no_show"
+};
+function instanceOfMyAppointmentQueue(value) {
+  if (!("queue" in value) || value["queue"] === void 0) return false;
+  if (!("status" in value) || value["status"] === void 0) return false;
+  if (!("position" in value) || value["position"] === void 0) return false;
+  if (!("practitionerAvailable" in value) || value["practitionerAvailable"] === void 0) return false;
+  if (!("clinicianInConsultation" in value) || value["clinicianInConsultation"] === void 0) return false;
+  if (!("isCurrentClinicDay" in value) || value["isCurrentClinicDay"] === void 0) return false;
+  return true;
+}
+function MyAppointmentQueueFromJSON(json) {
+  return MyAppointmentQueueFromJSONTyped(json, false);
+}
+function MyAppointmentQueueFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "queue": ClinicQueueFromJSON(json["queue"]),
+    "status": json["status"],
+    "position": json["position"],
+    "practitionerAvailable": json["practitionerAvailable"],
+    "clinicianInConsultation": json["clinicianInConsultation"],
+    "isCurrentClinicDay": json["isCurrentClinicDay"]
+  };
+}
+function MyAppointmentQueueToJSON(json) {
+  return MyAppointmentQueueToJSONTyped(json, false);
+}
+function MyAppointmentQueueToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "queue": ClinicQueueToJSON(value["queue"]),
+    "status": value["status"],
+    "position": value["position"],
+    "practitionerAvailable": value["practitionerAvailable"],
+    "clinicianInConsultation": value["clinicianInConsultation"],
+    "isCurrentClinicDay": value["isCurrentClinicDay"]
+  };
+}
+
+// clients/typescript/src/apis/QueueApi.ts
+var QueueApi = class extends BaseAPI {
+  /**
+   * Creates request options for getMyAppointmentQueue without sending the request
+   */
+  async getMyAppointmentQueueRequestOpts(requestParameters) {
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling getMyAppointmentQueue().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/appointments/{appointmentId}/queue`;
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Live-verified patient ownership is required. Existing care remains available after publication withdrawal or platform pause. A position exists only while physically checked-in today for a current practitioner. Order is first check-in timestamp then appointment ID within this clinician\'s clinic-local-day queue; it does not promise an appointment time or expose anyone else\'s identity.
+   */
+  async getMyAppointmentQueueRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getMyAppointmentQueueRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => MyAppointmentQueueFromJSON(jsonValue));
+  }
+  /**
+   * Live-verified patient ownership is required. Existing care remains available after publication withdrawal or platform pause. A position exists only while physically checked-in today for a current practitioner. Order is first check-in timestamp then appointment ID within this clinician\'s clinic-local-day queue; it does not promise an appointment time or expose anyone else\'s identity.
+   */
+  async getMyAppointmentQueue(requestParameters, initOverrides) {
+    const response = await this.getMyAppointmentQueueRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getPublicClinicQueue without sending the request
+   */
+  async getPublicClinicQueueRequestOpts(requestParameters) {
+    if (requestParameters["slug"] == null) {
+      throw new RequiredError(
+        "slug",
+        'Required parameter "slug" was null or undefined when calling getPublicClinicQueue().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    let urlPath = `/directory/{slug}/queue`;
+    urlPath = urlPath.replace("{slug}", encodeURIComponent(String(requestParameters["slug"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Current clinic-local-day physical waiting/in-consultation totals for an active owner-published clinic. No patient names, identifiers, contact details, booking lists or individual tickets are exposed. Withdrawn/platform-paused clinics return404. No Firebase guest session is created.
+   */
+  async getPublicClinicQueueRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getPublicClinicQueueRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ClinicQueueFromJSON(jsonValue));
+  }
+  /**
+   * Current clinic-local-day physical waiting/in-consultation totals for an active owner-published clinic. No patient names, identifiers, contact details, booking lists or individual tickets are exposed. Withdrawn/platform-paused clinics return404. No Firebase guest session is created.
+   */
+  async getPublicClinicQueue(requestParameters, initOverrides) {
+    const response = await this.getPublicClinicQueueRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
 // clients/typescript/src/models/CheckInConfirmation.ts
 function instanceOfCheckInConfirmation(value) {
   if (!("confirmPresent" in value) || value["confirmPresent"] === void 0) return false;
@@ -2899,71 +3320,6 @@ function CheckInConfirmationToJSONTyped(value, ignoreDiscriminator = false) {
   }
   return {
     "confirmPresent": value["confirmPresent"]
-  };
-}
-
-// clients/typescript/src/models/AppointmentPatientContact.ts
-function instanceOfAppointmentPatientContact(value) {
-  if (!("name" in value) || value["name"] === void 0) return false;
-  if (!("email" in value) || value["email"] === void 0) return false;
-  if (!("phone" in value) || value["phone"] === void 0) return false;
-  return true;
-}
-function AppointmentPatientContactFromJSON(json) {
-  return AppointmentPatientContactFromJSONTyped(json, false);
-}
-function AppointmentPatientContactFromJSONTyped(json, ignoreDiscriminator) {
-  if (json == null) {
-    return json;
-  }
-  return {
-    "name": json["name"],
-    "email": json["email"],
-    "phone": json["phone"]
-  };
-}
-function AppointmentPatientContactToJSON(json) {
-  return AppointmentPatientContactToJSONTyped(json, false);
-}
-function AppointmentPatientContactToJSONTyped(value, ignoreDiscriminator = false) {
-  if (value == null) {
-    return value;
-  }
-  return {
-    "name": value["name"],
-    "email": value["email"],
-    "phone": value["phone"]
-  };
-}
-
-// clients/typescript/src/models/StaffAppointment.ts
-function instanceOfStaffAppointment(value) {
-  if (!("appointment" in value) || value["appointment"] === void 0) return false;
-  if (!("patient" in value) || value["patient"] === void 0) return false;
-  return true;
-}
-function StaffAppointmentFromJSON(json) {
-  return StaffAppointmentFromJSONTyped(json, false);
-}
-function StaffAppointmentFromJSONTyped(json, ignoreDiscriminator) {
-  if (json == null) {
-    return json;
-  }
-  return {
-    "appointment": PatientAppointmentFromJSON(json["appointment"]),
-    "patient": AppointmentPatientContactFromJSON(json["patient"])
-  };
-}
-function StaffAppointmentToJSON(json) {
-  return StaffAppointmentToJSONTyped(json, false);
-}
-function StaffAppointmentToJSONTyped(value, ignoreDiscriminator = false) {
-  if (value == null) {
-    return value;
-  }
-  return {
-    "appointment": PatientAppointmentToJSON(value["appointment"]),
-    "patient": AppointmentPatientContactToJSON(value["patient"])
   };
 }
 
@@ -3944,8 +4300,22 @@ export {
   ClinicMembershipRoleEnum,
   ClinicMembershipToJSON,
   ClinicMembershipToJSONTyped,
+  ClinicQueueFromJSON,
+  ClinicQueueFromJSONTyped,
+  ClinicQueueRefreshAfterSecondsEnum,
+  ClinicQueueToJSON,
+  ClinicQueueToJSONTyped,
   ClinicsApi,
   Configuration,
+  ConsultationCompleteFromJSON,
+  ConsultationCompleteFromJSONTyped,
+  ConsultationCompleteToJSON,
+  ConsultationCompleteToJSONTyped,
+  ConsultationStartFromJSON,
+  ConsultationStartFromJSONTyped,
+  ConsultationStartToJSON,
+  ConsultationStartToJSONTyped,
+  ConsultationsApi,
   DefaultConfig,
   DirectoryApi,
   DirectoryPageFromJSON,
@@ -4008,6 +4378,11 @@ export {
   ManagedSlotStatusEnum,
   ManagedSlotToJSON,
   ManagedSlotToJSONTyped,
+  MyAppointmentQueueFromJSON,
+  MyAppointmentQueueFromJSONTyped,
+  MyAppointmentQueueStatusEnum,
+  MyAppointmentQueueToJSON,
+  MyAppointmentQueueToJSONTyped,
   PatientAppointmentFromJSON,
   PatientAppointmentFromJSONTyped,
   PatientAppointmentKindEnum,
@@ -4075,6 +4450,7 @@ export {
   PublicSlotPageToJSONTyped,
   PublicSlotToJSON,
   PublicSlotToJSONTyped,
+  QueueApi,
   ReceptionApi,
   RequiredError,
   ResponseError,
@@ -4145,6 +4521,9 @@ export {
   instanceOfCheckInConfirmation,
   instanceOfClinicCreate,
   instanceOfClinicMembership,
+  instanceOfClinicQueue,
+  instanceOfConsultationComplete,
+  instanceOfConsultationStart,
   instanceOfDirectoryPage,
   instanceOfDirectoryProfile,
   instanceOfDirectorySettings,
@@ -4158,6 +4537,7 @@ export {
   instanceOfInvitationsPage,
   instanceOfManagedSlot,
   instanceOfManagedSlotPage,
+  instanceOfMyAppointmentQueue,
   instanceOfPatientAppointment,
   instanceOfPatientAppointmentPage,
   instanceOfPlatformAccess,

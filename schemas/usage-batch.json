@@ -181,7 +181,9 @@
               "view_platform",
               "browse_platform_clinics",
               "moderate_clinic",
-              "view_platform_audit"
+              "view_platform_audit",
+              "view_queue",
+              "refresh_queue"
             ]
           },
           "step": {

@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -144,6 +144,26 @@
       "types": "./validators/platform-audit-page.d.mts",
       "default": "./validators/platform-audit-page.mjs"
     },
-    "./schemas/platform-audit-page.json": "./schemas/platform-audit-page.json"
+    "./schemas/platform-audit-page.json": "./schemas/platform-audit-page.json",
+    "./validators/clinic-queue": {
+      "types": "./validators/clinic-queue.d.mts",
+      "default": "./validators/clinic-queue.mjs"
+    },
+    "./schemas/clinic-queue.json": "./schemas/clinic-queue.json",
+    "./validators/my-appointment-queue": {
+      "types": "./validators/my-appointment-queue.d.mts",
+      "default": "./validators/my-appointment-queue.mjs"
+    },
+    "./schemas/my-appointment-queue.json": "./schemas/my-appointment-queue.json",
+    "./validators/consultation-start": {
+      "types": "./validators/consultation-start.d.mts",
+      "default": "./validators/consultation-start.mjs"
+    },
+    "./schemas/consultation-start.json": "./schemas/consultation-start.json",
+    "./validators/consultation-complete": {
+      "types": "./validators/consultation-complete.d.mts",
+      "default": "./validators/consultation-complete.mjs"
+    },
+    "./schemas/consultation-complete.json": "./schemas/consultation-complete.json"
   }
 }
