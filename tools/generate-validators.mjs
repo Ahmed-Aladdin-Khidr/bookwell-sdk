@@ -5,11 +5,13 @@ import Ajv from 'ajv';
 import standaloneCode from 'ajv/dist/standalone/index.js';
 const contract=await SwaggerParser.dereference('spec/openapi.yaml');
 fs.mkdirSync('schemas',{recursive:true});fs.mkdirSync('validators',{recursive:true});
-for(const [name,type] of [['usage-batch','UsageBatch'],['profile-update','ProfileUpdate'],['clinic-create','ClinicCreate'],['invitation-create','InvitationCreate'],['invitation-accept','InvitationAccept']]){
+for(const [name,type] of [['usage-batch','UsageBatch'],['profile-update','ProfileUpdate'],['clinic-create','ClinicCreate'],['invitation-create','InvitationCreate'],['invitation-accept','InvitationAccept'],['directory-update','DirectoryUpdate'],['directory-page','DirectoryPage'],['public-clinic','PublicClinic']]){
  const schema=JSON.parse(JSON.stringify(contract.components.schemas[type]));
  const ajv=new Ajv({code:{source:true,esm:true},strict:true,allErrors:false});
  // OpenAPI's example is a non-validating documentation annotation.
  ajv.addKeyword({keyword:'example',valid:true});
+ // OpenAPI int64 is descriptive; integer type plus explicit safe bounds validate JSON numbers.
+ ajv.addFormat('int64', true);
  const validate=ajv.compile(schema);
  fs.writeFileSync(`schemas/${name}.json`,JSON.stringify(schema,null,2)+'\n');
  const bundled=buildSync({stdin:{contents:standaloneCode(ajv,validate),resolveDir:process.cwd(),sourcefile:name+'.mjs'},bundle:true,format:'esm',platform:'neutral',write:false}).outputFiles[0].text;

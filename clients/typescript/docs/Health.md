@@ -17,7 +17,7 @@ import type { Health } from '@aladdin/bookwell-client'
 // TODO: Update the object below with actual values
 const example = {
   "status": null,
-  "contractVersion": 0.3.0,
+  "contractVersion": 0.4.0,
 } satisfies Health
 
 console.log(example)

@@ -10,6 +10,7 @@ import 'package:bookwell_sdk/src/auth/oauth.dart';
 import 'package:bookwell_sdk/src/api/account_api.dart';
 import 'package:bookwell_sdk/src/api/analytics_api.dart';
 import 'package:bookwell_sdk/src/api/clinics_api.dart';
+import 'package:bookwell_sdk/src/api/directory_api.dart';
 import 'package:bookwell_sdk/src/api/staff_api.dart';
 import 'package:bookwell_sdk/src/api/system_api.dart';
 
@@ -120,6 +121,12 @@ class BookwellSdk {
   /// by doing that all interceptors will not be executed
   ClinicsApi getClinicsApi() {
     return ClinicsApi(dio);
+  }
+
+  /// Get DirectoryApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  DirectoryApi getDirectoryApi() {
+    return DirectoryApi(dio);
   }
 
   /// Get StaffApi instance, base route and serializer can be overridden by a given but be careful,

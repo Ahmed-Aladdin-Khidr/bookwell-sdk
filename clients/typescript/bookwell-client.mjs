@@ -998,6 +998,415 @@ var ClinicsApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/PublicClinicSummary.ts
+function instanceOfPublicClinicSummary(value) {
+  if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
+  if (!("slug" in value) || value["slug"] === void 0) return false;
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("nameAr" in value) || value["nameAr"] === void 0) return false;
+  if (!("specialty" in value) || value["specialty"] === void 0) return false;
+  if (!("specialtyAr" in value) || value["specialtyAr"] === void 0) return false;
+  if (!("location" in value) || value["location"] === void 0) return false;
+  if (!("locationAr" in value) || value["locationAr"] === void 0) return false;
+  return true;
+}
+function PublicClinicSummaryFromJSON(json) {
+  return PublicClinicSummaryFromJSONTyped(json, false);
+}
+function PublicClinicSummaryFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicId": json["clinicId"],
+    "slug": json["slug"],
+    "name": json["name"],
+    "nameAr": json["nameAr"],
+    "specialty": json["specialty"],
+    "specialtyAr": json["specialtyAr"],
+    "location": json["location"],
+    "locationAr": json["locationAr"]
+  };
+}
+function PublicClinicSummaryToJSON(json) {
+  return PublicClinicSummaryToJSONTyped(json, false);
+}
+function PublicClinicSummaryToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicId": value["clinicId"],
+    "slug": value["slug"],
+    "name": value["name"],
+    "nameAr": value["nameAr"],
+    "specialty": value["specialty"],
+    "specialtyAr": value["specialtyAr"],
+    "location": value["location"],
+    "locationAr": value["locationAr"]
+  };
+}
+
+// clients/typescript/src/models/DirectoryPage.ts
+function instanceOfDirectoryPage(value) {
+  if (!("clinics" in value) || value["clinics"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function DirectoryPageFromJSON(json) {
+  return DirectoryPageFromJSONTyped(json, false);
+}
+function DirectoryPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinics": json["clinics"].map(PublicClinicSummaryFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function DirectoryPageToJSON(json) {
+  return DirectoryPageToJSONTyped(json, false);
+}
+function DirectoryPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinics": value["clinics"].map(PublicClinicSummaryToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
+// clients/typescript/src/models/DirectoryProfile.ts
+function instanceOfDirectoryProfile(value) {
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("nameAr" in value) || value["nameAr"] === void 0) return false;
+  if (!("specialty" in value) || value["specialty"] === void 0) return false;
+  if (!("specialtyAr" in value) || value["specialtyAr"] === void 0) return false;
+  if (!("location" in value) || value["location"] === void 0) return false;
+  if (!("locationAr" in value) || value["locationAr"] === void 0) return false;
+  if (!("description" in value) || value["description"] === void 0) return false;
+  if (!("descriptionAr" in value) || value["descriptionAr"] === void 0) return false;
+  if (!("publicPhone" in value) || value["publicPhone"] === void 0) return false;
+  if (!("publicEmail" in value) || value["publicEmail"] === void 0) return false;
+  return true;
+}
+function DirectoryProfileFromJSON(json) {
+  return DirectoryProfileFromJSONTyped(json, false);
+}
+function DirectoryProfileFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "name": json["name"],
+    "nameAr": json["nameAr"],
+    "specialty": json["specialty"],
+    "specialtyAr": json["specialtyAr"],
+    "location": json["location"],
+    "locationAr": json["locationAr"],
+    "description": json["description"],
+    "descriptionAr": json["descriptionAr"],
+    "publicPhone": json["publicPhone"],
+    "publicEmail": json["publicEmail"]
+  };
+}
+function DirectoryProfileToJSON(json) {
+  return DirectoryProfileToJSONTyped(json, false);
+}
+function DirectoryProfileToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "name": value["name"],
+    "nameAr": value["nameAr"],
+    "specialty": value["specialty"],
+    "specialtyAr": value["specialtyAr"],
+    "location": value["location"],
+    "locationAr": value["locationAr"],
+    "description": value["description"],
+    "descriptionAr": value["descriptionAr"],
+    "publicPhone": value["publicPhone"],
+    "publicEmail": value["publicEmail"]
+  };
+}
+
+// clients/typescript/src/models/DirectorySettings.ts
+function instanceOfDirectorySettings(value) {
+  if (!("published" in value) || value["published"] === void 0) return false;
+  return true;
+}
+function DirectorySettingsFromJSON(json) {
+  return DirectorySettingsFromJSONTyped(json, false);
+}
+function DirectorySettingsFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "published": json["published"],
+    "profile": json["profile"] == null ? void 0 : DirectoryProfileFromJSON(json["profile"])
+  };
+}
+function DirectorySettingsToJSON(json) {
+  return DirectorySettingsToJSONTyped(json, false);
+}
+function DirectorySettingsToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "published": value["published"],
+    "profile": DirectoryProfileToJSON(value["profile"])
+  };
+}
+
+// clients/typescript/src/models/DirectoryUpdate.ts
+function instanceOfDirectoryUpdate(value) {
+  if (!("published" in value) || value["published"] === void 0) return false;
+  return true;
+}
+function DirectoryUpdateFromJSON(json) {
+  return DirectoryUpdateFromJSONTyped(json, false);
+}
+function DirectoryUpdateFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "published": json["published"],
+    "profile": json["profile"] == null ? void 0 : DirectoryProfileFromJSON(json["profile"]),
+    "confirmPublic": json["confirmPublic"] == null ? void 0 : json["confirmPublic"]
+  };
+}
+function DirectoryUpdateToJSON(json) {
+  return DirectoryUpdateToJSONTyped(json, false);
+}
+function DirectoryUpdateToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "published": value["published"],
+    "profile": DirectoryProfileToJSON(value["profile"]),
+    "confirmPublic": value["confirmPublic"]
+  };
+}
+
+// clients/typescript/src/models/PublicClinic.ts
+function instanceOfPublicClinic(value) {
+  if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
+  if (!("slug" in value) || value["slug"] === void 0) return false;
+  if (!("timezone" in value) || value["timezone"] === void 0) return false;
+  if (!("profile" in value) || value["profile"] === void 0) return false;
+  return true;
+}
+function PublicClinicFromJSON(json) {
+  return PublicClinicFromJSONTyped(json, false);
+}
+function PublicClinicFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicId": json["clinicId"],
+    "slug": json["slug"],
+    "timezone": json["timezone"],
+    "profile": DirectoryProfileFromJSON(json["profile"])
+  };
+}
+function PublicClinicToJSON(json) {
+  return PublicClinicToJSONTyped(json, false);
+}
+function PublicClinicToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicId": value["clinicId"],
+    "slug": value["slug"],
+    "timezone": value["timezone"],
+    "profile": DirectoryProfileToJSON(value["profile"])
+  };
+}
+
+// clients/typescript/src/apis/DirectoryApi.ts
+var DirectoryApi = class extends BaseAPI {
+  /**
+   * Creates request options for getClinicDirectorySettings without sending the request
+   */
+  async getClinicDirectorySettingsRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling getClinicDirectorySettings().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/directory`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Owner-only draft/public settings. New clinics are unpublished and have no profile.
+   */
+  async getClinicDirectorySettingsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getClinicDirectorySettingsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => DirectorySettingsFromJSON(jsonValue));
+  }
+  /**
+   * Owner-only draft/public settings. New clinics are unpublished and have no profile.
+   */
+  async getClinicDirectorySettings(requestParameters, initOverrides) {
+    const response = await this.getClinicDirectorySettingsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getPublicClinic without sending the request
+   */
+  async getPublicClinicRequestOpts(requestParameters) {
+    if (requestParameters["slug"] == null) {
+      throw new RequiredError(
+        "slug",
+        'Required parameter "slug" was null or undefined when calling getPublicClinic().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    let urlPath = `/directory/{slug}`;
+    urlPath = urlPath.replace("{slug}", encodeURIComponent(String(requestParameters["slug"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * An explicitly published clinic profile. Private or withdrawn clinics return404.
+   */
+  async getPublicClinicRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getPublicClinicRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PublicClinicFromJSON(jsonValue));
+  }
+  /**
+   * An explicitly published clinic profile. Private or withdrawn clinics return404.
+   */
+  async getPublicClinic(requestParameters, initOverrides) {
+    const response = await this.getPublicClinicRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for listPublicClinics without sending the request
+   */
+  async listPublicClinicsRequestOpts(requestParameters) {
+    const queryParameters = {};
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    if (requestParameters["specialty"] != null) {
+      queryParameters["specialty"] = requestParameters["specialty"];
+    }
+    if (requestParameters["location"] != null) {
+      queryParameters["location"] = requestParameters["location"];
+    }
+    const headerParameters = {};
+    let urlPath = `/directory`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Only explicitly published clinic summaries. No staff, patient or appointment data.
+   */
+  async listPublicClinicsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.listPublicClinicsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => DirectoryPageFromJSON(jsonValue));
+  }
+  /**
+   * Only explicitly published clinic summaries. No staff, patient or appointment data.
+   */
+  async listPublicClinics(requestParameters = {}, initOverrides) {
+    const response = await this.listPublicClinicsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for updateClinicDirectorySettings without sending the request
+   */
+  async updateClinicDirectorySettingsRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling updateClinicDirectorySettings().'
+      );
+    }
+    if (requestParameters["directoryUpdate"] == null) {
+      throw new RequiredError(
+        "directoryUpdate",
+        'Required parameter "directoryUpdate" was null or undefined when calling updateClinicDirectorySettings().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/directory`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "PATCH",
+      headers: headerParameters,
+      query: queryParameters,
+      body: DirectoryUpdateToJSON(requestParameters["directoryUpdate"])
+    };
+  }
+  /**
+   * Owner-only explicit publication or withdrawal. Publishing requires profile and confirmPublic=true. Public contact fields are never copied from accounts. published=false withdraws immediately and may omit profile to retain the owner\'s draft. No availability or verification claims are invented.
+   */
+  async updateClinicDirectorySettingsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.updateClinicDirectorySettingsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => DirectorySettingsFromJSON(jsonValue));
+  }
+  /**
+   * Owner-only explicit publication or withdrawal. Publishing requires profile and confirmPublic=true. Public contact fields are never copied from accounts. published=false withdraws immediately and may omit profile to retain the owner\'s draft. No availability or verification claims are invented.
+   */
+  async updateClinicDirectorySettings(requestParameters, initOverrides) {
+    const response = await this.updateClinicDirectorySettingsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
 // clients/typescript/src/models/ActionResult.ts
 function instanceOfActionResult(value) {
   if (!("done" in value) || value["done"] === void 0) return false;
@@ -1792,6 +2201,23 @@ export {
   ClinicsApi,
   Configuration,
   DefaultConfig,
+  DirectoryApi,
+  DirectoryPageFromJSON,
+  DirectoryPageFromJSONTyped,
+  DirectoryPageToJSON,
+  DirectoryPageToJSONTyped,
+  DirectoryProfileFromJSON,
+  DirectoryProfileFromJSONTyped,
+  DirectoryProfileToJSON,
+  DirectoryProfileToJSONTyped,
+  DirectorySettingsFromJSON,
+  DirectorySettingsFromJSONTyped,
+  DirectorySettingsToJSON,
+  DirectorySettingsToJSONTyped,
+  DirectoryUpdateFromJSON,
+  DirectoryUpdateFromJSONTyped,
+  DirectoryUpdateToJSON,
+  DirectoryUpdateToJSONTyped,
   EventsAcceptedFromJSON,
   EventsAcceptedFromJSONTyped,
   EventsAcceptedToJSON,
@@ -1831,6 +2257,14 @@ export {
   ProfileUpdateLanguageEnum,
   ProfileUpdateToJSON,
   ProfileUpdateToJSONTyped,
+  PublicClinicFromJSON,
+  PublicClinicFromJSONTyped,
+  PublicClinicSummaryFromJSON,
+  PublicClinicSummaryFromJSONTyped,
+  PublicClinicSummaryToJSON,
+  PublicClinicSummaryToJSONTyped,
+  PublicClinicToJSON,
+  PublicClinicToJSONTyped,
   RequiredError,
   ResponseError,
   StaffApi,
@@ -1881,6 +2315,10 @@ export {
   instanceOfApiError,
   instanceOfClinicCreate,
   instanceOfClinicMembership,
+  instanceOfDirectoryPage,
+  instanceOfDirectoryProfile,
+  instanceOfDirectorySettings,
+  instanceOfDirectoryUpdate,
   instanceOfEventsAccepted,
   instanceOfHealth,
   instanceOfInvitationAccept,
@@ -1889,6 +2327,8 @@ export {
   instanceOfInvitationPreview,
   instanceOfInvitationsPage,
   instanceOfProfileUpdate,
+  instanceOfPublicClinic,
+  instanceOfPublicClinicSummary,
   instanceOfStaffInvitation,
   instanceOfStaffMember,
   instanceOfStaffPage,

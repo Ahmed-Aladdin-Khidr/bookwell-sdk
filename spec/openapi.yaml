@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.3.0
+  version: 0.4.0
   description: >-
     Initial account and clinic workspace contract for the independent backend.
     Appointment, queue and consultation operations will be added in their feature PRs.
@@ -16,6 +16,7 @@ tags:
   - name: Account
   - name: Clinics
   - name: Staff
+  - name: Directory
   - name: Analytics
 paths:
   /health:
@@ -233,6 +234,83 @@ paths:
         '204':
           description: Do Not Track request honored; no collection.
         default: {$ref: '#/components/responses/ApiError'}
+  /directory:
+    get:
+      operationId: listPublicClinics
+      tags: [Directory]
+      security: []
+      description: Only explicitly published clinic summaries. No staff, patient or appointment data.
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 50, default: 12}
+        - name: after
+          in: query
+          schema: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991, default: 0}
+        - name: specialty
+          in: query
+          schema: {type: string, maxLength: 80}
+        - name: location
+          in: query
+          schema: {type: string, maxLength: 160}
+      responses:
+        '200':
+          description: A bounded public page; unpublished clinics are absent.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DirectoryPage'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /directory/{slug}:
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema: {type: string, pattern: '^clinic-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', maxLength: 43}
+    get:
+      operationId: getPublicClinic
+      tags: [Directory]
+      security: []
+      description: An explicitly published clinic profile. Private or withdrawn clinics return404.
+      responses:
+        '200':
+          description: Owner-approved public details, without staff or appointment data.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PublicClinic'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/directory:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+    get:
+      operationId: getClinicDirectorySettings
+      tags: [Directory]
+      description: Owner-only draft/public settings. New clinics are unpublished and have no profile.
+      responses:
+        '200':
+          description: Private publication settings for the owner.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DirectorySettings'}
+        default: {$ref: '#/components/responses/ApiError'}
+    patch:
+      operationId: updateClinicDirectorySettings
+      tags: [Directory]
+      description: >-
+        Owner-only explicit publication or withdrawal. Publishing requires profile and confirmPublic=true.
+        Public contact fields are never copied from accounts. published=false withdraws immediately
+        and may omit profile to retain the owner's draft. No availability or verification claims are invented.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DirectoryUpdate'}
+      responses:
+        '200':
+          description: Updated owner settings; public reads reflect the same atomic change.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DirectorySettings'}
+        default: {$ref: '#/components/responses/ApiError'}
 components:
   parameters:
     ClinicId:
@@ -257,13 +335,75 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/ApiError'}
   schemas:
+    DirectoryProfile:
+      type: object
+      additionalProperties: false
+      required: [name, nameAr, specialty, specialtyAr, location, locationAr, description, descriptionAr, publicPhone, publicEmail]
+      properties:
+        name: {type: string, minLength: 2, maxLength: 100}
+        nameAr: {type: string, maxLength: 100}
+        specialty: {type: string, minLength: 2, maxLength: 80}
+        specialtyAr: {type: string, maxLength: 80}
+        location: {type: string, minLength: 2, maxLength: 160}
+        locationAr: {type: string, maxLength: 160}
+        description: {type: string, maxLength: 1200}
+        descriptionAr: {type: string, maxLength: 1200}
+        publicPhone: {type: string, maxLength: 30, pattern: '^[0-9+() .-]*$'}
+        publicEmail: {type: string, maxLength: 254, pattern: '^(?:$|[^\s@]+@[^\s@]+\.[^\s@]+)$'}
+    DirectoryUpdate:
+      type: object
+      additionalProperties: false
+      required: [published]
+      properties:
+        published: {type: boolean}
+        profile: {$ref: '#/components/schemas/DirectoryProfile'}
+        confirmPublic: {type: boolean, enum: [true]}
+    DirectorySettings:
+      type: object
+      additionalProperties: false
+      required: [published]
+      properties:
+        published: {type: boolean}
+        profile: {$ref: '#/components/schemas/DirectoryProfile'}
+    PublicClinicSummary:
+      type: object
+      additionalProperties: false
+      required: [clinicId, slug, name, nameAr, specialty, specialtyAr, location, locationAr]
+      properties:
+        clinicId: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        slug: {type: string, maxLength: 43}
+        name: {type: string, minLength: 2, maxLength: 100}
+        nameAr: {type: string, maxLength: 100}
+        specialty: {type: string, minLength: 2, maxLength: 80}
+        specialtyAr: {type: string, maxLength: 80}
+        location: {type: string, minLength: 2, maxLength: 160}
+        locationAr: {type: string, maxLength: 160}
+    DirectoryPage:
+      type: object
+      additionalProperties: false
+      required: [clinics, nextAfter]
+      properties:
+        clinics:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/PublicClinicSummary'}
+        nextAfter: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991}
+    PublicClinic:
+      type: object
+      additionalProperties: false
+      required: [clinicId, slug, timezone, profile]
+      properties:
+        clinicId: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        slug: {type: string, maxLength: 43}
+        timezone: {type: string, maxLength: 64}
+        profile: {$ref: '#/components/schemas/DirectoryProfile'}
     Health:
       type: object
       additionalProperties: false
       required: [status, contractVersion]
       properties:
         status: {type: string, enum: [ok]}
-        contractVersion: {type: string, example: 0.3.0}
+        contractVersion: {type: string, example: 0.4.0}
     ApiError:
       type: object
       additionalProperties: false

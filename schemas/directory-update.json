@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "published"
+  ],
+  "properties": {
+    "published": {
+      "type": "boolean"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "nameAr",
+        "specialty",
+        "specialtyAr",
+        "location",
+        "locationAr",
+        "description",
+        "descriptionAr",
+        "publicPhone",
+        "publicEmail"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nameAr": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "specialty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "specialtyAr": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "locationAr": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "descriptionAr": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "publicPhone": {
+          "type": "string",
+          "maxLength": 30,
+          "pattern": "^[0-9+() .-]*$"
+        },
+        "publicEmail": {
+          "type": "string",
+          "maxLength": 254,
+          "pattern": "^(?:$|[^\\s@]+@[^\\s@]+\\.[^\\s@]+)$"
+        }
+      }
+    },
+    "confirmPublic": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    }
+  }
+}

@@ -17,3 +17,9 @@ New clinic memberships use the generic `practitioner` role across medical specia
 Version0.3 adds owner-scoped staff/invitation contracts, bounded pagination, verified-email acceptance and revocation. Private invitation tokens belong only in authenticated request/response bodies and share-link fragments; metadata lists never include them. Invitation creation sends no email. Server authorization, atomic acceptance and offboarding replay protection must be verified in the backend before enabling the feature.
 
 Use `npm run verify:clients` for the same complete verification path locally and in CI. It enters the correct TypeScript/Dart directories, regenerates source/validators, packages the client and runs all wire tests. Local Flutter SDKs can supply `BOOKWELL_DART_BIN=/path/to/flutter/bin/dart`; CI uses its pinned Dart on PATH. The final CI step still rejects generated-source drift.
+
+## Public directory contract (0.4)
+
+Anonymous directory reads use deliberately separate public summary/profile projections. New workspaces remain private; only an owner can publish or withdraw listing settings. Publishing requires an explicit complete public profile and consent; contact fields are never inherited from account/staff records. Withdrawing can retain an owner-only draft. Server business rules enforce publication prerequisites in addition to generated structural validation.
+
+English/Arabic fields, bounded specialty/location filters and12-item default pages support mobile clients. The contract invents no availability/verification badges and exposes no appointments, memberships, staff emails or patient identities. Implementation and UI acceptance are separate feature PRs; contract generation alone does not make a clinic discoverable.
