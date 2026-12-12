@@ -1,0 +1,1185 @@
+// clients/typescript/src/runtime.ts
+var BASE_PATH = "https://api.booking.aladdinpop.com/v1".replace(/\/+$/, "");
+var Configuration = class {
+  constructor(configuration = {}) {
+    this.configuration = configuration;
+  }
+  set config(configuration) {
+    this.configuration = configuration;
+  }
+  get basePath() {
+    return this.configuration.basePath != null ? this.configuration.basePath : BASE_PATH;
+  }
+  get fetchApi() {
+    return this.configuration.fetchApi;
+  }
+  get middleware() {
+    return this.configuration.middleware || [];
+  }
+  get queryParamsStringify() {
+    return this.configuration.queryParamsStringify || querystring;
+  }
+  get username() {
+    return this.configuration.username;
+  }
+  get password() {
+    return this.configuration.password;
+  }
+  get apiKey() {
+    const apiKey = this.configuration.apiKey;
+    if (apiKey) {
+      return typeof apiKey === "function" ? apiKey : () => apiKey;
+    }
+    return void 0;
+  }
+  get accessToken() {
+    const accessToken = this.configuration.accessToken;
+    if (accessToken) {
+      return typeof accessToken === "function" ? accessToken : async () => accessToken;
+    }
+    return void 0;
+  }
+  get headers() {
+    return this.configuration.headers;
+  }
+  get credentials() {
+    return this.configuration.credentials;
+  }
+};
+var DefaultConfig = new Configuration();
+var BaseAPI = class _BaseAPI {
+  constructor(configuration = DefaultConfig) {
+    this.configuration = configuration;
+    this.fetchApi = async (url, init) => {
+      let fetchParams = { url, init };
+      for (const middleware of this.middleware) {
+        if (middleware.pre) {
+          fetchParams = await middleware.pre({
+            fetch: this.fetchApi,
+            ...fetchParams
+          }) || fetchParams;
+        }
+      }
+      let response = void 0;
+      try {
+        response = await (this.configuration.fetchApi || fetch)(fetchParams.url, fetchParams.init);
+      } catch (e) {
+        for (const middleware of this.middleware) {
+          if (middleware.onError) {
+            response = await middleware.onError({
+              fetch: this.fetchApi,
+              url: fetchParams.url,
+              init: fetchParams.init,
+              error: e,
+              response: response ? response.clone() : void 0
+            }) || response;
+          }
+        }
+        if (response === void 0) {
+          if (e instanceof Error) {
+            throw new FetchError(e, "The request failed and the interceptors did not return an alternative response");
+          } else {
+            throw e;
+          }
+        }
+      }
+      for (const middleware of this.middleware) {
+        if (middleware.post) {
+          response = await middleware.post({
+            fetch: this.fetchApi,
+            url: fetchParams.url,
+            init: fetchParams.init,
+            response: response.clone()
+          }) || response;
+        }
+      }
+      return response;
+    };
+    this.middleware = configuration.middleware;
+  }
+  static {
+    this.jsonRegex = /^(:?application\/json|[^;/ \t]+\/[^;/ \t]+[+]json)[ \t]*(:?;.*)?$/i;
+  }
+  withMiddleware(...middlewares) {
+    const next = this.clone();
+    next.middleware = next.middleware.concat(...middlewares);
+    return next;
+  }
+  withPreMiddleware(...preMiddlewares) {
+    const middlewares = preMiddlewares.map((pre) => ({ pre }));
+    return this.withMiddleware(...middlewares);
+  }
+  withPostMiddleware(...postMiddlewares) {
+    const middlewares = postMiddlewares.map((post) => ({ post }));
+    return this.withMiddleware(...middlewares);
+  }
+  /**
+   * Check if the given MIME is a JSON MIME.
+   * JSON MIME examples:
+   *   application/json
+   *   application/json; charset=UTF8
+   *   APPLICATION/JSON
+   *   application/vnd.company+json
+   * @param mime - MIME (Multipurpose Internet Mail Extensions)
+   * @return True if the given MIME is JSON, false otherwise.
+   */
+  isJsonMime(mime) {
+    if (!mime) {
+      return false;
+    }
+    return _BaseAPI.jsonRegex.test(mime);
+  }
+  async request(context, initOverrides) {
+    const { url, init } = await this.createFetchParams(context, initOverrides);
+    const response = await this.fetchApi(url, init);
+    if (response && (response.status >= 200 && response.status < 300)) {
+      return response;
+    }
+    throw new ResponseError(response, "Response returned an error code");
+  }
+  async createFetchParams(context, initOverrides) {
+    let url = this.configuration.basePath + context.path;
+    if (context.query !== void 0 && Object.keys(context.query).length !== 0) {
+      url += "?" + this.configuration.queryParamsStringify(context.query);
+    }
+    const headers = Object.assign({}, this.configuration.headers, context.headers);
+    Object.keys(headers).forEach((key) => headers[key] === void 0 ? delete headers[key] : {});
+    const initOverrideFn = typeof initOverrides === "function" ? initOverrides : async () => initOverrides;
+    const initParams = {
+      method: context.method,
+      headers,
+      body: context.body,
+      credentials: this.configuration.credentials
+    };
+    const overriddenInit = {
+      ...initParams,
+      ...await initOverrideFn({
+        init: initParams,
+        context
+      })
+    };
+    let body;
+    if (isFormData(overriddenInit.body) || overriddenInit.body instanceof URLSearchParams || isBlob(overriddenInit.body)) {
+      body = overriddenInit.body;
+    } else if (this.isJsonMime(headers["Content-Type"])) {
+      body = JSON.stringify(overriddenInit.body);
+    } else {
+      body = overriddenInit.body;
+    }
+    const init = {
+      ...overriddenInit,
+      body
+    };
+    return { url, init };
+  }
+  /**
+   * Create a shallow clone of `this` by constructing a new instance
+   * and then shallow cloning data members.
+   */
+  clone() {
+    const constructor = this.constructor;
+    const next = new constructor(this.configuration);
+    next.middleware = this.middleware.slice();
+    return next;
+  }
+};
+function isBlob(value) {
+  return typeof Blob !== "undefined" && value instanceof Blob;
+}
+function isFormData(value) {
+  return typeof FormData !== "undefined" && value instanceof FormData;
+}
+var ResponseError = class extends Error {
+  constructor(response, msg) {
+    super(msg);
+    this.response = response;
+    this.name = "ResponseError";
+    const actualProto = new.target.prototype;
+    if (Object.setPrototypeOf) {
+      Object.setPrototypeOf(this, actualProto);
+    }
+  }
+};
+var FetchError = class extends Error {
+  constructor(cause, msg) {
+    super(msg);
+    this.cause = cause;
+    this.name = "FetchError";
+    const actualProto = new.target.prototype;
+    if (Object.setPrototypeOf) {
+      Object.setPrototypeOf(this, actualProto);
+    }
+  }
+};
+var RequiredError = class extends Error {
+  constructor(field, msg) {
+    super(msg);
+    this.field = field;
+    this.name = "RequiredError";
+    const actualProto = new.target.prototype;
+    if (Object.setPrototypeOf) {
+      Object.setPrototypeOf(this, actualProto);
+    }
+  }
+};
+var COLLECTION_FORMATS = {
+  csv: ",",
+  ssv: " ",
+  tsv: "	",
+  pipes: "|"
+};
+function querystring(params, prefix = "") {
+  return Object.keys(params).map((key) => querystringSingleKey(key, params[key], prefix)).filter((part) => part.length > 0).join("&");
+}
+function querystringSingleKey(key, value, keyPrefix = "") {
+  const fullKey = keyPrefix + (keyPrefix.length ? `[${key}]` : key);
+  if (value instanceof Array) {
+    const multiValue = value.map((singleValue) => encodeURIComponent(String(singleValue))).join(`&${encodeURIComponent(fullKey)}=`);
+    return `${encodeURIComponent(fullKey)}=${multiValue}`;
+  }
+  if (value instanceof Set) {
+    const valueAsArray = Array.from(value);
+    return querystringSingleKey(key, valueAsArray, keyPrefix);
+  }
+  if (value instanceof Date) {
+    return `${encodeURIComponent(fullKey)}=${encodeURIComponent(serializeDateTime(value))}`;
+  }
+  if (value instanceof Object) {
+    return querystring(value, fullKey);
+  }
+  return `${encodeURIComponent(fullKey)}=${encodeURIComponent(String(value))}`;
+}
+function exists(json, key) {
+  const value = json[key];
+  return value !== null && value !== void 0;
+}
+function serializeDateTime(value) {
+  return value.toISOString();
+}
+function serializeDate(value) {
+  if (isNaN(value.getTime())) {
+    throw new RangeError("Invalid time value");
+  }
+  const year = ("000" + value.getFullYear()).slice(-4);
+  const month = ("0" + (value.getMonth() + 1)).slice(-2);
+  const day = ("0" + value.getDate()).slice(-2);
+  return `${year}-${month}-${day}`;
+}
+function parseDate(value) {
+  if (value instanceof Date) {
+    return value;
+  }
+  const fullDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+  if (fullDate) {
+    const year = Number(fullDate[1]);
+    const month = Number(fullDate[2]) - 1;
+    const day = Number(fullDate[3]);
+    const date = /* @__PURE__ */ new Date(0);
+    date.setFullYear(year, month, day);
+    date.setHours(0, 0, 0, 0);
+    if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
+      return /* @__PURE__ */ new Date(NaN);
+    }
+    return date;
+  }
+  return new Date(value);
+}
+function parseDateTime(value) {
+  return new Date(value);
+}
+function mapValues(data, fn) {
+  const result = {};
+  for (const key of Object.keys(data)) {
+    result[key] = fn(data[key]);
+  }
+  return result;
+}
+function anyToJSON(value) {
+  return value;
+}
+function canConsumeForm(consumes) {
+  for (const consume of consumes) {
+    if (consume.contentType?.startsWith("multipart/form-data") == true) {
+      return true;
+    }
+  }
+  return false;
+}
+var JSONApiResponse = class {
+  constructor(raw, transformer = (jsonValue) => jsonValue) {
+    this.raw = raw;
+    this.transformer = transformer;
+  }
+  async value() {
+    return this.transformer(await this.raw.json());
+  }
+};
+var VoidApiResponse = class {
+  constructor(raw) {
+    this.raw = raw;
+  }
+  async value() {
+    return void 0;
+  }
+};
+var BlobApiResponse = class {
+  constructor(raw) {
+    this.raw = raw;
+  }
+  /**
+   * The body named after the Content-Disposition header, so that a download keeps the name the
+   * server gave it. A File is built from a native Blob; the Blob itself is named where there is no
+   * global File (Node.js before 20), where File cannot be constructed, or where the Blob is not the
+   * native one, as returned by an injected fetch implementation such as node-fetch, which a File
+   * would stringify instead of wrapping.
+   */
+  async value() {
+    const blob = await this.raw.blob();
+    const name = parseContentDispositionFilename(this.raw.headers) ?? "";
+    if (typeof File !== "undefined" && blob instanceof Blob) {
+      try {
+        return new File([blob], name, { type: blob.type });
+      } catch {
+      }
+    }
+    return Object.assign(blob, { name });
+  }
+};
+function parseContentDispositionFilename(headers) {
+  const params = parseHeaderParameters(headers.get("Content-Disposition") ?? "");
+  return basename(decodeExtValue(params.get("filename*"))) ?? basename(params.get("filename"));
+}
+function decodeExtValue(value) {
+  const match = value === void 0 ? null : /^utf-8'[^']*'(.*)$/i.exec(value);
+  try {
+    return match?.[1] !== void 0 ? decodeURIComponent(match[1]) : void 0;
+  } catch {
+    return void 0;
+  }
+}
+function parseHeaderParameters(value) {
+  const params = /* @__PURE__ */ new Map();
+  const parameter = /(?:^|;)\s*([^=;]+?)\s*=\s*(?:"((?:[^"\\]|\\.)*)"?|([^;]*))/g;
+  let match;
+  while ((match = parameter.exec(value)) !== null) {
+    const name = (match[1] ?? "").toLowerCase();
+    if (!params.has(name)) {
+      params.set(name, match[2] !== void 0 ? match[2].replace(/\\(.)/g, "$1") : (match[3] ?? "").trim());
+    }
+  }
+  return params;
+}
+function basename(name) {
+  const base = name?.split(/[\\/]/).pop();
+  return !base || base === "." || base === ".." ? void 0 : base;
+}
+var TextApiResponse = class {
+  constructor(raw) {
+    this.raw = raw;
+  }
+  async value() {
+    return await this.raw.text();
+  }
+};
+
+// clients/typescript/src/models/ClinicMembership.ts
+var ClinicMembershipRoleEnum = {
+  Dentist: "dentist",
+  Receptionist: "receptionist",
+  Patient: "patient"
+};
+function instanceOfClinicMembership(value) {
+  if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("slug" in value) || value["slug"] === void 0) return false;
+  if (!("timezone" in value) || value["timezone"] === void 0) return false;
+  if (!("role" in value) || value["role"] === void 0) return false;
+  if (!("isOwner" in value) || value["isOwner"] === void 0) return false;
+  return true;
+}
+function ClinicMembershipFromJSON(json) {
+  return ClinicMembershipFromJSONTyped(json, false);
+}
+function ClinicMembershipFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicId": json["clinicId"],
+    "name": json["name"],
+    "slug": json["slug"],
+    "timezone": json["timezone"],
+    "role": json["role"],
+    "isOwner": json["isOwner"]
+  };
+}
+function ClinicMembershipToJSON(json) {
+  return ClinicMembershipToJSONTyped(json, false);
+}
+function ClinicMembershipToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicId": value["clinicId"],
+    "name": value["name"],
+    "slug": value["slug"],
+    "timezone": value["timezone"],
+    "role": value["role"],
+    "isOwner": value["isOwner"]
+  };
+}
+
+// clients/typescript/src/models/User.ts
+var UserLanguageEnum = {
+  En: "en",
+  Ar: "ar"
+};
+function instanceOfUser(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("email" in value) || value["email"] === void 0) return false;
+  if (!("phone" in value) || value["phone"] === void 0) return false;
+  if (!("language" in value) || value["language"] === void 0) return false;
+  return true;
+}
+function UserFromJSON(json) {
+  return UserFromJSONTyped(json, false);
+}
+function UserFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "name": json["name"],
+    "email": json["email"],
+    "phone": json["phone"],
+    "language": json["language"]
+  };
+}
+function UserToJSON(json) {
+  return UserToJSONTyped(json, false);
+}
+function UserToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "name": value["name"],
+    "email": value["email"],
+    "phone": value["phone"],
+    "language": value["language"]
+  };
+}
+
+// clients/typescript/src/models/Account.ts
+function instanceOfAccount(value) {
+  if (!("user" in value) || value["user"] === void 0) return false;
+  if (!("clinics" in value) || value["clinics"] === void 0) return false;
+  return true;
+}
+function AccountFromJSON(json) {
+  return AccountFromJSONTyped(json, false);
+}
+function AccountFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "user": UserFromJSON(json["user"]),
+    "clinics": json["clinics"].map(ClinicMembershipFromJSON)
+  };
+}
+function AccountToJSON(json) {
+  return AccountToJSONTyped(json, false);
+}
+function AccountToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "user": UserToJSON(value["user"]),
+    "clinics": value["clinics"].map(ClinicMembershipToJSON)
+  };
+}
+
+// clients/typescript/src/models/ProfileUpdate.ts
+var ProfileUpdateLanguageEnum = {
+  En: "en",
+  Ar: "ar"
+};
+function instanceOfProfileUpdate(value) {
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("phone" in value) || value["phone"] === void 0) return false;
+  if (!("language" in value) || value["language"] === void 0) return false;
+  return true;
+}
+function ProfileUpdateFromJSON(json) {
+  return ProfileUpdateFromJSONTyped(json, false);
+}
+function ProfileUpdateFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "name": json["name"],
+    "phone": json["phone"],
+    "language": json["language"]
+  };
+}
+function ProfileUpdateToJSON(json) {
+  return ProfileUpdateToJSONTyped(json, false);
+}
+function ProfileUpdateToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "name": value["name"],
+    "phone": value["phone"],
+    "language": value["language"]
+  };
+}
+
+// clients/typescript/src/apis/AccountApi.ts
+var AccountApi = class extends BaseAPI {
+  /**
+   * Creates request options for createSession without sending the request
+   */
+  async createSessionRequestOpts() {
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/session`;
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Idempotently register a verified Firebase identity. No password is sent to this API. Existing accounts are returned without changing clinic roles.
+   */
+  async createSessionRaw(initOverrides) {
+    const requestOptions = await this.createSessionRequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => AccountFromJSON(jsonValue));
+  }
+  /**
+   * Idempotently register a verified Firebase identity. No password is sent to this API. Existing accounts are returned without changing clinic roles.
+   */
+  async createSession(initOverrides) {
+    const response = await this.createSessionRaw(initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getAccount without sending the request
+   */
+  async getAccountRequestOpts() {
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   */
+  async getAccountRaw(initOverrides) {
+    const requestOptions = await this.getAccountRequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => AccountFromJSON(jsonValue));
+  }
+  /**
+   */
+  async getAccount(initOverrides) {
+    const response = await this.getAccountRaw(initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for updateProfile without sending the request
+   */
+  async updateProfileRequestOpts(requestParameters) {
+    if (requestParameters["profileUpdate"] == null) {
+      throw new RequiredError(
+        "profileUpdate",
+        'Required parameter "profileUpdate" was null or undefined when calling updateProfile().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me`;
+    return {
+      path: urlPath,
+      method: "PATCH",
+      headers: headerParameters,
+      query: queryParameters,
+      body: ProfileUpdateToJSON(requestParameters["profileUpdate"])
+    };
+  }
+  /**
+   */
+  async updateProfileRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.updateProfileRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => UserFromJSON(jsonValue));
+  }
+  /**
+   */
+  async updateProfile(requestParameters, initOverrides) {
+    const response = await this.updateProfileRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
+// clients/typescript/src/models/EventsAccepted.ts
+function instanceOfEventsAccepted(value) {
+  if (!("accepted" in value) || value["accepted"] === void 0) return false;
+  return true;
+}
+function EventsAcceptedFromJSON(json) {
+  return EventsAcceptedFromJSONTyped(json, false);
+}
+function EventsAcceptedFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "accepted": json["accepted"]
+  };
+}
+function EventsAcceptedToJSON(json) {
+  return EventsAcceptedToJSONTyped(json, false);
+}
+function EventsAcceptedToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "accepted": value["accepted"]
+  };
+}
+
+// clients/typescript/src/models/UsageEvent.ts
+var UsageEventEventEnum = {
+  ScreenView: "screen_view",
+  ActionAttempt: "action_attempt",
+  ActionSuccess: "action_success",
+  ActionFailure: "action_failure",
+  FlowAbandon: "flow_abandon",
+  LoadComplete: "load_complete",
+  AppError: "app_error",
+  Download: "download",
+  Install: "install",
+  VideoConnection: "video_connection",
+  TutorialStart: "tutorial_start",
+  TutorialStep: "tutorial_step",
+  TutorialSkip: "tutorial_skip",
+  TutorialComplete: "tutorial_complete"
+};
+var UsageEventScreenEnum = {
+  Marketing: "marketing",
+  Signin: "signin",
+  Signup: "signup",
+  Verification: "verification",
+  Recovery: "recovery",
+  Profile: "profile",
+  ClinicSetup: "clinic_setup",
+  StaffInvite: "staff_invite",
+  Clinic: "clinic",
+  Booking: "booking",
+  Queue: "queue",
+  Appointment: "appointment",
+  Video: "video",
+  Downloads: "downloads"
+};
+var UsageEventOutcomeEnum = {
+  None: "none",
+  Success: "success",
+  Cancelled: "cancelled",
+  Network: "network",
+  Timeout: "timeout",
+  Validation: "validation",
+  Permission: "permission",
+  Unavailable: "unavailable",
+  Conflict: "conflict",
+  VerificationRequired: "verification_required",
+  Unknown: "unknown"
+};
+var UsageEventPlatformEnum = {
+  Web: "web",
+  Android: "android",
+  Ios: "ios"
+};
+var UsageEventDeviceEnum = {
+  Mobile: "mobile",
+  Tablet: "tablet",
+  Desktop: "desktop"
+};
+var UsageEventLanguageEnum = {
+  En: "en",
+  Ar: "ar"
+};
+var UsageEventModeEnum = {
+  Browser: "browser",
+  Pwa: "pwa",
+  Native: "native"
+};
+var UsageEventActionEnum = {
+  SignInGoogle: "sign_in_google",
+  SignInEmail: "sign_in_email",
+  Signup: "signup",
+  ResetPassword: "reset_password",
+  VerifyEmail: "verify_email",
+  SaveProfile: "save_profile",
+  ChangeEmail: "change_email",
+  DeleteAccount: "delete_account",
+  CreateClinic: "create_clinic",
+  EditClinic: "edit_clinic",
+  DeleteClinic: "delete_clinic",
+  InviteStaff: "invite_staff",
+  AcceptInvite: "accept_invite",
+  JoinClinic: "join_clinic",
+  SelectClinic: "select_clinic",
+  BookAppointment: "book_appointment",
+  RequestArrival: "request_arrival",
+  ConfirmArrival: "confirm_arrival",
+  StartConsultation: "start_consultation",
+  CompleteConsultation: "complete_consultation",
+  CancelAppointment: "cancel_appointment",
+  RequestVideo: "request_video",
+  AdmitVideo: "admit_video",
+  JoinVideo: "join_video",
+  LeaveVideo: "leave_video",
+  SwitchLanguage: "switch_language",
+  DownloadAndroid: "download_android",
+  InstallPwa: "install_pwa",
+  Tutorial: "tutorial"
+};
+function instanceOfUsageEvent(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("session" in value) || value["session"] === void 0) return false;
+  if (!("event" in value) || value["event"] === void 0) return false;
+  if (!("screen" in value) || value["screen"] === void 0) return false;
+  if (!("outcome" in value) || value["outcome"] === void 0) return false;
+  if (!("duration" in value) || value["duration"] === void 0) return false;
+  if (!("platform" in value) || value["platform"] === void 0) return false;
+  if (!("device" in value) || value["device"] === void 0) return false;
+  if (!("language" in value) || value["language"] === void 0) return false;
+  if (!("mode" in value) || value["mode"] === void 0) return false;
+  return true;
+}
+function UsageEventFromJSON(json) {
+  return UsageEventFromJSONTyped(json, false);
+}
+function UsageEventFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "session": json["session"],
+    "event": json["event"],
+    "screen": json["screen"],
+    "outcome": json["outcome"],
+    "duration": json["duration"],
+    "platform": json["platform"],
+    "device": json["device"],
+    "language": json["language"],
+    "mode": json["mode"],
+    "action": json["action"] == null ? void 0 : json["action"],
+    "step": json["step"] == null ? void 0 : json["step"]
+  };
+}
+function UsageEventToJSON(json) {
+  return UsageEventToJSONTyped(json, false);
+}
+function UsageEventToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "session": value["session"],
+    "event": value["event"],
+    "screen": value["screen"],
+    "outcome": value["outcome"],
+    "duration": value["duration"],
+    "platform": value["platform"],
+    "device": value["device"],
+    "language": value["language"],
+    "mode": value["mode"],
+    "action": value["action"],
+    "step": value["step"]
+  };
+}
+
+// clients/typescript/src/models/UsageBatch.ts
+function instanceOfUsageBatch(value) {
+  if (!("events" in value) || value["events"] === void 0) return false;
+  return true;
+}
+function UsageBatchFromJSON(json) {
+  return UsageBatchFromJSONTyped(json, false);
+}
+function UsageBatchFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "events": json["events"].map(UsageEventFromJSON)
+  };
+}
+function UsageBatchToJSON(json) {
+  return UsageBatchToJSONTyped(json, false);
+}
+function UsageBatchToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "events": value["events"].map(UsageEventToJSON)
+  };
+}
+
+// clients/typescript/src/apis/AnalyticsApi.ts
+var AnalyticsApi = class extends BaseAPI {
+  /**
+   * Creates request options for submitEvents without sending the request
+   */
+  async submitEventsRequestOpts(requestParameters) {
+    if (requestParameters["usageBatch"] == null) {
+      throw new RequiredError(
+        "usageBatch",
+        'Required parameter "usageBatch" was null or undefined when calling submitEvents().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    let urlPath = `/events`;
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: UsageBatchToJSON(requestParameters["usageBatch"])
+    };
+  }
+  /**
+   * Send a bounded categorical batch. No personal or clinical content is accepted. Clients honor tracking opt-out before collection. Retries reuse event IDs.
+   */
+  async submitEventsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.submitEventsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => EventsAcceptedFromJSON(jsonValue));
+  }
+  /**
+   * Send a bounded categorical batch. No personal or clinical content is accepted. Clients honor tracking opt-out before collection. Retries reuse event IDs.
+   */
+  async submitEvents(requestParameters, initOverrides) {
+    const response = await this.submitEventsRaw(requestParameters, initOverrides);
+    switch (response.raw.status) {
+      case 202:
+        return await response.value();
+      case 204:
+        return null;
+      default:
+        return await response.value();
+    }
+  }
+};
+
+// clients/typescript/src/models/ClinicCreate.ts
+function instanceOfClinicCreate(value) {
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("timezone" in value) || value["timezone"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function ClinicCreateFromJSON(json) {
+  return ClinicCreateFromJSONTyped(json, false);
+}
+function ClinicCreateFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "name": json["name"],
+    "timezone": json["timezone"],
+    "requestId": json["requestId"]
+  };
+}
+function ClinicCreateToJSON(json) {
+  return ClinicCreateToJSONTyped(json, false);
+}
+function ClinicCreateToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "name": value["name"],
+    "timezone": value["timezone"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/apis/ClinicsApi.ts
+var ClinicsApi = class extends BaseAPI {
+  /**
+   * Creates request options for createClinic without sending the request
+   */
+  async createClinicRequestOpts(requestParameters) {
+    if (requestParameters["clinicCreate"] == null) {
+      throw new RequiredError(
+        "clinicCreate",
+        'Required parameter "clinicCreate" was null or undefined when calling createClinic().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics`;
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: ClinicCreateToJSON(requestParameters["clinicCreate"])
+    };
+  }
+  /**
+   */
+  async createClinicRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.createClinicRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ClinicMembershipFromJSON(jsonValue));
+  }
+  /**
+   */
+  async createClinic(requestParameters, initOverrides) {
+    const response = await this.createClinicRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
+// clients/typescript/src/models/Health.ts
+var HealthStatusEnum = {
+  Ok: "ok"
+};
+function instanceOfHealth(value) {
+  if (!("status" in value) || value["status"] === void 0) return false;
+  if (value["status"] !== "ok") return false;
+  if (!("contractVersion" in value) || value["contractVersion"] === void 0) return false;
+  return true;
+}
+function HealthFromJSON(json) {
+  return HealthFromJSONTyped(json, false);
+}
+function HealthFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "status": json["status"],
+    "contractVersion": json["contractVersion"]
+  };
+}
+function HealthToJSON(json) {
+  return HealthToJSONTyped(json, false);
+}
+function HealthToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "status": value["status"],
+    "contractVersion": value["contractVersion"]
+  };
+}
+
+// clients/typescript/src/apis/SystemApi.ts
+var SystemApi = class extends BaseAPI {
+  /**
+   * Creates request options for getHealth without sending the request
+   */
+  async getHealthRequestOpts() {
+    const queryParameters = {};
+    const headerParameters = {};
+    let urlPath = `/health`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   */
+  async getHealthRaw(initOverrides) {
+    const requestOptions = await this.getHealthRequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => HealthFromJSON(jsonValue));
+  }
+  /**
+   */
+  async getHealth(initOverrides) {
+    const response = await this.getHealthRaw(initOverrides);
+    return await response.value();
+  }
+};
+
+// clients/typescript/src/models/ApiError.ts
+function instanceOfApiError(value) {
+  if (!("code" in value) || value["code"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function ApiErrorFromJSON(json) {
+  return ApiErrorFromJSONTyped(json, false);
+}
+function ApiErrorFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "code": json["code"],
+    "requestId": json["requestId"]
+  };
+}
+function ApiErrorToJSON(json) {
+  return ApiErrorToJSONTyped(json, false);
+}
+function ApiErrorToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "code": value["code"],
+    "requestId": value["requestId"]
+  };
+}
+export {
+  AccountApi,
+  AccountFromJSON,
+  AccountFromJSONTyped,
+  AccountToJSON,
+  AccountToJSONTyped,
+  AnalyticsApi,
+  ApiErrorFromJSON,
+  ApiErrorFromJSONTyped,
+  ApiErrorToJSON,
+  ApiErrorToJSONTyped,
+  BASE_PATH,
+  BaseAPI,
+  BlobApiResponse,
+  COLLECTION_FORMATS,
+  ClinicCreateFromJSON,
+  ClinicCreateFromJSONTyped,
+  ClinicCreateToJSON,
+  ClinicCreateToJSONTyped,
+  ClinicMembershipFromJSON,
+  ClinicMembershipFromJSONTyped,
+  ClinicMembershipRoleEnum,
+  ClinicMembershipToJSON,
+  ClinicMembershipToJSONTyped,
+  ClinicsApi,
+  Configuration,
+  DefaultConfig,
+  EventsAcceptedFromJSON,
+  EventsAcceptedFromJSONTyped,
+  EventsAcceptedToJSON,
+  EventsAcceptedToJSONTyped,
+  FetchError,
+  HealthFromJSON,
+  HealthFromJSONTyped,
+  HealthStatusEnum,
+  HealthToJSON,
+  HealthToJSONTyped,
+  JSONApiResponse,
+  ProfileUpdateFromJSON,
+  ProfileUpdateFromJSONTyped,
+  ProfileUpdateLanguageEnum,
+  ProfileUpdateToJSON,
+  ProfileUpdateToJSONTyped,
+  RequiredError,
+  ResponseError,
+  SystemApi,
+  TextApiResponse,
+  UsageBatchFromJSON,
+  UsageBatchFromJSONTyped,
+  UsageBatchToJSON,
+  UsageBatchToJSONTyped,
+  UsageEventActionEnum,
+  UsageEventDeviceEnum,
+  UsageEventEventEnum,
+  UsageEventFromJSON,
+  UsageEventFromJSONTyped,
+  UsageEventLanguageEnum,
+  UsageEventModeEnum,
+  UsageEventOutcomeEnum,
+  UsageEventPlatformEnum,
+  UsageEventScreenEnum,
+  UsageEventToJSON,
+  UsageEventToJSONTyped,
+  UserFromJSON,
+  UserFromJSONTyped,
+  UserLanguageEnum,
+  UserToJSON,
+  UserToJSONTyped,
+  VoidApiResponse,
+  anyToJSON,
+  canConsumeForm,
+  exists,
+  instanceOfAccount,
+  instanceOfApiError,
+  instanceOfClinicCreate,
+  instanceOfClinicMembership,
+  instanceOfEventsAccepted,
+  instanceOfHealth,
+  instanceOfProfileUpdate,
+  instanceOfUsageBatch,
+  instanceOfUsageEvent,
+  instanceOfUser,
+  mapValues,
+  parseContentDispositionFilename,
+  parseDate,
+  parseDateTime,
+  querystring,
+  serializeDate,
+  serializeDateTime
+};

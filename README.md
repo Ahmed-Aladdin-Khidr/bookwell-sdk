@@ -2,10 +2,12 @@
 
 Versioned OpenAPI is the shared source for the independent Node-compatible backend, React and native Flutter clients. Initial scope is health, accounts and clinic creation; this is not the complete clinic API yet.
 
-`npm ci && npm run validate` validates the YAML and authenticated operation identities. TypeScript Fetch and Dart Dio clients are generated with OpenAPI Generator7.28.0. Run `npm run generate`; CI builds both clients and rejects generated-source drift. Publication as versioned Git source is still pending. Consumers pin a reviewed tag/commit; never follow an unpinned default branch during release builds.
+`npm ci && npm run validate` validates the YAML and authenticated operation identities. TypeScript Fetch and Dart Dio clients are generated with OpenAPI Generator7.28.0. Run `npm run generate`; CI builds both clients and rejects generated-source drift. Generated clients are published as reviewed Git source. Consumers pin a reviewed tag/commit; never follow an unpinned default branch during release builds.
 
 Feature modules own their UI and workflow state. Flutter uses Riverpod generation for typed asynchronous providers and explicit notifiers for mutation workflows. The contract describes network data; it does not invent booking, admission or deletion state machines. Generated files are not hand-edited. CI must regenerate and fail on drift before client publication.
 
 The production server URL is planned, not deployed. Existing WordPress records require a verified migration before backend cutover.
 
 The three Dart templates are overrides of OpenAPI Generator7.28.0: the pubspec targets the pinned Dart3.12 SDK and compatible copy-with tooling; the API template suppresses only generator-produced unused imports, removing redundant per-import ignores. Generated API files are never edited directly. Client contract tests cover typed Arabic account round trips, unknown role rejection, bearer propagation and authorization errors. Generated Dart serializer files and dependency locks are committed for reproducible Git consumption.
+
+React and Node consumers import `@aladdin/bookwell-contract/client` from the pinned Git dependency. The committed ESM bundle and TypeScript declarations require no consumer-side generation or install scripts. After regenerating the contract, run `npm ci --prefix clients/typescript`, `npm run package:client` and `node --test`; CI repeats packaging and rejects artifact drift. Flutter consumes `clients/dart` from the same reviewed commit.
