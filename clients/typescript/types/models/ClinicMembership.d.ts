@@ -32,7 +32,7 @@ export interface ClinicMembership {
      */
     timezone: string;
     /**
-     *
+     * Generic practitioner role for all clinic specialties. Dentist is retained only for migration compatibility with existing WordPress memberships.
      */
     role: ClinicMembershipRoleEnum;
     /**
@@ -44,6 +44,7 @@ export interface ClinicMembership {
  * @export
  */
 export declare const ClinicMembershipRoleEnum: {
+    readonly Practitioner: "practitioner";
     readonly Dentist: "dentist";
     readonly Receptionist: "receptionist";
     readonly Patient: "patient";

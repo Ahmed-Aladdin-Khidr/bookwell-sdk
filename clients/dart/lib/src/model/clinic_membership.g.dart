@@ -157,6 +157,7 @@ Map<String, dynamic> _$ClinicMembershipToJson(ClinicMembership instance) =>
     };
 
 const _$ClinicMembershipRoleEnumEnumMap = {
+  ClinicMembershipRoleEnum.practitioner: 'practitioner',
   ClinicMembershipRoleEnum.dentist: 'dentist',
   ClinicMembershipRoleEnum.receptionist: 'receptionist',
   ClinicMembershipRoleEnum.patient: 'patient',

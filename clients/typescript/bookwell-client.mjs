@@ -384,6 +384,7 @@ var TextApiResponse = class {
 
 // clients/typescript/src/models/ClinicMembership.ts
 var ClinicMembershipRoleEnum = {
+  Practitioner: "practitioner",
   Dentist: "dentist",
   Receptionist: "receptionist",
   Patient: "patient"

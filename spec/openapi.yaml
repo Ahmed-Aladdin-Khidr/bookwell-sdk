@@ -153,7 +153,10 @@ components:
         name: {type: string, minLength: 2, maxLength: 100}
         slug: {type: string, pattern: '^[a-z0-9-]+$'}
         timezone: {type: string, example: Africa/Cairo}
-        role: {type: string, enum: [dentist, receptionist, patient]}
+        role:
+          type: string
+          description: Generic practitioner role for all clinic specialties. Dentist is retained only for migration compatibility with existing WordPress memberships.
+          enum: [practitioner, dentist, receptionist, patient]
         isOwner: {type: boolean}
     Account:
       type: object
