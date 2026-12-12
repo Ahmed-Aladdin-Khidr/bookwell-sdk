@@ -1,0 +1,159 @@
+openapi: 3.0.3
+info:
+  title: Bookwell clinic API
+  version: 0.1.0
+  description: >-
+    Initial account and clinic workspace contract for the independent backend.
+    Appointment, queue and consultation operations will be added in their feature PRs.
+    Firebase authenticates users; server membership grants clinic permissions.
+servers:
+  - url: https://api.booking.aladdinpop.com/v1
+    description: Planned production endpoint; not deployed yet.
+security:
+  - FirebaseBearer: []
+tags:
+  - name: System
+  - name: Account
+  - name: Clinics
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags: [System]
+      security: []
+      responses:
+        '200':
+          description: Service readiness without account or infrastructure secrets.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+  /me:
+    get:
+      operationId: getAccount
+      tags: [Account]
+      responses:
+        '200':
+          description: The authenticated profile and its clinic memberships.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Account'}
+        default: {$ref: '#/components/responses/ApiError'}
+    patch:
+      operationId: updateProfile
+      tags: [Account]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProfileUpdate'}
+      responses:
+        '200':
+          description: Updated profile.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /session:
+    post:
+      operationId: createSession
+      tags: [Account]
+      description: >-
+        Idempotently register a verified Firebase identity. No password is sent to this API.
+        Existing accounts are returned without changing clinic roles.
+      responses:
+        '200':
+          description: Existing or registered account.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Account'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics:
+    post:
+      operationId: createClinic
+      tags: [Clinics]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ClinicCreate'}
+      responses:
+        '201':
+          description: Created or replayed workspace for the same request identifier.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ClinicMembership'}
+        default: {$ref: '#/components/responses/ApiError'}
+components:
+  securitySchemes:
+    FirebaseBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: Firebase ID token
+      description: Verified issuer, audience, signature, expiry and verified email; never a client role claim.
+  responses:
+    ApiError:
+      description: Safe categorical error without SQL, tokens, credentials or patient details.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status, contractVersion]
+      properties:
+        status: {type: string, enum: [ok]}
+        contractVersion: {type: string, example: 0.1.0}
+    ApiError:
+      type: object
+      additionalProperties: false
+      required: [code, requestId]
+      properties:
+        code: {type: string, example: sign_in_required}
+        requestId: {type: string, maxLength: 64}
+    User:
+      type: object
+      additionalProperties: false
+      required: [id, name, email, phone, language]
+      properties:
+        id: {type: integer, format: int64, minimum: 1}
+        name: {type: string, maxLength: 100}
+        email: {type: string, format: email}
+        phone: {type: string, maxLength: 30}
+        language: {type: string, enum: [en, ar]}
+    ClinicMembership:
+      type: object
+      additionalProperties: false
+      required: [clinicId, name, slug, timezone, role, isOwner]
+      properties:
+        clinicId: {type: integer, format: int64, minimum: 1}
+        name: {type: string, minLength: 2, maxLength: 100}
+        slug: {type: string, pattern: '^[a-z0-9-]+$'}
+        timezone: {type: string, example: Africa/Cairo}
+        role: {type: string, enum: [dentist, receptionist, patient]}
+        isOwner: {type: boolean}
+    Account:
+      type: object
+      additionalProperties: false
+      required: [user, clinics]
+      properties:
+        user: {$ref: '#/components/schemas/User'}
+        clinics:
+          type: array
+          items: {$ref: '#/components/schemas/ClinicMembership'}
+    ProfileUpdate:
+      type: object
+      additionalProperties: false
+      required: [name, phone, language]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 100}
+        phone: {type: string, maxLength: 30, pattern: '^[0-9+() .-]*$'}
+        language: {type: string, enum: [en, ar]}
+    ClinicCreate:
+      type: object
+      additionalProperties: false
+      required: [name, timezone, requestId]
+      properties:
+        name: {type: string, minLength: 2, maxLength: 100}
+        timezone: {type: string, example: Africa/Cairo}
+        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
