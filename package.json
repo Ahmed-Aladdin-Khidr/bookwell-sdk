@@ -16,25 +16,49 @@
     "esbuild": "0.28.2"
   },
   "exports": {
-    "./validators/usage-batch": "./validators/usage-batch.mjs",
+    "./validators/usage-batch": {
+      "types": "./validators/usage-batch.d.mts",
+      "default": "./validators/usage-batch.mjs"
+    },
     "./schemas/usage-batch.json": "./schemas/usage-batch.json",
-    "./validators/profile-update": "./validators/profile-update.mjs",
+    "./validators/profile-update": {
+      "types": "./validators/profile-update.d.mts",
+      "default": "./validators/profile-update.mjs"
+    },
     "./schemas/profile-update.json": "./schemas/profile-update.json",
-    "./validators/clinic-create": "./validators/clinic-create.mjs",
+    "./validators/clinic-create": {
+      "types": "./validators/clinic-create.d.mts",
+      "default": "./validators/clinic-create.mjs"
+    },
     "./schemas/clinic-create.json": "./schemas/clinic-create.json",
     "./client": {
       "types": "./clients/typescript/types/index.d.ts",
       "import": "./clients/typescript/bookwell-client.mjs"
     },
-    "./validators/invitation-create": "./validators/invitation-create.mjs",
+    "./validators/invitation-create": {
+      "types": "./validators/invitation-create.d.mts",
+      "default": "./validators/invitation-create.mjs"
+    },
     "./schemas/invitation-create.json": "./schemas/invitation-create.json",
-    "./validators/invitation-accept": "./validators/invitation-accept.mjs",
+    "./validators/invitation-accept": {
+      "types": "./validators/invitation-accept.d.mts",
+      "default": "./validators/invitation-accept.mjs"
+    },
     "./schemas/invitation-accept.json": "./schemas/invitation-accept.json",
-    "./validators/directory-update": "./validators/directory-update.mjs",
+    "./validators/directory-update": {
+      "types": "./validators/directory-update.d.mts",
+      "default": "./validators/directory-update.mjs"
+    },
     "./schemas/directory-update.json": "./schemas/directory-update.json",
-    "./validators/directory-page": "./validators/directory-page.mjs",
+    "./validators/directory-page": {
+      "types": "./validators/directory-page.d.mts",
+      "default": "./validators/directory-page.mjs"
+    },
     "./schemas/directory-page.json": "./schemas/directory-page.json",
-    "./validators/public-clinic": "./validators/public-clinic.mjs",
+    "./validators/public-clinic": {
+      "types": "./validators/public-clinic.d.mts",
+      "default": "./validators/public-clinic.mjs"
+    },
     "./schemas/public-clinic.json": "./schemas/public-clinic.json"
   }
 }
