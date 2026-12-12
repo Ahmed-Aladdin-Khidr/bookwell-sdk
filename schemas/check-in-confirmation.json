@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirmPresent"
+  ],
+  "properties": {
+    "confirmPresent": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "Receptionist or owner has verified physical patient presence."
+    }
+  }
+}

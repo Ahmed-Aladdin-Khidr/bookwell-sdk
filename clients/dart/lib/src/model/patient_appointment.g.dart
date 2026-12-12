@@ -23,6 +23,10 @@ abstract class _$PatientAppointmentCWProxy {
 
   PatientAppointment status(PatientAppointmentStatusEnum status);
 
+  PatientAppointment arrivalRequestedAt(int? arrivalRequestedAt);
+
+  PatientAppointment checkedInAt(int? checkedInAt);
+
   PatientAppointment practitionerAvailable(bool practitionerAvailable);
 
   /// Creates a new instance with the provided field values.
@@ -42,6 +46,8 @@ abstract class _$PatientAppointmentCWProxy {
     int endsAt,
     PatientAppointmentKindEnum kind,
     PatientAppointmentStatusEnum status,
+    int? arrivalRequestedAt,
+    int? checkedInAt,
     bool practitionerAvailable,
   });
 }
@@ -80,6 +86,14 @@ class _$PatientAppointmentCWProxyImpl implements _$PatientAppointmentCWProxy {
       call(status: status);
 
   @override
+  PatientAppointment arrivalRequestedAt(int? arrivalRequestedAt) =>
+      call(arrivalRequestedAt: arrivalRequestedAt);
+
+  @override
+  PatientAppointment checkedInAt(int? checkedInAt) =>
+      call(checkedInAt: checkedInAt);
+
+  @override
   PatientAppointment practitionerAvailable(bool practitionerAvailable) =>
       call(practitionerAvailable: practitionerAvailable);
 
@@ -101,6 +115,8 @@ class _$PatientAppointmentCWProxyImpl implements _$PatientAppointmentCWProxy {
     Object? endsAt = const $CopyWithPlaceholder(),
     Object? kind = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
+    Object? arrivalRequestedAt = const $CopyWithPlaceholder(),
+    Object? checkedInAt = const $CopyWithPlaceholder(),
     Object? practitionerAvailable = const $CopyWithPlaceholder(),
   }) {
     return PatientAppointment(
@@ -137,6 +153,14 @@ class _$PatientAppointmentCWProxyImpl implements _$PatientAppointmentCWProxy {
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as PatientAppointmentStatusEnum,
+      arrivalRequestedAt: arrivalRequestedAt == const $CopyWithPlaceholder()
+          ? _value.arrivalRequestedAt
+          // ignore: cast_nullable_to_non_nullable
+          : arrivalRequestedAt as int?,
+      checkedInAt: checkedInAt == const $CopyWithPlaceholder()
+          ? _value.checkedInAt
+          // ignore: cast_nullable_to_non_nullable
+          : checkedInAt as int?,
       practitionerAvailable:
           practitionerAvailable == const $CopyWithPlaceholder() ||
               practitionerAvailable == null
@@ -196,6 +220,14 @@ PatientAppointment _$PatientAppointmentFromJson(Map<String, dynamic> json) =>
           'status',
           (v) => $enumDecode(_$PatientAppointmentStatusEnumEnumMap, v),
         ),
+        arrivalRequestedAt: $checkedConvert(
+          'arrivalRequestedAt',
+          (v) => (v as num?)?.toInt(),
+        ),
+        checkedInAt: $checkedConvert(
+          'checkedInAt',
+          (v) => (v as num?)?.toInt(),
+        ),
         practitionerAvailable: $checkedConvert(
           'practitionerAvailable',
           (v) => v as bool,
@@ -214,6 +246,8 @@ Map<String, dynamic> _$PatientAppointmentToJson(PatientAppointment instance) =>
       'endsAt': instance.endsAt,
       'kind': _$PatientAppointmentKindEnumEnumMap[instance.kind]!,
       'status': _$PatientAppointmentStatusEnumEnumMap[instance.status]!,
+      'arrivalRequestedAt': ?instance.arrivalRequestedAt,
+      'checkedInAt': ?instance.checkedInAt,
       'practitionerAvailable': instance.practitionerAvailable,
     };
 

@@ -6,5 +6,6 @@ export * from './AppointmentsApi';
 export * from './AvailabilityApi';
 export * from './ClinicsApi';
 export * from './DirectoryApi';
+export * from './ReceptionApi';
 export * from './StaffApi';
 export * from './SystemApi';

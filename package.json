@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -94,6 +94,26 @@
       "types": "./validators/patient-appointment-page.d.mts",
       "default": "./validators/patient-appointment-page.mjs"
     },
-    "./schemas/patient-appointment-page.json": "./schemas/patient-appointment-page.json"
+    "./schemas/patient-appointment-page.json": "./schemas/patient-appointment-page.json",
+    "./validators/arrival-request": {
+      "types": "./validators/arrival-request.d.mts",
+      "default": "./validators/arrival-request.mjs"
+    },
+    "./schemas/arrival-request.json": "./schemas/arrival-request.json",
+    "./validators/check-in-confirmation": {
+      "types": "./validators/check-in-confirmation.d.mts",
+      "default": "./validators/check-in-confirmation.mjs"
+    },
+    "./schemas/check-in-confirmation.json": "./schemas/check-in-confirmation.json",
+    "./validators/staff-appointment": {
+      "types": "./validators/staff-appointment.d.mts",
+      "default": "./validators/staff-appointment.mjs"
+    },
+    "./schemas/staff-appointment.json": "./schemas/staff-appointment.json",
+    "./validators/staff-appointment-page": {
+      "types": "./validators/staff-appointment-page.d.mts",
+      "default": "./validators/staff-appointment-page.mjs"
+    },
+    "./schemas/staff-appointment-page.json": "./schemas/staff-appointment-page.json"
   }
 }

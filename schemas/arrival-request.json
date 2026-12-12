@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirmPresent"
+  ],
+  "properties": {
+    "confirmPresent": {
+      "type": "boolean",
+      "enum": [
+        true
+      ],
+      "description": "Patient explicitly says they are at the clinic; not staff confirmation."
+    }
+  }
+}

@@ -38,6 +38,10 @@ class PatientAppointment {
 
     required  this.status,
 
+     this.arrivalRequestedAt,
+
+     this.checkedInAt,
+
     required  this.practitionerAvailable,
   });
 
@@ -142,6 +146,36 @@ class PatientAppointment {
 
 
 
+      /// First patient arrival request; optional for pre-arrival API compatibility.
+          // minimum: 1
+          // maximum: 9007199254740991
+  @JsonKey(
+
+    name: r'arrivalRequestedAt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? arrivalRequestedAt;
+
+
+
+      /// First staff-confirmed physical arrival; optional for pre-arrival API compatibility.
+          // minimum: 1
+          // maximum: 9007199254740991
+  @JsonKey(
+
+    name: r'checkedInAt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? checkedInAt;
+
+
+
       /// Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared.
   @JsonKey(
 
@@ -167,6 +201,8 @@ class PatientAppointment {
       other.endsAt == endsAt &&
       other.kind == kind &&
       other.status == status &&
+      other.arrivalRequestedAt == arrivalRequestedAt &&
+      other.checkedInAt == checkedInAt &&
       other.practitionerAvailable == practitionerAvailable;
 
     @override
@@ -179,6 +215,8 @@ class PatientAppointment {
         endsAt.hashCode +
         kind.hashCode +
         status.hashCode +
+        (arrivalRequestedAt == null ? 0 : arrivalRequestedAt.hashCode) +
+        (checkedInAt == null ? 0 : checkedInAt.hashCode) +
         practitionerAvailable.hashCode;
 
   factory PatientAppointment.fromJson(Map<String, dynamic> json) => _$PatientAppointmentFromJson(json);
