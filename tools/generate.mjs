@@ -9,3 +9,6 @@ function normalize(directory){for(const item of fs.readdirSync(directory,{withFi
  else if(/\.(?:ts|dart|md|yaml|yml|json)$/.test(item.name)){const value=fs.readFileSync(target,'utf8');fs.writeFileSync(target,value.split('\n').map(line=>line.trimEnd()).join('\n').trimEnd()+'\n');}
 }}
 normalize('clients');
+
+const validators=spawnSync(process.execPath,['tools/generate-validators.mjs'],{stdio:'inherit'});
+if(validators.status!==0)process.exit(validators.status||1);

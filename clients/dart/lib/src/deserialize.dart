@@ -2,8 +2,11 @@ import 'package:bookwell_sdk/src/model/account.dart';
 import 'package:bookwell_sdk/src/model/api_error.dart';
 import 'package:bookwell_sdk/src/model/clinic_create.dart';
 import 'package:bookwell_sdk/src/model/clinic_membership.dart';
+import 'package:bookwell_sdk/src/model/events_accepted.dart';
 import 'package:bookwell_sdk/src/model/health.dart';
 import 'package:bookwell_sdk/src/model/profile_update.dart';
+import 'package:bookwell_sdk/src/model/usage_batch.dart';
+import 'package:bookwell_sdk/src/model/usage_event.dart';
 import 'package:bookwell_sdk/src/model/user.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
@@ -32,10 +35,16 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ClinicCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicMembership':
           return ClinicMembership.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'EventsAccepted':
+          return EventsAccepted.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Health':
           return Health.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProfileUpdate':
           return ProfileUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'UsageBatch':
+          return UsageBatch.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'UsageEvent':
+          return UsageEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'User':
           return User.fromJson(value as Map<String, dynamic>) as ReturnType;
         default:
