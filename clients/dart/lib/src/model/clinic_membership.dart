@@ -82,6 +82,7 @@ class ClinicMembership {
 
 
 
+      /// Generic practitioner role for all clinic specialties. Dentist is retained only for migration compatibility with existing WordPress memberships.
   @JsonKey(
 
     name: r'role',
@@ -137,7 +138,10 @@ class ClinicMembership {
 
 }
 
+/// Generic practitioner role for all clinic specialties. Dentist is retained only for migration compatibility with existing WordPress memberships.
 enum ClinicMembershipRoleEnum {
+@JsonValue(r'practitioner')
+practitioner(r'practitioner'),
 @JsonValue(r'dentist')
 dentist(r'dentist'),
 @JsonValue(r'receptionist')
