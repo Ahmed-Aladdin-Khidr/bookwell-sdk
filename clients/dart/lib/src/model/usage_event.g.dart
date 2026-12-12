@@ -388,4 +388,6 @@ const _$UsageEventActionEnumEnumMap = {
   UsageEventActionEnum.browsePlatformClinics: 'browse_platform_clinics',
   UsageEventActionEnum.moderateClinic: 'moderate_clinic',
   UsageEventActionEnum.viewPlatformAudit: 'view_platform_audit',
+  UsageEventActionEnum.viewQueue: 'view_queue',
+  UsageEventActionEnum.refreshQueue: 'refresh_queue',
 };

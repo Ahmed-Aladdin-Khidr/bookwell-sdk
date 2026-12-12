@@ -12,8 +12,10 @@ import 'package:bookwell_sdk/src/api/analytics_api.dart';
 import 'package:bookwell_sdk/src/api/appointments_api.dart';
 import 'package:bookwell_sdk/src/api/availability_api.dart';
 import 'package:bookwell_sdk/src/api/clinics_api.dart';
+import 'package:bookwell_sdk/src/api/consultations_api.dart';
 import 'package:bookwell_sdk/src/api/directory_api.dart';
 import 'package:bookwell_sdk/src/api/platform_api.dart';
+import 'package:bookwell_sdk/src/api/queue_api.dart';
 import 'package:bookwell_sdk/src/api/reception_api.dart';
 import 'package:bookwell_sdk/src/api/staff_api.dart';
 import 'package:bookwell_sdk/src/api/system_api.dart';
@@ -139,6 +141,12 @@ class BookwellSdk {
     return ClinicsApi(dio);
   }
 
+  /// Get ConsultationsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  ConsultationsApi getConsultationsApi() {
+    return ConsultationsApi(dio);
+  }
+
   /// Get DirectoryApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   DirectoryApi getDirectoryApi() {
@@ -149,6 +157,12 @@ class BookwellSdk {
   /// by doing that all interceptors will not be executed
   PlatformApi getPlatformApi() {
     return PlatformApi(dio);
+  }
+
+  /// Get QueueApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  QueueApi getQueueApi() {
+    return QueueApi(dio);
   }
 
   /// Get ReceptionApi instance, base route and serializer can be overridden by a given but be careful,

@@ -49,3 +49,9 @@ Arrival contract0.8 separates a patient's arrival request from receptionist/owne
 ## Platform administration contract (0.9)
 
 A separate Platform API defines current admin access, aggregate overview, bounded clinic/audit pages and versioned, idempotent clinic publication moderation. Authority comes from a server-held allowlist of live verified Firebase UIDs, never clinic ownership or client claims. Pausing must atomically block discovery/new bookings while preserving existing patient care, and every change must have an audit entry. Generated clients and strict validators contain no patient contacts or provider secrets. See PLATFORM-ADMIN-ACCEPTANCE.md for implementation and launch evidence requirements; publishing this contract does not enable administration or production account writes.
+
+## Live queue and clinic consultation contract (0.10)
+
+Public queue reads expose only current clinic-day physical counts, without names, IDs or booking lists. Verified patients can privately read their own position in the assigned clinician queue; arrival requests alone do not join it. Position is not a promised waiting time. The contract specifies15second foreground refresh with background suspension, bounded retries and stale-state feedback.
+
+Separate confirmed start/complete operations belong only to the current assigned practitioner, not reception or ownership alone. The backend must enforce one simultaneous consultation per clinician across clinics, immutable first timestamps, live authorization, atomic races and no backward transitions on retries. Video admission remains separate. Generated clients and validators prove wire boundaries only; see QUEUE-ACCEPTANCE.md for backend/client/runtime/analytics launch evidence still required.

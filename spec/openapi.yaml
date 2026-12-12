@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.9.0
+  version: 0.10.0
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
-    Patient arrival and receptionist check-in are explicit separate operations. Live queue and consultations follow in separate features.
+    Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
     Firebase authenticates users; server membership grants clinic permissions.
 servers:
   - url: https://api.booking.aladdinpop.com/v1
@@ -18,11 +18,113 @@ tags:
   - name: Staff
   - name: Directory
   - name: Appointments
+  - name: Queue
+  - name: Consultations
   - name: Reception
   - name: Availability
   - name: Platform
   - name: Analytics
 paths:
+  /directory/{slug}/queue:
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema: {type: string, pattern: '^clinic-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', maxLength: 43}
+    get:
+      operationId: getPublicClinicQueue
+      tags: [Queue]
+      security: []
+      description: >-
+        Current clinic-local-day physical waiting/in-consultation totals for an active owner-published clinic.
+        No patient names, identifiers, contact details, booking lists or individual tickets are exposed.
+        Withdrawn/platform-paused clinics return404. No Firebase guest session is created.
+      responses:
+        '200':
+          description: Clinic-wide operational totals, not a promised waiting time.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ClinicQueue'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /me/appointments/{appointmentId}/queue:
+    parameters:
+      - name: appointmentId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    get:
+      operationId: getMyAppointmentQueue
+      tags: [Queue]
+      description: >-
+        Live-verified patient ownership is required. Existing care remains available after publication withdrawal
+        or platform pause. A position exists only while physically checked-in today for a current practitioner.
+        Order is first check-in timestamp then appointment ID within this clinician's clinic-local-day queue;
+        it does not promise an appointment time or expose anyone else's identity.
+      responses:
+        '200':
+          description: Own current appointment state and clinician queue position, without other patients.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MyAppointmentQueue'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/appointments/{appointmentId}/consultation/start:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+      - name: appointmentId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    post:
+      operationId: startClinicConsultation
+      tags: [Consultations]
+      description: >-
+        Start only a physically checked-in appointment on its clinic-local day.
+        The current assigned practitioner must be live and authorized. Clinic ownership alone and reception roles
+        do not grant clinical transitions. Server timestamps and state are authoritative; no patient IDs,
+        replacement clinician, diagnosis or medical notes are accepted. A clinician cannot start a second
+        simultaneous consultation, including in another clinic. Identical retries return current state without
+        moving completed/cancelled records backwards. Video admission is a separate feature.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConsultationStart'}
+      responses:
+        '200':
+          description: Current private staff appointment after the guarded transition or matching retry.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StaffAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/appointments/{appointmentId}/consultation/complete:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+      - name: appointmentId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    post:
+      operationId: completeClinicConsultation
+      tags: [Consultations]
+      description: >-
+        Complete only an already started physical consultation; an overnight consultation can still be completed.
+        The current assigned practitioner must be live and authorized. Clinic ownership alone and reception roles
+        do not grant clinical transitions. Server timestamps and state are authoritative; no patient IDs,
+        replacement clinician, diagnosis or medical notes are accepted. A clinician cannot start a second
+        simultaneous consultation, including in another clinic. Identical retries return current state without
+        moving completed/cancelled records backwards. Video admission is a separate feature.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConsultationComplete'}
+      responses:
+        '200':
+          description: Current private staff appointment after the guarded transition or matching retry.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StaffAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
   /platform/access:
     get:
       operationId: getPlatformAccess
@@ -716,6 +818,39 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/ApiError'}
   schemas:
+    ClinicQueue:
+      type: object
+      additionalProperties: false
+      required: [clinicDay, waiting, inConsultation, generatedAt, refreshAfterSeconds]
+      properties:
+        clinicDay: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'}
+        waiting: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991, description: 'Physically checked-in patients across the whole clinic, excluding video and completed/cancelled records.'}
+        inConsultation: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        generatedAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        refreshAfterSeconds: {type: integer, enum: [15]}
+    MyAppointmentQueue:
+      type: object
+      additionalProperties: false
+      required: [queue, status, position, practitionerAvailable, clinicianInConsultation, isCurrentClinicDay]
+      properties:
+        queue: {$ref: '#/components/schemas/ClinicQueue'}
+        status: {type: string, enum: [scheduled, checked_in, in_consultation, completed, cancelled, no_show]}
+        position: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991, nullable: true, description: 'Own one-based position in the assigned clinician queue only; null before check-in, outside the appointment day, on handover, after start or in any terminal state.'}
+        practitionerAvailable: {type: boolean}
+        clinicianInConsultation: {type: boolean, description: 'Whether the assigned clinician is currently with a patient; never an identity or consultation record.'}
+        isCurrentClinicDay: {type: boolean}
+    ConsultationStart:
+      type: object
+      additionalProperties: false
+      required: [confirmStart]
+      properties:
+        confirmStart: {type: boolean, enum: [true]}
+    ConsultationComplete:
+      type: object
+      additionalProperties: false
+      required: [confirmComplete]
+      properties:
+        confirmComplete: {type: boolean, enum: [true]}
     PlatformAccess:
       type: object
       additionalProperties: false
@@ -1096,7 +1231,7 @@ components:
         mode: {type: string, enum: [browser, pwa, native]}
         action:
           type: string
-          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit]
+          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit, view_queue, refresh_queue]
         step: {type: integer, minimum: 1, maximum: 12}
     UsageBatch:
       type: object

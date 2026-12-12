@@ -524,7 +524,11 @@ browsePlatformClinics(r'browse_platform_clinics'),
 @JsonValue(r'moderate_clinic')
 moderateClinic(r'moderate_clinic'),
 @JsonValue(r'view_platform_audit')
-viewPlatformAudit(r'view_platform_audit');
+viewPlatformAudit(r'view_platform_audit'),
+@JsonValue(r'view_queue')
+viewQueue(r'view_queue'),
+@JsonValue(r'refresh_queue')
+refreshQueue(r'refresh_queue');
 
 const UsageEventActionEnum(this.value);
 
