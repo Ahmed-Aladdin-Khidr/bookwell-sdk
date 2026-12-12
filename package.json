@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -79,6 +79,21 @@
       "types": "./validators/managed-slot.d.mts",
       "default": "./validators/managed-slot.mjs"
     },
-    "./schemas/managed-slot.json": "./schemas/managed-slot.json"
+    "./schemas/managed-slot.json": "./schemas/managed-slot.json",
+    "./validators/appointment-create": {
+      "types": "./validators/appointment-create.d.mts",
+      "default": "./validators/appointment-create.mjs"
+    },
+    "./schemas/appointment-create.json": "./schemas/appointment-create.json",
+    "./validators/patient-appointment": {
+      "types": "./validators/patient-appointment.d.mts",
+      "default": "./validators/patient-appointment.mjs"
+    },
+    "./schemas/patient-appointment.json": "./schemas/patient-appointment.json",
+    "./validators/patient-appointment-page": {
+      "types": "./validators/patient-appointment-page.d.mts",
+      "default": "./validators/patient-appointment-page.mjs"
+    },
+    "./schemas/patient-appointment-page.json": "./schemas/patient-appointment-page.json"
   }
 }

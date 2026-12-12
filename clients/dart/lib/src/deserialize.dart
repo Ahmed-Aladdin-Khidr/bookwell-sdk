@@ -1,6 +1,9 @@
 import 'package:bookwell_sdk/src/model/account.dart';
 import 'package:bookwell_sdk/src/model/action_result.dart';
 import 'package:bookwell_sdk/src/model/api_error.dart';
+import 'package:bookwell_sdk/src/model/appointment_clinic.dart';
+import 'package:bookwell_sdk/src/model/appointment_create.dart';
+import 'package:bookwell_sdk/src/model/appointment_practitioner.dart';
 import 'package:bookwell_sdk/src/model/clinic_create.dart';
 import 'package:bookwell_sdk/src/model/clinic_membership.dart';
 import 'package:bookwell_sdk/src/model/directory_page.dart';
@@ -16,6 +19,8 @@ import 'package:bookwell_sdk/src/model/invitation_preview.dart';
 import 'package:bookwell_sdk/src/model/invitations_page.dart';
 import 'package:bookwell_sdk/src/model/managed_slot.dart';
 import 'package:bookwell_sdk/src/model/managed_slot_page.dart';
+import 'package:bookwell_sdk/src/model/patient_appointment.dart';
+import 'package:bookwell_sdk/src/model/patient_appointment_page.dart';
 import 'package:bookwell_sdk/src/model/profile_update.dart';
 import 'package:bookwell_sdk/src/model/public_clinic.dart';
 import 'package:bookwell_sdk/src/model/public_clinic_summary.dart';
@@ -53,6 +58,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ActionResult.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ApiError':
           return ApiError.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AppointmentClinic':
+          return AppointmentClinic.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AppointmentCreate':
+          return AppointmentCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AppointmentPractitioner':
+          return AppointmentPractitioner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicCreate':
           return ClinicCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicMembership':
@@ -83,6 +94,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ManagedSlot.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManagedSlotPage':
           return ManagedSlotPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PatientAppointment':
+          return PatientAppointment.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PatientAppointmentPage':
+          return PatientAppointmentPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProfileUpdate':
           return ProfileUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicClinic':

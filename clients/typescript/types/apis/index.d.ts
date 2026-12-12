@@ -1,5 +1,6 @@
 export * from './AccountApi';
 export * from './AnalyticsApi';
+export * from './AppointmentsApi';
 export * from './AvailabilityApi';
 export * from './ClinicsApi';
 export * from './DirectoryApi';

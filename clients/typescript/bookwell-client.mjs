@@ -939,6 +939,394 @@ var AnalyticsApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/AppointmentCreate.ts
+function instanceOfAppointmentCreate(value) {
+  if (!("slotId" in value) || value["slotId"] === void 0) return false;
+  if (!("confirmClinicAccess" in value) || value["confirmClinicAccess"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function AppointmentCreateFromJSON(json) {
+  return AppointmentCreateFromJSONTyped(json, false);
+}
+function AppointmentCreateFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "slotId": json["slotId"],
+    "confirmClinicAccess": json["confirmClinicAccess"],
+    "requestId": json["requestId"]
+  };
+}
+function AppointmentCreateToJSON(json) {
+  return AppointmentCreateToJSONTyped(json, false);
+}
+function AppointmentCreateToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "slotId": value["slotId"],
+    "confirmClinicAccess": value["confirmClinicAccess"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/models/AppointmentPractitioner.ts
+function instanceOfAppointmentPractitioner(value) {
+  if (!("publicName" in value) || value["publicName"] === void 0) return false;
+  if (!("publicNameAr" in value) || value["publicNameAr"] === void 0) return false;
+  return true;
+}
+function AppointmentPractitionerFromJSON(json) {
+  return AppointmentPractitionerFromJSONTyped(json, false);
+}
+function AppointmentPractitionerFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "publicName": json["publicName"],
+    "publicNameAr": json["publicNameAr"]
+  };
+}
+function AppointmentPractitionerToJSON(json) {
+  return AppointmentPractitionerToJSONTyped(json, false);
+}
+function AppointmentPractitionerToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "publicName": value["publicName"],
+    "publicNameAr": value["publicNameAr"]
+  };
+}
+
+// clients/typescript/src/models/AppointmentClinic.ts
+function instanceOfAppointmentClinic(value) {
+  if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
+  if (!("slug" in value) || value["slug"] === void 0) return false;
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("nameAr" in value) || value["nameAr"] === void 0) return false;
+  if (!("location" in value) || value["location"] === void 0) return false;
+  if (!("locationAr" in value) || value["locationAr"] === void 0) return false;
+  if (!("publicPhone" in value) || value["publicPhone"] === void 0) return false;
+  if (!("publicEmail" in value) || value["publicEmail"] === void 0) return false;
+  if (!("timezone" in value) || value["timezone"] === void 0) return false;
+  return true;
+}
+function AppointmentClinicFromJSON(json) {
+  return AppointmentClinicFromJSONTyped(json, false);
+}
+function AppointmentClinicFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicId": json["clinicId"],
+    "slug": json["slug"],
+    "name": json["name"],
+    "nameAr": json["nameAr"],
+    "location": json["location"],
+    "locationAr": json["locationAr"],
+    "publicPhone": json["publicPhone"],
+    "publicEmail": json["publicEmail"],
+    "timezone": json["timezone"]
+  };
+}
+function AppointmentClinicToJSON(json) {
+  return AppointmentClinicToJSONTyped(json, false);
+}
+function AppointmentClinicToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicId": value["clinicId"],
+    "slug": value["slug"],
+    "name": value["name"],
+    "nameAr": value["nameAr"],
+    "location": value["location"],
+    "locationAr": value["locationAr"],
+    "publicPhone": value["publicPhone"],
+    "publicEmail": value["publicEmail"],
+    "timezone": value["timezone"]
+  };
+}
+
+// clients/typescript/src/models/PatientAppointment.ts
+var PatientAppointmentKindEnum = {
+  Clinic: "clinic",
+  Video: "video"
+};
+var PatientAppointmentStatusEnum = {
+  Scheduled: "scheduled",
+  CheckedIn: "checked_in",
+  InConsultation: "in_consultation",
+  Completed: "completed",
+  Cancelled: "cancelled",
+  NoShow: "no_show"
+};
+function instanceOfPatientAppointment(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("slotId" in value) || value["slotId"] === void 0) return false;
+  if (!("clinic" in value) || value["clinic"] === void 0) return false;
+  if (!("practitioner" in value) || value["practitioner"] === void 0) return false;
+  if (!("startsAt" in value) || value["startsAt"] === void 0) return false;
+  if (!("endsAt" in value) || value["endsAt"] === void 0) return false;
+  if (!("kind" in value) || value["kind"] === void 0) return false;
+  if (!("status" in value) || value["status"] === void 0) return false;
+  if (!("practitionerAvailable" in value) || value["practitionerAvailable"] === void 0) return false;
+  return true;
+}
+function PatientAppointmentFromJSON(json) {
+  return PatientAppointmentFromJSONTyped(json, false);
+}
+function PatientAppointmentFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "slotId": json["slotId"],
+    "clinic": AppointmentClinicFromJSON(json["clinic"]),
+    "practitioner": AppointmentPractitionerFromJSON(json["practitioner"]),
+    "startsAt": json["startsAt"],
+    "endsAt": json["endsAt"],
+    "kind": json["kind"],
+    "status": json["status"],
+    "practitionerAvailable": json["practitionerAvailable"]
+  };
+}
+function PatientAppointmentToJSON(json) {
+  return PatientAppointmentToJSONTyped(json, false);
+}
+function PatientAppointmentToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "slotId": value["slotId"],
+    "clinic": AppointmentClinicToJSON(value["clinic"]),
+    "practitioner": AppointmentPractitionerToJSON(value["practitioner"]),
+    "startsAt": value["startsAt"],
+    "endsAt": value["endsAt"],
+    "kind": value["kind"],
+    "status": value["status"],
+    "practitionerAvailable": value["practitionerAvailable"]
+  };
+}
+
+// clients/typescript/src/models/PatientAppointmentPage.ts
+function instanceOfPatientAppointmentPage(value) {
+  if (!("appointments" in value) || value["appointments"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function PatientAppointmentPageFromJSON(json) {
+  return PatientAppointmentPageFromJSONTyped(json, false);
+}
+function PatientAppointmentPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "appointments": json["appointments"].map(PatientAppointmentFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function PatientAppointmentPageToJSON(json) {
+  return PatientAppointmentPageToJSONTyped(json, false);
+}
+function PatientAppointmentPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "appointments": value["appointments"].map(PatientAppointmentToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
+// clients/typescript/src/apis/AppointmentsApi.ts
+var AppointmentsApi = class extends BaseAPI {
+  /**
+   * Creates request options for bookAppointment without sending the request
+   */
+  async bookAppointmentRequestOpts(requestParameters) {
+    if (requestParameters["appointmentCreate"] == null) {
+      throw new RequiredError(
+        "appointmentCreate",
+        'Required parameter "appointmentCreate" was null or undefined when calling bookAppointment().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/appointments`;
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: AppointmentCreateToJSON(requestParameters["appointmentCreate"])
+    };
+  }
+  /**
+   * A verified account books one upcoming open slot from a published clinic, with explicit consent to share its profile/contact details with that clinic team. The patient identity, clinic, clinician, public clinic contact snapshot and exact instants are derived by the server. Never submit a patient/account ID, role, status or replacement contact fields. The write atomically claims the slot, rejects overlapping active patient appointments across clinics and adds patient membership only if no membership exists, without changing staff roles. A matching patient/requestId retry returns the original appointment in its current state; changed input conflicts and a cancelled intent is never silently reopened. Booking creates scheduled status; it does not confirm physical arrival or send a booking email.
+   */
+  async bookAppointmentRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.bookAppointmentRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PatientAppointmentFromJSON(jsonValue));
+  }
+  /**
+   * A verified account books one upcoming open slot from a published clinic, with explicit consent to share its profile/contact details with that clinic team. The patient identity, clinic, clinician, public clinic contact snapshot and exact instants are derived by the server. Never submit a patient/account ID, role, status or replacement contact fields. The write atomically claims the slot, rejects overlapping active patient appointments across clinics and adds patient membership only if no membership exists, without changing staff roles. A matching patient/requestId retry returns the original appointment in its current state; changed input conflicts and a cancelled intent is never silently reopened. Booking creates scheduled status; it does not confirm physical arrival or send a booking email.
+   */
+  async bookAppointment(requestParameters, initOverrides) {
+    const response = await this.bookAppointmentRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for cancelMyAppointment without sending the request
+   */
+  async cancelMyAppointmentRequestOpts(requestParameters) {
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling cancelMyAppointment().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/appointments/{appointmentId}`;
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "DELETE",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * A patient may cancel their own scheduled or checked-in appointment, never another patient\'s record or an in-progress/completed consultation. Repeated cancellation is idempotent. State and ownership are rechecked inside the write. Only a still-future slot assigned to a current non-revoked practitioner can reopen; otherwise it is withdrawn. Records remain durable. Staff cancellation, arrival confirmation and handover are separate operations.
+   */
+  async cancelMyAppointmentRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.cancelMyAppointmentRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PatientAppointmentFromJSON(jsonValue));
+  }
+  /**
+   * A patient may cancel their own scheduled or checked-in appointment, never another patient\'s record or an in-progress/completed consultation. Repeated cancellation is idempotent. State and ownership are rechecked inside the write. Only a still-future slot assigned to a current non-revoked practitioner can reopen; otherwise it is withdrawn. Records remain durable. Staff cancellation, arrival confirmation and handover are separate operations.
+   */
+  async cancelMyAppointment(requestParameters, initOverrides) {
+    const response = await this.cancelMyAppointmentRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getMyAppointment without sending the request
+   */
+  async getMyAppointmentRequestOpts(requestParameters) {
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling getMyAppointment().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/appointments/{appointmentId}`;
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Patient ownership is checked on the server; an unrelated appointment is not found. Withdrawing public discovery never erases an existing patient\'s private appointment.
+   */
+  async getMyAppointmentRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getMyAppointmentRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PatientAppointmentFromJSON(jsonValue));
+  }
+  /**
+   * Patient ownership is checked on the server; an unrelated appointment is not found. Withdrawing public discovery never erases an existing patient\'s private appointment.
+   */
+  async getMyAppointment(requestParameters, initOverrides) {
+    const response = await this.getMyAppointmentRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for listMyAppointments without sending the request
+   */
+  async listMyAppointmentsRequestOpts(requestParameters) {
+    const queryParameters = {};
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/appointments`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Only appointments owned by the verified account, including cancelled/history records. Chronological pages use startsAt/id; refresh from the first page to reconcile later state changes. Other patients, private staff contacts and internal clinic labels are excluded.
+   */
+  async listMyAppointmentsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.listMyAppointmentsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PatientAppointmentPageFromJSON(jsonValue));
+  }
+  /**
+   * Only appointments owned by the verified account, including cancelled/history records. Chronological pages use startsAt/id; refresh from the first page to reconcile later state changes. Other patients, private staff contacts and internal clinic labels are excluded.
+   */
+  async listMyAppointments(requestParameters = {}, initOverrides) {
+    const response = await this.listMyAppointmentsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
 // clients/typescript/src/models/ManagedSlot.ts
 var ManagedSlotKindEnum = {
   Clinic: "clinic",
@@ -2628,6 +3016,19 @@ export {
   ApiErrorFromJSONTyped,
   ApiErrorToJSON,
   ApiErrorToJSONTyped,
+  AppointmentClinicFromJSON,
+  AppointmentClinicFromJSONTyped,
+  AppointmentClinicToJSON,
+  AppointmentClinicToJSONTyped,
+  AppointmentCreateFromJSON,
+  AppointmentCreateFromJSONTyped,
+  AppointmentCreateToJSON,
+  AppointmentCreateToJSONTyped,
+  AppointmentPractitionerFromJSON,
+  AppointmentPractitionerFromJSONTyped,
+  AppointmentPractitionerToJSON,
+  AppointmentPractitionerToJSONTyped,
+  AppointmentsApi,
   AvailabilityApi,
   BASE_PATH,
   BaseAPI,
@@ -2706,6 +3107,16 @@ export {
   ManagedSlotStatusEnum,
   ManagedSlotToJSON,
   ManagedSlotToJSONTyped,
+  PatientAppointmentFromJSON,
+  PatientAppointmentFromJSONTyped,
+  PatientAppointmentKindEnum,
+  PatientAppointmentPageFromJSON,
+  PatientAppointmentPageFromJSONTyped,
+  PatientAppointmentPageToJSON,
+  PatientAppointmentPageToJSONTyped,
+  PatientAppointmentStatusEnum,
+  PatientAppointmentToJSON,
+  PatientAppointmentToJSONTyped,
   ProfileUpdateFromJSON,
   ProfileUpdateFromJSONTyped,
   ProfileUpdateLanguageEnum,
@@ -2781,6 +3192,9 @@ export {
   instanceOfAccount,
   instanceOfActionResult,
   instanceOfApiError,
+  instanceOfAppointmentClinic,
+  instanceOfAppointmentCreate,
+  instanceOfAppointmentPractitioner,
   instanceOfClinicCreate,
   instanceOfClinicMembership,
   instanceOfDirectoryPage,
@@ -2796,6 +3210,8 @@ export {
   instanceOfInvitationsPage,
   instanceOfManagedSlot,
   instanceOfManagedSlotPage,
+  instanceOfPatientAppointment,
+  instanceOfPatientAppointmentPage,
   instanceOfProfileUpdate,
   instanceOfPublicClinic,
   instanceOfPublicClinicSummary,
