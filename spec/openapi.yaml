@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.8.0
+  version: 0.9.0
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
     Patient arrival and receptionist check-in are explicit separate operations. Live queue and consultations follow in separate features.
@@ -20,8 +20,91 @@ tags:
   - name: Appointments
   - name: Reception
   - name: Availability
+  - name: Platform
   - name: Analytics
 paths:
+  /platform/access:
+    get:
+      operationId: getPlatformAccess
+      tags: [Platform]
+      description: >-
+        Platform permission is granted only by a server-configured allowlist of live verified Firebase UIDs.
+        Clinic ownership, email addresses and client claims do not grant this permission.
+        Missing or revoked permission returns 403, never platform data.
+      responses:
+        '200':
+          description: Current verified platform administrator.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlatformAccess'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /platform/overview:
+    get:
+      operationId: getPlatformOverview
+      tags: [Platform]
+      description: Aggregate operational counts only. No patient contacts, clinical records or provider credentials.
+      responses:
+        '200':
+          description: Current aggregate counts; failures never masquerade as zero counts.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlatformOverview'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /platform/clinics:
+    get:
+      operationId: getPlatformClinics
+      tags: [Platform]
+      parameters:
+        - {$ref: '#/components/parameters/PageLimit'}
+        - {$ref: '#/components/parameters/PlatformAfter'}
+      responses:
+        '200':
+          description: Private bounded clinic listing without patient or staff contacts.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlatformClinicPage'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /platform/clinics/{clinicId}/moderation:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+    patch:
+      operationId: updatePlatformClinicModeration
+      tags: [Platform]
+      description: >-
+        Atomically change directory and new-booking eligibility with an audit entry.
+        Pausing hides public directory/availability and prevents new bookings; existing appointment access,
+        cancellation and clinic care continue. Clinic owners cannot override a platform pause.
+        Version mismatch returns 409. An identical requestId replay returns the original result;
+        reusing it with different input returns 409. No arbitrary text or client actor identity is accepted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlatformModerationUpdate'}
+      responses:
+        '200':
+          description: Committed moderation state.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlatformClinic'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /platform/audit:
+    get:
+      operationId: getPlatformAudit
+      tags: [Platform]
+      description: >-
+        Private append-only moderation history, ascending by audit ID. Actor keys are server-generated
+        pseudonyms; Firebase UIDs, emails, tokens and raw request data are never returned.
+      parameters:
+        - {$ref: '#/components/parameters/PageLimit'}
+        - {$ref: '#/components/parameters/PlatformAfter'}
+      responses:
+        '200':
+          description: Bounded moderation audit history.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlatformAuditPage'}
+        default: {$ref: '#/components/responses/ApiError'}
   /health:
     get:
       operationId: getHealth
@@ -593,6 +676,10 @@ paths:
         default: {$ref: '#/components/responses/ApiError'}
 components:
   parameters:
+    PlatformAfter:
+      name: after
+      in: query
+      schema: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991, default: 0}
     SlotFrom:
       name: from
       in: query
@@ -629,6 +716,78 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/ApiError'}
   schemas:
+    PlatformAccess:
+      type: object
+      additionalProperties: false
+      required: [role]
+      properties:
+        role: {type: string, enum: [platform_admin]}
+    PlatformOverview:
+      type: object
+      additionalProperties: false
+      required: [registeredAccounts, clinics, publishedClinics, pausedClinics, scheduledAppointments, checkedInAppointments, usageEventsLast24Hours, generatedAt]
+      properties:
+        registeredAccounts: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        clinics: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        publishedClinics: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        pausedClinics: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        scheduledAppointments: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        checkedInAppointments: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        usageEventsLast24Hours: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        generatedAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+    PlatformClinic:
+      type: object
+      additionalProperties: false
+      required: [clinicId, name, slug, timezone, published, moderationStatus, moderationVersion]
+      properties:
+        clinicId: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        name: {type: string, minLength: 2, maxLength: 100}
+        slug: {type: string, pattern: '^[a-z0-9-]+$'}
+        timezone: {type: string, minLength: 1, maxLength: 100}
+        published: {type: boolean, description: Whether the owner requested publication; a platform pause still hides it.}
+        moderationStatus: {type: string, enum: [active, paused]}
+        moderationVersion: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+    PlatformClinicPage:
+      type: object
+      additionalProperties: false
+      required: [clinics, nextAfter]
+      properties:
+        clinics:
+          type: array
+          maxItems: 100
+          items: {$ref: '#/components/schemas/PlatformClinic'}
+        nextAfter: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991, nullable: true}
+    PlatformModerationUpdate:
+      type: object
+      additionalProperties: false
+      required: [status, reason, expectedVersion, requestId]
+      properties:
+        status: {type: string, enum: [active, paused]}
+        reason: {type: string, enum: [quality_review, owner_request, security_review, resolved]}
+        expectedVersion: {type: integer, format: int64, minimum: 0, maximum: 9007199254740990}
+        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
+    PlatformAuditEntry:
+      type: object
+      additionalProperties: false
+      required: [id, clinicId, actorKey, status, reason, version, occurredAt]
+      properties:
+        id: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        clinicId: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        actorKey: {type: string, pattern: '^[a-f0-9]{64}$'}
+        status: {type: string, enum: [active, paused]}
+        reason: {type: string, enum: [quality_review, owner_request, security_review, resolved]}
+        version: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        occurredAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+    PlatformAuditPage:
+      type: object
+      additionalProperties: false
+      required: [entries, nextAfter]
+      properties:
+        entries:
+          type: array
+          maxItems: 100
+          items: {$ref: '#/components/schemas/PlatformAuditEntry'}
+        nextAfter: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991, nullable: true}
     AppointmentCreate:
       type: object
       additionalProperties: false
@@ -926,7 +1085,7 @@ components:
           enum: [screen_view, action_attempt, action_success, action_failure, flow_abandon, load_complete, app_error, download, install, video_connection, tutorial_start, tutorial_step, tutorial_skip, tutorial_complete]
         screen:
           type: string
-          enum: [marketing, signin, signup, verification, recovery, profile, clinic_setup, staff_invite, clinic, booking, queue, appointment, video, downloads, clinic_directory, clinic_publication, staff_team, staff_join, app, clinic_availability]
+          enum: [marketing, signin, signup, verification, recovery, profile, clinic_setup, staff_invite, clinic, booking, queue, appointment, video, downloads, clinic_directory, clinic_publication, staff_team, staff_join, app, clinic_availability, platform_admin]
         outcome:
           type: string
           enum: [none, success, cancelled, network, timeout, validation, permission, unavailable, conflict, verification_required, unknown]
@@ -937,7 +1096,7 @@ components:
         mode: {type: string, enum: [browser, pwa, native]}
         action:
           type: string
-          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot]
+          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit]
         step: {type: integer, minimum: 1, maximum: 12}
     UsageBatch:
       type: object

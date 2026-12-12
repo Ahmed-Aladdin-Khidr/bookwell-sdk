@@ -725,7 +725,8 @@ var UsageEventScreenEnum = {
   StaffTeam: "staff_team",
   StaffJoin: "staff_join",
   App: "app",
-  ClinicAvailability: "clinic_availability"
+  ClinicAvailability: "clinic_availability",
+  PlatformAdmin: "platform_admin"
 };
 var UsageEventOutcomeEnum = {
   None: "none",
@@ -803,7 +804,11 @@ var UsageEventActionEnum = {
   CheckVerification: "check_verification",
   BrowseSlots: "browse_slots",
   CreateSlot: "create_slot",
-  CancelSlot: "cancel_slot"
+  CancelSlot: "cancel_slot",
+  ViewPlatform: "view_platform",
+  BrowsePlatformClinics: "browse_platform_clinics",
+  ModerateClinic: "moderate_clinic",
+  ViewPlatformAudit: "view_platform_audit"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;
@@ -2364,6 +2369,511 @@ var DirectoryApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/PlatformAccess.ts
+var PlatformAccessRoleEnum = {
+  PlatformAdmin: "platform_admin"
+};
+function instanceOfPlatformAccess(value) {
+  if (!("role" in value) || value["role"] === void 0) return false;
+  if (value["role"] !== "platform_admin") return false;
+  return true;
+}
+function PlatformAccessFromJSON(json) {
+  return PlatformAccessFromJSONTyped(json, false);
+}
+function PlatformAccessFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "role": json["role"]
+  };
+}
+function PlatformAccessToJSON(json) {
+  return PlatformAccessToJSONTyped(json, false);
+}
+function PlatformAccessToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "role": value["role"]
+  };
+}
+
+// clients/typescript/src/models/PlatformAuditEntry.ts
+var PlatformAuditEntryStatusEnum = {
+  Active: "active",
+  Paused: "paused"
+};
+var PlatformAuditEntryReasonEnum = {
+  QualityReview: "quality_review",
+  OwnerRequest: "owner_request",
+  SecurityReview: "security_review",
+  Resolved: "resolved"
+};
+function instanceOfPlatformAuditEntry(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
+  if (!("actorKey" in value) || value["actorKey"] === void 0) return false;
+  if (!("status" in value) || value["status"] === void 0) return false;
+  if (!("reason" in value) || value["reason"] === void 0) return false;
+  if (!("version" in value) || value["version"] === void 0) return false;
+  if (!("occurredAt" in value) || value["occurredAt"] === void 0) return false;
+  return true;
+}
+function PlatformAuditEntryFromJSON(json) {
+  return PlatformAuditEntryFromJSONTyped(json, false);
+}
+function PlatformAuditEntryFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "clinicId": json["clinicId"],
+    "actorKey": json["actorKey"],
+    "status": json["status"],
+    "reason": json["reason"],
+    "version": json["version"],
+    "occurredAt": json["occurredAt"]
+  };
+}
+function PlatformAuditEntryToJSON(json) {
+  return PlatformAuditEntryToJSONTyped(json, false);
+}
+function PlatformAuditEntryToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "clinicId": value["clinicId"],
+    "actorKey": value["actorKey"],
+    "status": value["status"],
+    "reason": value["reason"],
+    "version": value["version"],
+    "occurredAt": value["occurredAt"]
+  };
+}
+
+// clients/typescript/src/models/PlatformAuditPage.ts
+function instanceOfPlatformAuditPage(value) {
+  if (!("entries" in value) || value["entries"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function PlatformAuditPageFromJSON(json) {
+  return PlatformAuditPageFromJSONTyped(json, false);
+}
+function PlatformAuditPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "entries": json["entries"].map(PlatformAuditEntryFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function PlatformAuditPageToJSON(json) {
+  return PlatformAuditPageToJSONTyped(json, false);
+}
+function PlatformAuditPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "entries": value["entries"].map(PlatformAuditEntryToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
+// clients/typescript/src/models/PlatformClinic.ts
+var PlatformClinicModerationStatusEnum = {
+  Active: "active",
+  Paused: "paused"
+};
+function instanceOfPlatformClinic(value) {
+  if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("slug" in value) || value["slug"] === void 0) return false;
+  if (!("timezone" in value) || value["timezone"] === void 0) return false;
+  if (!("published" in value) || value["published"] === void 0) return false;
+  if (!("moderationStatus" in value) || value["moderationStatus"] === void 0) return false;
+  if (!("moderationVersion" in value) || value["moderationVersion"] === void 0) return false;
+  return true;
+}
+function PlatformClinicFromJSON(json) {
+  return PlatformClinicFromJSONTyped(json, false);
+}
+function PlatformClinicFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicId": json["clinicId"],
+    "name": json["name"],
+    "slug": json["slug"],
+    "timezone": json["timezone"],
+    "published": json["published"],
+    "moderationStatus": json["moderationStatus"],
+    "moderationVersion": json["moderationVersion"]
+  };
+}
+function PlatformClinicToJSON(json) {
+  return PlatformClinicToJSONTyped(json, false);
+}
+function PlatformClinicToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicId": value["clinicId"],
+    "name": value["name"],
+    "slug": value["slug"],
+    "timezone": value["timezone"],
+    "published": value["published"],
+    "moderationStatus": value["moderationStatus"],
+    "moderationVersion": value["moderationVersion"]
+  };
+}
+
+// clients/typescript/src/models/PlatformClinicPage.ts
+function instanceOfPlatformClinicPage(value) {
+  if (!("clinics" in value) || value["clinics"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function PlatformClinicPageFromJSON(json) {
+  return PlatformClinicPageFromJSONTyped(json, false);
+}
+function PlatformClinicPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinics": json["clinics"].map(PlatformClinicFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function PlatformClinicPageToJSON(json) {
+  return PlatformClinicPageToJSONTyped(json, false);
+}
+function PlatformClinicPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinics": value["clinics"].map(PlatformClinicToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
+// clients/typescript/src/models/PlatformModerationUpdate.ts
+var PlatformModerationUpdateStatusEnum = {
+  Active: "active",
+  Paused: "paused"
+};
+var PlatformModerationUpdateReasonEnum = {
+  QualityReview: "quality_review",
+  OwnerRequest: "owner_request",
+  SecurityReview: "security_review",
+  Resolved: "resolved"
+};
+function instanceOfPlatformModerationUpdate(value) {
+  if (!("status" in value) || value["status"] === void 0) return false;
+  if (!("reason" in value) || value["reason"] === void 0) return false;
+  if (!("expectedVersion" in value) || value["expectedVersion"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function PlatformModerationUpdateFromJSON(json) {
+  return PlatformModerationUpdateFromJSONTyped(json, false);
+}
+function PlatformModerationUpdateFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "status": json["status"],
+    "reason": json["reason"],
+    "expectedVersion": json["expectedVersion"],
+    "requestId": json["requestId"]
+  };
+}
+function PlatformModerationUpdateToJSON(json) {
+  return PlatformModerationUpdateToJSONTyped(json, false);
+}
+function PlatformModerationUpdateToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "status": value["status"],
+    "reason": value["reason"],
+    "expectedVersion": value["expectedVersion"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/models/PlatformOverview.ts
+function instanceOfPlatformOverview(value) {
+  if (!("registeredAccounts" in value) || value["registeredAccounts"] === void 0) return false;
+  if (!("clinics" in value) || value["clinics"] === void 0) return false;
+  if (!("publishedClinics" in value) || value["publishedClinics"] === void 0) return false;
+  if (!("pausedClinics" in value) || value["pausedClinics"] === void 0) return false;
+  if (!("scheduledAppointments" in value) || value["scheduledAppointments"] === void 0) return false;
+  if (!("checkedInAppointments" in value) || value["checkedInAppointments"] === void 0) return false;
+  if (!("usageEventsLast24Hours" in value) || value["usageEventsLast24Hours"] === void 0) return false;
+  if (!("generatedAt" in value) || value["generatedAt"] === void 0) return false;
+  return true;
+}
+function PlatformOverviewFromJSON(json) {
+  return PlatformOverviewFromJSONTyped(json, false);
+}
+function PlatformOverviewFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "registeredAccounts": json["registeredAccounts"],
+    "clinics": json["clinics"],
+    "publishedClinics": json["publishedClinics"],
+    "pausedClinics": json["pausedClinics"],
+    "scheduledAppointments": json["scheduledAppointments"],
+    "checkedInAppointments": json["checkedInAppointments"],
+    "usageEventsLast24Hours": json["usageEventsLast24Hours"],
+    "generatedAt": json["generatedAt"]
+  };
+}
+function PlatformOverviewToJSON(json) {
+  return PlatformOverviewToJSONTyped(json, false);
+}
+function PlatformOverviewToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "registeredAccounts": value["registeredAccounts"],
+    "clinics": value["clinics"],
+    "publishedClinics": value["publishedClinics"],
+    "pausedClinics": value["pausedClinics"],
+    "scheduledAppointments": value["scheduledAppointments"],
+    "checkedInAppointments": value["checkedInAppointments"],
+    "usageEventsLast24Hours": value["usageEventsLast24Hours"],
+    "generatedAt": value["generatedAt"]
+  };
+}
+
+// clients/typescript/src/apis/PlatformApi.ts
+var PlatformApi = class extends BaseAPI {
+  /**
+   * Creates request options for getPlatformAccess without sending the request
+   */
+  async getPlatformAccessRequestOpts() {
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/platform/access`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Platform permission is granted only by a server-configured allowlist of live verified Firebase UIDs. Clinic ownership, email addresses and client claims do not grant this permission. Missing or revoked permission returns 403, never platform data.
+   */
+  async getPlatformAccessRaw(initOverrides) {
+    const requestOptions = await this.getPlatformAccessRequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PlatformAccessFromJSON(jsonValue));
+  }
+  /**
+   * Platform permission is granted only by a server-configured allowlist of live verified Firebase UIDs. Clinic ownership, email addresses and client claims do not grant this permission. Missing or revoked permission returns 403, never platform data.
+   */
+  async getPlatformAccess(initOverrides) {
+    const response = await this.getPlatformAccessRaw(initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getPlatformAudit without sending the request
+   */
+  async getPlatformAuditRequestOpts(requestParameters) {
+    const queryParameters = {};
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/platform/audit`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Private append-only moderation history, ascending by audit ID. Actor keys are server-generated pseudonyms; Firebase UIDs, emails, tokens and raw request data are never returned.
+   */
+  async getPlatformAuditRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getPlatformAuditRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PlatformAuditPageFromJSON(jsonValue));
+  }
+  /**
+   * Private append-only moderation history, ascending by audit ID. Actor keys are server-generated pseudonyms; Firebase UIDs, emails, tokens and raw request data are never returned.
+   */
+  async getPlatformAudit(requestParameters = {}, initOverrides) {
+    const response = await this.getPlatformAuditRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getPlatformClinics without sending the request
+   */
+  async getPlatformClinicsRequestOpts(requestParameters) {
+    const queryParameters = {};
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/platform/clinics`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   */
+  async getPlatformClinicsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getPlatformClinicsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PlatformClinicPageFromJSON(jsonValue));
+  }
+  /**
+   */
+  async getPlatformClinics(requestParameters = {}, initOverrides) {
+    const response = await this.getPlatformClinicsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getPlatformOverview without sending the request
+   */
+  async getPlatformOverviewRequestOpts() {
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/platform/overview`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Aggregate operational counts only. No patient contacts, clinical records or provider credentials.
+   */
+  async getPlatformOverviewRaw(initOverrides) {
+    const requestOptions = await this.getPlatformOverviewRequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PlatformOverviewFromJSON(jsonValue));
+  }
+  /**
+   * Aggregate operational counts only. No patient contacts, clinical records or provider credentials.
+   */
+  async getPlatformOverview(initOverrides) {
+    const response = await this.getPlatformOverviewRaw(initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for updatePlatformClinicModeration without sending the request
+   */
+  async updatePlatformClinicModerationRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling updatePlatformClinicModeration().'
+      );
+    }
+    if (requestParameters["platformModerationUpdate"] == null) {
+      throw new RequiredError(
+        "platformModerationUpdate",
+        'Required parameter "platformModerationUpdate" was null or undefined when calling updatePlatformClinicModeration().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/platform/clinics/{clinicId}/moderation`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "PATCH",
+      headers: headerParameters,
+      query: queryParameters,
+      body: PlatformModerationUpdateToJSON(requestParameters["platformModerationUpdate"])
+    };
+  }
+  /**
+   * Atomically change directory and new-booking eligibility with an audit entry. Pausing hides public directory/availability and prevents new bookings; existing appointment access, cancellation and clinic care continue. Clinic owners cannot override a platform pause. Version mismatch returns 409. An identical requestId replay returns the original result; reusing it with different input returns 409. No arbitrary text or client actor identity is accepted.
+   */
+  async updatePlatformClinicModerationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.updatePlatformClinicModerationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PlatformClinicFromJSON(jsonValue));
+  }
+  /**
+   * Atomically change directory and new-booking eligibility with an audit entry. Pausing hides public directory/availability and prevents new bookings; existing appointment access, cancellation and clinic care continue. Clinic owners cannot override a platform pause. Version mismatch returns 409. An identical requestId replay returns the original result; reusing it with different input returns 409. No arbitrary text or client actor identity is accepted.
+   */
+  async updatePlatformClinicModeration(requestParameters, initOverrides) {
+    const response = await this.updatePlatformClinicModerationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
 // clients/typescript/src/models/CheckInConfirmation.ts
 function instanceOfCheckInConfirmation(value) {
   if (!("confirmPresent" in value) || value["confirmPresent"] === void 0) return false;
@@ -3508,6 +4018,41 @@ export {
   PatientAppointmentStatusEnum,
   PatientAppointmentToJSON,
   PatientAppointmentToJSONTyped,
+  PlatformAccessFromJSON,
+  PlatformAccessFromJSONTyped,
+  PlatformAccessRoleEnum,
+  PlatformAccessToJSON,
+  PlatformAccessToJSONTyped,
+  PlatformApi,
+  PlatformAuditEntryFromJSON,
+  PlatformAuditEntryFromJSONTyped,
+  PlatformAuditEntryReasonEnum,
+  PlatformAuditEntryStatusEnum,
+  PlatformAuditEntryToJSON,
+  PlatformAuditEntryToJSONTyped,
+  PlatformAuditPageFromJSON,
+  PlatformAuditPageFromJSONTyped,
+  PlatformAuditPageToJSON,
+  PlatformAuditPageToJSONTyped,
+  PlatformClinicFromJSON,
+  PlatformClinicFromJSONTyped,
+  PlatformClinicModerationStatusEnum,
+  PlatformClinicPageFromJSON,
+  PlatformClinicPageFromJSONTyped,
+  PlatformClinicPageToJSON,
+  PlatformClinicPageToJSONTyped,
+  PlatformClinicToJSON,
+  PlatformClinicToJSONTyped,
+  PlatformModerationUpdateFromJSON,
+  PlatformModerationUpdateFromJSONTyped,
+  PlatformModerationUpdateReasonEnum,
+  PlatformModerationUpdateStatusEnum,
+  PlatformModerationUpdateToJSON,
+  PlatformModerationUpdateToJSONTyped,
+  PlatformOverviewFromJSON,
+  PlatformOverviewFromJSONTyped,
+  PlatformOverviewToJSON,
+  PlatformOverviewToJSONTyped,
   ProfileUpdateFromJSON,
   ProfileUpdateFromJSONTyped,
   ProfileUpdateLanguageEnum,
@@ -3615,6 +4160,13 @@ export {
   instanceOfManagedSlotPage,
   instanceOfPatientAppointment,
   instanceOfPatientAppointmentPage,
+  instanceOfPlatformAccess,
+  instanceOfPlatformAuditEntry,
+  instanceOfPlatformAuditPage,
+  instanceOfPlatformClinic,
+  instanceOfPlatformClinicPage,
+  instanceOfPlatformModerationUpdate,
+  instanceOfPlatformOverview,
   instanceOfProfileUpdate,
   instanceOfPublicClinic,
   instanceOfPublicClinicSummary,

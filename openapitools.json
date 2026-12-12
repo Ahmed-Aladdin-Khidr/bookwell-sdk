@@ -10,7 +10,7 @@
         "output": "clients/typescript",
         "additionalProperties": {
           "npmName": "@aladdin/bookwell-client",
-          "npmVersion": "0.8.0",
+          "npmVersion": "0.9.0",
           "supportsES6": true,
           "hideGenerationTimestamp": true,
           "gitUserId": "Ahmed-Aladdin-Khidr",
@@ -27,7 +27,7 @@
         "output": "clients/dart",
         "additionalProperties": {
           "pubName": "bookwell_sdk",
-          "pubVersion": "0.8.0",
+          "pubVersion": "0.9.0",
           "serializationLibrary": "json_serializable",
           "hideGenerationTimestamp": true,
           "gitUserId": "Ahmed-Aladdin-Khidr",

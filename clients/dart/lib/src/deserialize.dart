@@ -24,6 +24,13 @@ import 'package:bookwell_sdk/src/model/managed_slot.dart';
 import 'package:bookwell_sdk/src/model/managed_slot_page.dart';
 import 'package:bookwell_sdk/src/model/patient_appointment.dart';
 import 'package:bookwell_sdk/src/model/patient_appointment_page.dart';
+import 'package:bookwell_sdk/src/model/platform_access.dart';
+import 'package:bookwell_sdk/src/model/platform_audit_entry.dart';
+import 'package:bookwell_sdk/src/model/platform_audit_page.dart';
+import 'package:bookwell_sdk/src/model/platform_clinic.dart';
+import 'package:bookwell_sdk/src/model/platform_clinic_page.dart';
+import 'package:bookwell_sdk/src/model/platform_moderation_update.dart';
+import 'package:bookwell_sdk/src/model/platform_overview.dart';
 import 'package:bookwell_sdk/src/model/profile_update.dart';
 import 'package:bookwell_sdk/src/model/public_clinic.dart';
 import 'package:bookwell_sdk/src/model/public_clinic_summary.dart';
@@ -109,6 +116,20 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PatientAppointment.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PatientAppointmentPage':
           return PatientAppointmentPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PlatformAccess':
+          return PlatformAccess.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PlatformAuditEntry':
+          return PlatformAuditEntry.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PlatformAuditPage':
+          return PlatformAuditPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PlatformClinic':
+          return PlatformClinic.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PlatformClinicPage':
+          return PlatformClinicPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PlatformModerationUpdate':
+          return PlatformModerationUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PlatformOverview':
+          return PlatformOverview.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProfileUpdate':
           return ProfileUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicClinic':
