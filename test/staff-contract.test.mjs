@@ -16,3 +16,10 @@ test('generated staff client sends the private token in an authenticated POST bo
  const token='a'.repeat(43),membership=await api.acceptInvitation({invitationAccept:{token}});
  assert.equal(sent.url,'https://api.example.invalid/v1/invitations/accept');assert.equal(sent.options.method,'POST');assert.equal(sent.options.headers.Authorization,'Bearer synthetic-token');assert.deepEqual(JSON.parse(sent.options.body),{token});assert.equal(membership.role,'receptionist');
 });
+
+test('recipient previews the verified clinic before accepting, without a mutation request',async()=>{
+ let call;
+ const api=new StaffApi(new Configuration({basePath:'https://api.example.invalid/v1',accessToken:async()=> 'synthetic-token',fetchApi:async(url,options)=>{call={url,options};return Response.json({clinicId:1,clinicName:'Synthetic clinic',role:'receptionist',expiresAt:1800000000000,status:'pending'});}}));
+ const preview=await api.previewInvitation({invitationAccept:{token:'a'.repeat(43)}});
+ assert.equal(call.url,'https://api.example.invalid/v1/invitations/preview');assert.equal(call.options.method,'POST');assert.equal(preview.clinicName,'Synthetic clinic');assert.equal(preview.status,'pending');
+});

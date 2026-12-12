@@ -74,6 +74,7 @@ Class | Method | HTTP request | Description
 [*StaffApi*](doc/StaffApi.md) | [**createInvitation**](doc/StaffApi.md#createinvitation) | **POST** /clinics/{clinicId}/invitations |
 [*StaffApi*](doc/StaffApi.md) | [**getInvitations**](doc/StaffApi.md#getinvitations) | **GET** /clinics/{clinicId}/invitations |
 [*StaffApi*](doc/StaffApi.md) | [**getStaff**](doc/StaffApi.md#getstaff) | **GET** /clinics/{clinicId}/staff |
+[*StaffApi*](doc/StaffApi.md) | [**previewInvitation**](doc/StaffApi.md#previewinvitation) | **POST** /invitations/preview |
 [*StaffApi*](doc/StaffApi.md) | [**removeStaff**](doc/StaffApi.md#removestaff) | **DELETE** /clinics/{clinicId}/staff/{accountId} |
 [*StaffApi*](doc/StaffApi.md) | [**revokeInvitation**](doc/StaffApi.md#revokeinvitation) | **DELETE** /clinics/{clinicId}/invitations/{invitationId} |
 [*SystemApi*](doc/SystemApi.md) | [**getHealth**](doc/SystemApi.md#gethealth) | **GET** /health |
@@ -91,6 +92,7 @@ Class | Method | HTTP request | Description
  - [InvitationAccept](doc/InvitationAccept.md)
  - [InvitationCreate](doc/InvitationCreate.md)
  - [InvitationCreated](doc/InvitationCreated.md)
+ - [InvitationPreview](doc/InvitationPreview.md)
  - [InvitationsPage](doc/InvitationsPage.md)
  - [ProfileUpdate](doc/ProfileUpdate.md)
  - [StaffInvitation](doc/StaffInvitation.md)

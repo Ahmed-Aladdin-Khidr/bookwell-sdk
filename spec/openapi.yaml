@@ -175,6 +175,23 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/ActionResult'}
         default: {$ref: '#/components/responses/ApiError'}
+  /invitations/preview:
+    post:
+      operationId: previewInvitation
+      tags: [Staff]
+      description: Verified intended recipient can review the clinic and role before joining. No mutation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/InvitationAccept'}
+      responses:
+        '200':
+          description: Verified invitation details, without other staff or patient data.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/InvitationPreview'}
+        default: {$ref: '#/components/responses/ApiError'}
   /invitations/accept:
     post:
       operationId: acceptInvitation
@@ -417,3 +434,14 @@ components:
       required: [done]
       properties:
         done: {type: boolean, enum: [true]}
+
+    InvitationPreview:
+      type: object
+      additionalProperties: false
+      required: [clinicId, clinicName, role, expiresAt, status]
+      properties:
+        clinicId: {type: integer, format: int64, minimum: 1}
+        clinicName: {type: string, minLength: 2, maxLength: 100}
+        role: {type: string, enum: [practitioner, receptionist]}
+        expiresAt: {type: integer, format: int64}
+        status: {type: string, enum: [pending, accepted]}

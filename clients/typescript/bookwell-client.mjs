@@ -1173,6 +1173,54 @@ function InvitationCreatedToJSONTyped(value, ignoreDiscriminator = false) {
   };
 }
 
+// clients/typescript/src/models/InvitationPreview.ts
+var InvitationPreviewRoleEnum = {
+  Practitioner: "practitioner",
+  Receptionist: "receptionist"
+};
+var InvitationPreviewStatusEnum = {
+  Pending: "pending",
+  Accepted: "accepted"
+};
+function instanceOfInvitationPreview(value) {
+  if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
+  if (!("clinicName" in value) || value["clinicName"] === void 0) return false;
+  if (!("role" in value) || value["role"] === void 0) return false;
+  if (!("expiresAt" in value) || value["expiresAt"] === void 0) return false;
+  if (!("status" in value) || value["status"] === void 0) return false;
+  return true;
+}
+function InvitationPreviewFromJSON(json) {
+  return InvitationPreviewFromJSONTyped(json, false);
+}
+function InvitationPreviewFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicId": json["clinicId"],
+    "clinicName": json["clinicName"],
+    "role": json["role"],
+    "expiresAt": json["expiresAt"],
+    "status": json["status"]
+  };
+}
+function InvitationPreviewToJSON(json) {
+  return InvitationPreviewToJSONTyped(json, false);
+}
+function InvitationPreviewToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicId": value["clinicId"],
+    "clinicName": value["clinicName"],
+    "role": value["role"],
+    "expiresAt": value["expiresAt"],
+    "status": value["status"]
+  };
+}
+
 // clients/typescript/src/models/InvitationsPage.ts
 function instanceOfInvitationsPage(value) {
   if (!("invitations" in value) || value["invitations"] === void 0) return false;
@@ -1474,6 +1522,50 @@ var StaffApi = class extends BaseAPI {
     return await response.value();
   }
   /**
+   * Creates request options for previewInvitation without sending the request
+   */
+  async previewInvitationRequestOpts(requestParameters) {
+    if (requestParameters["invitationAccept"] == null) {
+      throw new RequiredError(
+        "invitationAccept",
+        'Required parameter "invitationAccept" was null or undefined when calling previewInvitation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/invitations/preview`;
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: InvitationAcceptToJSON(requestParameters["invitationAccept"])
+    };
+  }
+  /**
+   * Verified intended recipient can review the clinic and role before joining. No mutation.
+   */
+  async previewInvitationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.previewInvitationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => InvitationPreviewFromJSON(jsonValue));
+  }
+  /**
+   * Verified intended recipient can review the clinic and role before joining. No mutation.
+   */
+  async previewInvitation(requestParameters, initOverrides) {
+    const response = await this.previewInvitationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
    * Creates request options for removeStaff without sending the request
    */
   async removeStaffRequestOpts(requestParameters) {
@@ -1723,6 +1815,12 @@ export {
   InvitationCreatedFromJSONTyped,
   InvitationCreatedToJSON,
   InvitationCreatedToJSONTyped,
+  InvitationPreviewFromJSON,
+  InvitationPreviewFromJSONTyped,
+  InvitationPreviewRoleEnum,
+  InvitationPreviewStatusEnum,
+  InvitationPreviewToJSON,
+  InvitationPreviewToJSONTyped,
   InvitationsPageFromJSON,
   InvitationsPageFromJSONTyped,
   InvitationsPageToJSON,
@@ -1788,6 +1886,7 @@ export {
   instanceOfInvitationAccept,
   instanceOfInvitationCreate,
   instanceOfInvitationCreated,
+  instanceOfInvitationPreview,
   instanceOfInvitationsPage,
   instanceOfProfileUpdate,
   instanceOfStaffInvitation,

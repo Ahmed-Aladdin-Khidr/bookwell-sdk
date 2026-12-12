@@ -44,6 +44,11 @@ import {
     InvitationCreatedToJSON,
 } from '../models/InvitationCreated';
 import {
+    type InvitationPreview,
+    InvitationPreviewFromJSON,
+    InvitationPreviewToJSON,
+} from '../models/InvitationPreview';
+import {
     type InvitationsPage,
     InvitationsPageFromJSON,
     InvitationsPageToJSON,
@@ -100,6 +105,13 @@ export interface GetStaffRequest {
      *
      */
     after?: number;
+}
+
+export interface PreviewInvitationRequest {
+    /**
+     *
+     */
+    invitationAccept: InvitationAccept;
 }
 
 export interface RemoveStaffRequest {
@@ -364,6 +376,61 @@ export class StaffApi extends runtime.BaseAPI {
      */
     async getStaff(requestParameters: GetStaffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StaffPage> {
         const response = await this.getStaffRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewInvitation without sending the request
+     */
+    async previewInvitationRequestOpts(requestParameters: PreviewInvitationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['invitationAccept'] == null) {
+            throw new runtime.RequiredError(
+                'invitationAccept',
+                'Required parameter "invitationAccept" was null or undefined when calling previewInvitation().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("FirebaseBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/invitations/preview`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: InvitationAcceptToJSON(requestParameters['invitationAccept']),
+        };
+    }
+
+    /**
+     * Verified intended recipient can review the clinic and role before joining. No mutation.
+     */
+    async previewInvitationRaw(requestParameters: PreviewInvitationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvitationPreview>> {
+        const requestOptions = await this.previewInvitationRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => InvitationPreviewFromJSON(jsonValue));
+    }
+
+    /**
+     * Verified intended recipient can review the clinic and role before joining. No mutation.
+     */
+    async previewInvitation(requestParameters: PreviewInvitationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationPreview> {
+        const response = await this.previewInvitationRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -1,6 +1,11 @@
 import 'package:bookwell_sdk/bookwell_sdk.dart';
 import 'package:test/test.dart';
 void main() {
+  test('invitation preview identifies the clinic and role without owner authority', () {
+    final wire=<String,dynamic>{'clinicId':1,'clinicName':'عيادة تجريبية','role':'practitioner','expiresAt':1800000000000,'status':'pending'};
+    expect(InvitationPreview.fromJson(wire).toJson(),wire);
+    expect(() => InvitationPreview.fromJson({...wire,'role':'owner'}),throwsA(anything));
+  });
   test('staff pages retain nullable pagination and server-owned roles', () {
     final wire = <String,dynamic>{'members':[{'accountId':2,'name':'موظف تجريبي','email':'qa@example.invalid','role':'receptionist','isOwner':false}],'nextAfter':null};
     expect(StaffPage.fromJson(wire).toJson(),wire);

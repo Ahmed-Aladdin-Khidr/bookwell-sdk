@@ -8,6 +8,7 @@ import 'package:bookwell_sdk/src/model/health.dart';
 import 'package:bookwell_sdk/src/model/invitation_accept.dart';
 import 'package:bookwell_sdk/src/model/invitation_create.dart';
 import 'package:bookwell_sdk/src/model/invitation_created.dart';
+import 'package:bookwell_sdk/src/model/invitation_preview.dart';
 import 'package:bookwell_sdk/src/model/invitations_page.dart';
 import 'package:bookwell_sdk/src/model/profile_update.dart';
 import 'package:bookwell_sdk/src/model/staff_invitation.dart';
@@ -55,6 +56,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return InvitationCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'InvitationCreated':
           return InvitationCreated.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'InvitationPreview':
+          return InvitationPreview.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'InvitationsPage':
           return InvitationsPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProfileUpdate':
