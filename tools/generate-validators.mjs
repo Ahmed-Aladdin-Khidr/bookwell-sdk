@@ -14,6 +14,7 @@ for(const [name,type] of [['usage-batch','UsageBatch'],['profile-update','Profil
  ajv.addFormat('int64', true);
  const validate=ajv.compile(schema);
  fs.writeFileSync(`schemas/${name}.json`,JSON.stringify(schema,null,2)+'\n');
+ fs.writeFileSync(`validators/${name}.d.mts`, `// Generated from spec/openapi.yaml. Do not edit.\nimport type { ${type} } from '../clients/typescript/types/index.js';\ndeclare const validate: (value: unknown) => value is ${type};\nexport default validate;\n`);
  const bundled=buildSync({stdin:{contents:standaloneCode(ajv,validate),resolveDir:process.cwd(),sourcefile:name+'.mjs'},bundle:true,format:'esm',platform:'neutral',write:false}).outputFiles[0].text;
  fs.writeFileSync(`validators/${name}.mjs`,'// Generated from spec/openapi.yaml. Do not edit.\n'+bundled);
 }
