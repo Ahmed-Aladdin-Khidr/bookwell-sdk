@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.7.1
+  version: 0.8.0
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
-    Reception check-in, live queue and consultation operations follow in their own feature PRs.
+    Patient arrival and receptionist check-in are explicit separate operations. Live queue and consultations follow in separate features.
     Firebase authenticates users; server membership grants clinic permissions.
 servers:
   - url: https://api.booking.aladdinpop.com/v1
@@ -18,6 +18,7 @@ tags:
   - name: Staff
   - name: Directory
   - name: Appointments
+  - name: Reception
   - name: Availability
   - name: Analytics
 paths:
@@ -213,6 +214,90 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/ClinicMembership'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /me/appointments/{appointmentId}/arrival:
+    parameters:
+      - name: appointmentId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    post:
+      operationId: requestAppointmentArrival
+      tags: [Appointments]
+      description: >-
+        Patient-only deliberate arrival request for an owned clinic appointment on its clinic-local day.
+        This does not check the patient in: status remains scheduled until reception confirms presence.
+        Repeating an accepted request keeps the first timestamp. Video admission is a separate flow.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ArrivalRequest'}
+      responses:
+        '200':
+          description: Owned appointment with first requested arrival or already confirmed check-in.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PatientAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/appointments:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+    get:
+      operationId: getClinicAppointments
+      tags: [Reception]
+      description: >-
+        Private clinic schedule: owners and receptionists see the clinic; practitioners see only their own appointments.
+        Patients and outsiders are denied. Patient contact details must never enter public availability or queue projections.
+        Client UTC boundaries represent a selected clinic-local day; the server bounds the interval to seven days.
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        - name: until
+          in: query
+          required: true
+          schema: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+        - name: after
+          in: query
+          schema: {type: string, maxLength: 128, pattern: '^[A-Za-z0-9_-]+$'}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 50, default: 20}
+      responses:
+        '200':
+          description: Authorized staff-only appointments and minimum consented patient contact details.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StaffAppointmentPage'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/appointments/{appointmentId}/check-in:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+      - name: appointmentId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    post:
+      operationId: confirmAppointmentCheckIn
+      tags: [Reception]
+      description: >-
+        Receptionist or owner confirms physical patient presence on the appointment's clinic-local day.
+        A prior patient arrival request is helpful but not required. Only scheduled clinic appointments can become checked_in.
+        Repeating check-in keeps the first timestamp. The write rechecks staff membership, patient revocation and practitioner assignment.
+        Clients never submit patient identity, workflow status or check-in timestamps. Video admission is separate.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckInConfirmation'}
+      responses:
+        '200':
+          description: Staff-authorized appointment with confirmed arrival and retained history.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StaffAppointment'}
         default: {$ref: '#/components/responses/ApiError'}
   /events:
     post:
@@ -590,9 +675,48 @@ components:
           type: string
           description: Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.
           enum: [scheduled, checked_in, in_consultation, completed, cancelled, no_show]
+        arrivalRequestedAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991, description: First patient arrival request; optional for pre-arrival API compatibility.}
+        checkedInAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991, description: First staff-confirmed physical arrival; optional for pre-arrival API compatibility.}
         practitionerAvailable:
           type: boolean
           description: Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared.
+    ArrivalRequest:
+      type: object
+      additionalProperties: false
+      required: [confirmPresent]
+      properties:
+        confirmPresent: {type: boolean, enum: [true], description: Patient explicitly says they are at the clinic; not staff confirmation.}
+    CheckInConfirmation:
+      type: object
+      additionalProperties: false
+      required: [confirmPresent]
+      properties:
+        confirmPresent: {type: boolean, enum: [true], description: Receptionist or owner has verified physical patient presence.}
+    AppointmentPatientContact:
+      type: object
+      additionalProperties: false
+      required: [name, email, phone]
+      properties:
+        name: {type: string, maxLength: 100}
+        email: {type: string, minLength: 3, maxLength: 254, pattern: '^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$'}
+        phone: {type: string, maxLength: 30, pattern: '^[0-9+() .-]*$'}
+    StaffAppointment:
+      type: object
+      additionalProperties: false
+      required: [appointment, patient]
+      properties:
+        appointment: {$ref: '#/components/schemas/PatientAppointment'}
+        patient: {$ref: '#/components/schemas/AppointmentPatientContact'}
+    StaffAppointmentPage:
+      type: object
+      additionalProperties: false
+      required: [appointments, nextAfter]
+      properties:
+        appointments:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/StaffAppointment'}
+        nextAfter: {type: string, nullable: true, maxLength: 128, pattern: '^[A-Za-z0-9_-]+$'}
     PatientAppointmentPage:
       type: object
       additionalProperties: false

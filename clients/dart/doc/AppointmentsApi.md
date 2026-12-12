@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**cancelMyAppointment**](AppointmentsApi.md#cancelmyappointment) | **DELETE** /me/appointments/{appointmentId} |
 [**getMyAppointment**](AppointmentsApi.md#getmyappointment) | **GET** /me/appointments/{appointmentId} |
 [**listMyAppointments**](AppointmentsApi.md#listmyappointments) | **GET** /me/appointments |
+[**requestAppointmentArrival**](AppointmentsApi.md#requestappointmentarrival) | **POST** /me/appointments/{appointmentId}/arrival |
 
 
 # **bookAppointment**
@@ -185,6 +186,51 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **requestAppointmentArrival**
+> PatientAppointment requestAppointmentArrival(appointmentId, arrivalRequest)
+
+
+
+Patient-only deliberate arrival request for an owned clinic appointment on its clinic-local day. This does not check the patient in: status remains scheduled until reception confirms presence. Repeating an accepted request keeps the first timestamp. Video admission is a separate flow.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getAppointmentsApi();
+final String appointmentId = appointmentId_example; // String |
+final ArrivalRequest arrivalRequest = ; // ArrivalRequest |
+
+try {
+    final response = api.requestAppointmentArrival(appointmentId, arrivalRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AppointmentsApi->requestAppointmentArrival: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appointmentId** | **String**|  |
+ **arrivalRequest** | [**ArrivalRequest**](ArrivalRequest.md)|  |
+
+### Return type
+
+[**PatientAppointment**](PatientAppointment.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

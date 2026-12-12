@@ -14,6 +14,8 @@ Name | Type
 `endsAt` | number
 `kind` | string
 `status` | string
+`arrivalRequestedAt` | number
+`checkedInAt` | number
 `practitionerAvailable` | boolean
 
 ## Example
@@ -31,6 +33,8 @@ const example = {
   "endsAt": null,
   "kind": null,
   "status": null,
+  "arrivalRequestedAt": null,
+  "checkedInAt": null,
   "practitionerAvailable": null,
 } satisfies PatientAppointment
 

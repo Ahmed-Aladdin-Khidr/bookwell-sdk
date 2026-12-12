@@ -143,6 +143,22 @@
               "no_show"
             ]
           },
+          "arrivalRequestedAt": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "First patient arrival request; optional for pre-arrival API compatibility."
+          },
+          "checkedInAt": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "First staff-confirmed physical arrival; optional for pre-arrival API compatibility."
+          },
           "practitionerAvailable": {
             "type": "boolean",
             "description": "Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared."

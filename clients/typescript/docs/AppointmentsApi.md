@@ -8,6 +8,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 | [**cancelMyAppointment**](AppointmentsApi.md#cancelmyappointment) | **DELETE** /me/appointments/{appointmentId} |  |
 | [**getMyAppointment**](AppointmentsApi.md#getmyappointment) | **GET** /me/appointments/{appointmentId} |  |
 | [**listMyAppointments**](AppointmentsApi.md#listmyappointments) | **GET** /me/appointments |  |
+| [**requestAppointmentArrival**](AppointmentsApi.md#requestappointmentarrival) | **POST** /me/appointments/{appointmentId}/arrival |  |
 
 
 
@@ -297,6 +298,81 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Bounded patient-owned appointment page. |  -  |
+| **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## requestAppointmentArrival
+
+> PatientAppointment requestAppointmentArrival(appointmentId, arrivalRequest)
+
+
+
+Patient-only deliberate arrival request for an owned clinic appointment on its clinic-local day. This does not check the patient in: status remains scheduled until reception confirms presence. Repeating an accepted request keeps the first timestamp. Video admission is a separate flow.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AppointmentsApi,
+} from '@aladdin/bookwell-client';
+import type { RequestAppointmentArrivalRequest } from '@aladdin/bookwell-client';
+
+async function example() {
+  console.log("🚀 Testing @aladdin/bookwell-client SDK...");
+  const config = new Configuration({
+    // Configure HTTP bearer authorization: FirebaseBearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new AppointmentsApi(config);
+
+  const body = {
+    // string
+    appointmentId: appointmentId_example,
+    // ArrivalRequest
+    arrivalRequest: ...,
+  } satisfies RequestAppointmentArrivalRequest;
+
+  try {
+    const data = await api.requestAppointmentArrival(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appointmentId** | `string` |  | [Defaults to `undefined`] |
+| **arrivalRequest** | [ArrivalRequest](ArrivalRequest.md) |  | |
+
+### Return type
+
+[**PatientAppointment**](PatientAppointment.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Owned appointment with first requested arrival or already confirmed check-in. |  -  |
 | **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

@@ -3,7 +3,10 @@ import 'package:bookwell_sdk/src/model/action_result.dart';
 import 'package:bookwell_sdk/src/model/api_error.dart';
 import 'package:bookwell_sdk/src/model/appointment_clinic.dart';
 import 'package:bookwell_sdk/src/model/appointment_create.dart';
+import 'package:bookwell_sdk/src/model/appointment_patient_contact.dart';
 import 'package:bookwell_sdk/src/model/appointment_practitioner.dart';
+import 'package:bookwell_sdk/src/model/arrival_request.dart';
+import 'package:bookwell_sdk/src/model/check_in_confirmation.dart';
 import 'package:bookwell_sdk/src/model/clinic_create.dart';
 import 'package:bookwell_sdk/src/model/clinic_membership.dart';
 import 'package:bookwell_sdk/src/model/directory_page.dart';
@@ -27,6 +30,8 @@ import 'package:bookwell_sdk/src/model/public_clinic_summary.dart';
 import 'package:bookwell_sdk/src/model/public_slot.dart';
 import 'package:bookwell_sdk/src/model/public_slot_page.dart';
 import 'package:bookwell_sdk/src/model/slot_create.dart';
+import 'package:bookwell_sdk/src/model/staff_appointment.dart';
+import 'package:bookwell_sdk/src/model/staff_appointment_page.dart';
 import 'package:bookwell_sdk/src/model/staff_invitation.dart';
 import 'package:bookwell_sdk/src/model/staff_member.dart';
 import 'package:bookwell_sdk/src/model/staff_page.dart';
@@ -62,8 +67,14 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AppointmentClinic.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppointmentCreate':
           return AppointmentCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AppointmentPatientContact':
+          return AppointmentPatientContact.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppointmentPractitioner':
           return AppointmentPractitioner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ArrivalRequest':
+          return ArrivalRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CheckInConfirmation':
+          return CheckInConfirmation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicCreate':
           return ClinicCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicMembership':
@@ -110,6 +121,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PublicSlotPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SlotCreate':
           return SlotCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StaffAppointment':
+          return StaffAppointment.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StaffAppointmentPage':
+          return StaffAppointmentPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffInvitation':
           return StaffInvitation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffMember':
