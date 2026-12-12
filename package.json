@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -169,6 +169,21 @@
       "types": "./validators/staff-clinic-queue.d.mts",
       "default": "./validators/staff-clinic-queue.mjs"
     },
-    "./schemas/staff-clinic-queue.json": "./schemas/staff-clinic-queue.json"
+    "./schemas/staff-clinic-queue.json": "./schemas/staff-clinic-queue.json",
+    "./validators/notification-read": {
+      "types": "./validators/notification-read.d.mts",
+      "default": "./validators/notification-read.mjs"
+    },
+    "./schemas/notification-read.json": "./schemas/notification-read.json",
+    "./validators/inbox-notification": {
+      "types": "./validators/inbox-notification.d.mts",
+      "default": "./validators/inbox-notification.mjs"
+    },
+    "./schemas/inbox-notification.json": "./schemas/inbox-notification.json",
+    "./validators/notification-page": {
+      "types": "./validators/notification-page.d.mts",
+      "default": "./validators/notification-page.mjs"
+    },
+    "./schemas/notification-page.json": "./schemas/notification-page.json"
   }
 }

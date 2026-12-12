@@ -726,7 +726,8 @@ var UsageEventScreenEnum = {
   StaffJoin: "staff_join",
   App: "app",
   ClinicAvailability: "clinic_availability",
-  PlatformAdmin: "platform_admin"
+  PlatformAdmin: "platform_admin",
+  Notifications: "notifications"
 };
 var UsageEventOutcomeEnum = {
   None: "none",
@@ -810,7 +811,10 @@ var UsageEventActionEnum = {
   ModerateClinic: "moderate_clinic",
   ViewPlatformAudit: "view_platform_audit",
   ViewQueue: "view_queue",
-  RefreshQueue: "refresh_queue"
+  RefreshQueue: "refresh_queue",
+  ViewNotifications: "view_notifications",
+  RefreshNotifications: "refresh_notifications",
+  ReadNotification: "read_notification"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;
@@ -2610,6 +2614,263 @@ var DirectoryApi = class extends BaseAPI {
    */
   async updateClinicDirectorySettings(requestParameters, initOverrides) {
     const response = await this.updateClinicDirectorySettingsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
+// clients/typescript/src/models/NotificationClinic.ts
+function instanceOfNotificationClinic(value) {
+  if (!("clinicId" in value) || value["clinicId"] === void 0) return false;
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("nameAr" in value) || value["nameAr"] === void 0) return false;
+  return true;
+}
+function NotificationClinicFromJSON(json) {
+  return NotificationClinicFromJSONTyped(json, false);
+}
+function NotificationClinicFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicId": json["clinicId"],
+    "name": json["name"],
+    "nameAr": json["nameAr"]
+  };
+}
+function NotificationClinicToJSON(json) {
+  return NotificationClinicToJSONTyped(json, false);
+}
+function NotificationClinicToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicId": value["clinicId"],
+    "name": value["name"],
+    "nameAr": value["nameAr"]
+  };
+}
+
+// clients/typescript/src/models/InboxNotification.ts
+var InboxNotificationKindEnum = {
+  AppointmentBooked: "appointment_booked",
+  ArrivalRequested: "arrival_requested",
+  PatientCheckedIn: "patient_checked_in",
+  ConsultationStarted: "consultation_started",
+  ConsultationCompleted: "consultation_completed",
+  AppointmentCancelled: "appointment_cancelled"
+};
+function instanceOfInboxNotification(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("kind" in value) || value["kind"] === void 0) return false;
+  if (!("occurredAt" in value) || value["occurredAt"] === void 0) return false;
+  if (!("readAt" in value) || value["readAt"] === void 0) return false;
+  if (!("clinic" in value) || value["clinic"] === void 0) return false;
+  if (!("appointmentId" in value) || value["appointmentId"] === void 0) return false;
+  return true;
+}
+function InboxNotificationFromJSON(json) {
+  return InboxNotificationFromJSONTyped(json, false);
+}
+function InboxNotificationFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "kind": json["kind"],
+    "occurredAt": json["occurredAt"],
+    "readAt": json["readAt"],
+    "clinic": NotificationClinicFromJSON(json["clinic"]),
+    "appointmentId": json["appointmentId"]
+  };
+}
+function InboxNotificationToJSON(json) {
+  return InboxNotificationToJSONTyped(json, false);
+}
+function InboxNotificationToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "kind": value["kind"],
+    "occurredAt": value["occurredAt"],
+    "readAt": value["readAt"],
+    "clinic": NotificationClinicToJSON(value["clinic"]),
+    "appointmentId": value["appointmentId"]
+  };
+}
+
+// clients/typescript/src/models/NotificationPage.ts
+var NotificationPageRefreshAfterSecondsEnum = {
+  NUMBER_30: 30
+};
+function instanceOfNotificationPage(value) {
+  if (!("notifications" in value) || value["notifications"] === void 0) return false;
+  if (!("unreadCount" in value) || value["unreadCount"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  if (!("generatedAt" in value) || value["generatedAt"] === void 0) return false;
+  if (!("refreshAfterSeconds" in value) || value["refreshAfterSeconds"] === void 0) return false;
+  if (value["refreshAfterSeconds"] !== 30) return false;
+  return true;
+}
+function NotificationPageFromJSON(json) {
+  return NotificationPageFromJSONTyped(json, false);
+}
+function NotificationPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "notifications": json["notifications"].map(InboxNotificationFromJSON),
+    "unreadCount": json["unreadCount"],
+    "nextAfter": json["nextAfter"],
+    "generatedAt": json["generatedAt"],
+    "refreshAfterSeconds": json["refreshAfterSeconds"]
+  };
+}
+function NotificationPageToJSON(json) {
+  return NotificationPageToJSONTyped(json, false);
+}
+function NotificationPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "notifications": value["notifications"].map(InboxNotificationToJSON),
+    "unreadCount": value["unreadCount"],
+    "nextAfter": value["nextAfter"],
+    "generatedAt": value["generatedAt"],
+    "refreshAfterSeconds": value["refreshAfterSeconds"]
+  };
+}
+
+// clients/typescript/src/models/NotificationRead.ts
+function instanceOfNotificationRead(value) {
+  if (!("confirmRead" in value) || value["confirmRead"] === void 0) return false;
+  return true;
+}
+function NotificationReadFromJSON(json) {
+  return NotificationReadFromJSONTyped(json, false);
+}
+function NotificationReadFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmRead": json["confirmRead"]
+  };
+}
+function NotificationReadToJSON(json) {
+  return NotificationReadToJSONTyped(json, false);
+}
+function NotificationReadToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmRead": value["confirmRead"]
+  };
+}
+
+// clients/typescript/src/apis/NotificationsApi.ts
+var NotificationsApi = class extends BaseAPI {
+  /**
+   * Creates request options for getMyNotifications without sending the request
+   */
+  async getMyNotificationsRequestOpts(requestParameters) {
+    const queryParameters = {};
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    if (requestParameters["unreadOnly"] != null) {
+      queryParameters["unreadOnly"] = requestParameters["unreadOnly"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/notifications`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Live-verified recipient inbox only. Newest-first immutable event order uses occurredAt then id; cursor is opaque and never a browser route or analytics value. Each response rechecks current patient ownership or current scoped clinic staff access before returning items. Offboarded staff, deleted identities/patients and inaccessible appointments disappear from both items and unread count. Existing patient care remains readable after publication withdrawal/platform pause. Notification category is localized by the client; no patient names, contact details, clinical notes, free-form messages, provider errors or externally supplied URLs are stored in this projection. Counts and rows share a consistent database snapshot. Foreground polling is30seconds with cancellation/backoff/stale UI.
+   */
+  async getMyNotificationsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getMyNotificationsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => NotificationPageFromJSON(jsonValue));
+  }
+  /**
+   * Live-verified recipient inbox only. Newest-first immutable event order uses occurredAt then id; cursor is opaque and never a browser route or analytics value. Each response rechecks current patient ownership or current scoped clinic staff access before returning items. Offboarded staff, deleted identities/patients and inaccessible appointments disappear from both items and unread count. Existing patient care remains readable after publication withdrawal/platform pause. Notification category is localized by the client; no patient names, contact details, clinical notes, free-form messages, provider errors or externally supplied URLs are stored in this projection. Counts and rows share a consistent database snapshot. Foreground polling is30seconds with cancellation/backoff/stale UI.
+   */
+  async getMyNotifications(requestParameters = {}, initOverrides) {
+    const response = await this.getMyNotificationsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for markMyNotificationRead without sending the request
+   */
+  async markMyNotificationReadRequestOpts(requestParameters) {
+    if (requestParameters["notificationId"] == null) {
+      throw new RequiredError(
+        "notificationId",
+        'Required parameter "notificationId" was null or undefined when calling markMyNotificationRead().'
+      );
+    }
+    if (requestParameters["notificationRead"] == null) {
+      throw new RequiredError(
+        "notificationRead",
+        'Required parameter "notificationRead" was null or undefined when calling markMyNotificationRead().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/notifications/{notificationId}/read`;
+    urlPath = urlPath.replace("{notificationId}", encodeURIComponent(String(requestParameters["notificationId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: NotificationReadToJSON(requestParameters["notificationRead"])
+    };
+  }
+  /**
+   * Only the current live recipient can acknowledge an accessible item. Recipient and appointment/clinic permissions are rechecked in the atomic write. First readAt is immutable; matching retries return the current item without moving its timestamp. Other recipients and no-longer-accessible items return404. No client timestamp, user/clinic identity, category or message may be submitted. All responses are no-store.
+   */
+  async markMyNotificationReadRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.markMyNotificationReadRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => InboxNotificationFromJSON(jsonValue));
+  }
+  /**
+   * Only the current live recipient can acknowledge an accessible item. Recipient and appointment/clinic permissions are rechecked in the atomic write. First readAt is immutable; matching retries return the current item without moving its timestamp. Other recipients and no-longer-accessible items return404. No client timestamp, user/clinic identity, category or message may be submitted. All responses are no-store.
+   */
+  async markMyNotificationRead(requestParameters, initOverrides) {
+    const response = await this.markMyNotificationReadRaw(requestParameters, initOverrides);
     return await response.value();
   }
 };
@@ -4432,6 +4693,11 @@ export {
   HealthStatusEnum,
   HealthToJSON,
   HealthToJSONTyped,
+  InboxNotificationFromJSON,
+  InboxNotificationFromJSONTyped,
+  InboxNotificationKindEnum,
+  InboxNotificationToJSON,
+  InboxNotificationToJSONTyped,
   InvitationAcceptFromJSON,
   InvitationAcceptFromJSONTyped,
   InvitationAcceptToJSON,
@@ -4471,6 +4737,20 @@ export {
   MyAppointmentQueueStatusEnum,
   MyAppointmentQueueToJSON,
   MyAppointmentQueueToJSONTyped,
+  NotificationClinicFromJSON,
+  NotificationClinicFromJSONTyped,
+  NotificationClinicToJSON,
+  NotificationClinicToJSONTyped,
+  NotificationPageFromJSON,
+  NotificationPageFromJSONTyped,
+  NotificationPageRefreshAfterSecondsEnum,
+  NotificationPageToJSON,
+  NotificationPageToJSONTyped,
+  NotificationReadFromJSON,
+  NotificationReadFromJSONTyped,
+  NotificationReadToJSON,
+  NotificationReadToJSONTyped,
+  NotificationsApi,
   PatientAppointmentFromJSON,
   PatientAppointmentFromJSONTyped,
   PatientAppointmentKindEnum,
@@ -4622,6 +4902,7 @@ export {
   instanceOfDirectoryUpdate,
   instanceOfEventsAccepted,
   instanceOfHealth,
+  instanceOfInboxNotification,
   instanceOfInvitationAccept,
   instanceOfInvitationCreate,
   instanceOfInvitationCreated,
@@ -4630,6 +4911,9 @@ export {
   instanceOfManagedSlot,
   instanceOfManagedSlotPage,
   instanceOfMyAppointmentQueue,
+  instanceOfNotificationClinic,
+  instanceOfNotificationPage,
+  instanceOfNotificationRead,
   instanceOfPatientAppointment,
   instanceOfPatientAppointmentPage,
   instanceOfPlatformAccess,

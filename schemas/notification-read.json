@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirmRead"
+  ],
+  "properties": {
+    "confirmRead": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    }
+  }
+}
