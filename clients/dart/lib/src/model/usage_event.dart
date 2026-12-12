@@ -536,7 +536,9 @@ viewNotifications(r'view_notifications'),
 @JsonValue(r'refresh_notifications')
 refreshNotifications(r'refresh_notifications'),
 @JsonValue(r'read_notification')
-readNotification(r'read_notification');
+readNotification(r'read_notification'),
+@JsonValue(r'open_notification')
+openNotification(r'open_notification');
 
 const UsageEventActionEnum(this.value);
 

@@ -5,6 +5,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**confirmAppointmentCheckIn**](ReceptionApi.md#confirmappointmentcheckin) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/check-in |  |
+| [**getClinicAppointment**](ReceptionApi.md#getclinicappointment) | **GET** /clinics/{clinicId}/appointments/{appointmentId} |  |
 | [**getClinicAppointments**](ReceptionApi.md#getclinicappointments) | **GET** /clinics/{clinicId}/appointments |  |
 
 
@@ -82,6 +83,81 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Staff-authorized appointment with confirmed arrival and retained history. |  -  |
+| **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getClinicAppointment
+
+> StaffAppointment getClinicAppointment(clinicId, appointmentId)
+
+
+
+Reauthorize one private appointment when opening a notification or clinic context. Current owner/reception can read clinic appointments; other current practitioners only their assigned appointments. Patient contacts remain private and deleted patients are excluded. Recheck live membership, identity and assignment before returning the projection. Publication withdrawal/platform pause does not erase existing care access. Owning a notification or supplying its IDs never grants appointment access. Another clinic, offboarding or reassignment returns403/404. No patient data is cached on disk or sent to analytics.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ReceptionApi,
+} from '@aladdin/bookwell-client';
+import type { GetClinicAppointmentRequest } from '@aladdin/bookwell-client';
+
+async function example() {
+  console.log("🚀 Testing @aladdin/bookwell-client SDK...");
+  const config = new Configuration({
+    // Configure HTTP bearer authorization: FirebaseBearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ReceptionApi(config);
+
+  const body = {
+    // number
+    clinicId: 789,
+    // string
+    appointmentId: appointmentId_example,
+  } satisfies GetClinicAppointmentRequest;
+
+  try {
+    const data = await api.getClinicAppointment(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clinicId** | `number` |  | [Defaults to `undefined`] |
+| **appointmentId** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**StaffAppointment**](StaffAppointment.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Current authorized staff appointment, contact and clinical capability projection. |  -  |
 | **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

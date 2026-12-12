@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.11.0
+  version: 0.11.1
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
     Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
@@ -27,6 +27,30 @@ tags:
   - name: Notifications
   - name: Analytics
 paths:
+  /clinics/{clinicId}/appointments/{appointmentId}:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+      - name: appointmentId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    get:
+      operationId: getClinicAppointment
+      tags: [Reception]
+      description: >-
+        Reauthorize one private appointment when opening a notification or clinic context.
+        Current owner/reception can read clinic appointments; other current practitioners only their assigned
+        appointments. Patient contacts remain private and deleted patients are excluded. Recheck live membership,
+        identity and assignment before returning the projection. Publication withdrawal/platform pause does not
+        erase existing care access. Owning a notification or supplying its IDs never grants appointment access.
+        Another clinic, offboarding or reassignment returns403/404. No patient data is cached on disk or sent to analytics.
+      responses:
+        '200':
+          description: Current authorized staff appointment, contact and clinical capability projection.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StaffAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
   /me/notifications:
     get:
       operationId: getMyNotifications
@@ -1371,7 +1395,7 @@ components:
         mode: {type: string, enum: [browser, pwa, native]}
         action:
           type: string
-          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit, view_queue, refresh_queue, view_notifications, refresh_notifications, read_notification]
+          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit, view_queue, refresh_queue, view_notifications, refresh_notifications, read_notification, open_notification]
         step: {type: integer, minimum: 1, maximum: 12}
     UsageBatch:
       type: object
