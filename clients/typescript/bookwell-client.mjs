@@ -2067,7 +2067,8 @@ function StaffAppointmentFromJSONTyped(json, ignoreDiscriminator) {
   }
   return {
     "appointment": PatientAppointmentFromJSON(json["appointment"]),
-    "patient": AppointmentPatientContactFromJSON(json["patient"])
+    "patient": AppointmentPatientContactFromJSON(json["patient"]),
+    "canManageConsultation": json["canManageConsultation"] == null ? void 0 : json["canManageConsultation"]
   };
 }
 function StaffAppointmentToJSON(json) {
@@ -2079,7 +2080,8 @@ function StaffAppointmentToJSONTyped(value, ignoreDiscriminator = false) {
   }
   return {
     "appointment": PatientAppointmentToJSON(value["appointment"]),
-    "patient": AppointmentPatientContactToJSON(value["patient"])
+    "patient": AppointmentPatientContactToJSON(value["patient"]),
+    "canManageConsultation": value["canManageConsultation"]
   };
 }
 

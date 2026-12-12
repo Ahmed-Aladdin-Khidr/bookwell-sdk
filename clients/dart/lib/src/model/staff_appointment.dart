@@ -25,6 +25,8 @@ class StaffAppointment {
     required  this.appointment,
 
     required  this.patient,
+
+     this.canManageConsultation,
   });
 
   @JsonKey(
@@ -51,17 +53,32 @@ class StaffAppointment {
 
 
 
+      /// Server-computed current assigned-practitioner access for this viewer. Missing means false. Clinic ownership alone does not grant access; this is a UI capability hint and the server always rechecks transitions.
+  @JsonKey(
+
+    name: r'canManageConsultation',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? canManageConsultation;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is StaffAppointment &&
       other.appointment == appointment &&
-      other.patient == patient;
+      other.patient == patient &&
+      other.canManageConsultation == canManageConsultation;
 
     @override
     int get hashCode =>
         appointment.hashCode +
-        patient.hashCode;
+        patient.hashCode +
+        canManageConsultation.hashCode;
 
   factory StaffAppointment.fromJson(Map<String, dynamic> json) => _$StaffAppointmentFromJson(json);
 

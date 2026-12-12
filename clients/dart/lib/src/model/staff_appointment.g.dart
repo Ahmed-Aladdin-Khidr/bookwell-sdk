@@ -11,6 +11,8 @@ abstract class _$StaffAppointmentCWProxy {
 
   StaffAppointment patient(AppointmentPatientContact patient);
 
+  StaffAppointment canManageConsultation(bool? canManageConsultation);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffAppointment(...).copyWith.fieldName(value)`.
@@ -22,6 +24,7 @@ abstract class _$StaffAppointmentCWProxy {
   StaffAppointment call({
     PatientAppointment appointment,
     AppointmentPatientContact patient,
+    bool? canManageConsultation,
   });
 }
 
@@ -40,6 +43,10 @@ class _$StaffAppointmentCWProxyImpl implements _$StaffAppointmentCWProxy {
   StaffAppointment patient(AppointmentPatientContact patient) =>
       call(patient: patient);
 
+  @override
+  StaffAppointment canManageConsultation(bool? canManageConsultation) =>
+      call(canManageConsultation: canManageConsultation);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffAppointment(...).copyWith.fieldName(value)`.
@@ -52,6 +59,7 @@ class _$StaffAppointmentCWProxyImpl implements _$StaffAppointmentCWProxy {
   StaffAppointment call({
     Object? appointment = const $CopyWithPlaceholder(),
     Object? patient = const $CopyWithPlaceholder(),
+    Object? canManageConsultation = const $CopyWithPlaceholder(),
   }) {
     return StaffAppointment(
       appointment:
@@ -63,6 +71,11 @@ class _$StaffAppointmentCWProxyImpl implements _$StaffAppointmentCWProxy {
           ? _value.patient
           // ignore: cast_nullable_to_non_nullable
           : patient as AppointmentPatientContact,
+      canManageConsultation:
+          canManageConsultation == const $CopyWithPlaceholder()
+          ? _value.canManageConsultation
+          // ignore: cast_nullable_to_non_nullable
+          : canManageConsultation as bool?,
     );
   }
 }
@@ -90,6 +103,10 @@ StaffAppointment _$StaffAppointmentFromJson(Map<String, dynamic> json) =>
           'patient',
           (v) => AppointmentPatientContact.fromJson(v as Map<String, dynamic>),
         ),
+        canManageConsultation: $checkedConvert(
+          'canManageConsultation',
+          (v) => v as bool?,
+        ),
       );
       return val;
     });
@@ -98,4 +115,5 @@ Map<String, dynamic> _$StaffAppointmentToJson(StaffAppointment instance) =>
     <String, dynamic>{
       'appointment': instance.appointment.toJson(),
       'patient': instance.patient.toJson(),
+      'canManageConsultation': ?instance.canManageConsultation,
     };

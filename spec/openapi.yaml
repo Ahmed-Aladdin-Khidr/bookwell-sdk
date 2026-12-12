@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.10.0
+  version: 0.10.1
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
     Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
@@ -1001,6 +1001,9 @@ components:
       properties:
         appointment: {$ref: '#/components/schemas/PatientAppointment'}
         patient: {$ref: '#/components/schemas/AppointmentPatientContact'}
+        canManageConsultation:
+          type: boolean
+          description: Server-computed current assigned-practitioner access for this viewer. Missing means false. Clinic ownership alone does not grant access; this is a UI capability hint and the server always rechecks transitions.
     StaffAppointmentPage:
       type: object
       additionalProperties: false

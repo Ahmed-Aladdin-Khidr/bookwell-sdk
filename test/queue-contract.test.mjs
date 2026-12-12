@@ -39,3 +39,13 @@ test('public queue omits credentials while own position and clinician transition
  assert.equal(calls[0].url,'https://api.example.invalid/v1/directory/'+slug+'/queue');assert.equal(calls[1].url,'https://api.example.invalid/v1/me/appointments/'+id+'/queue');
  assert.deepEqual(JSON.parse(calls[2].options.body),{confirmStart:true});assert.deepEqual(JSON.parse(calls[3].options.body),{confirmComplete:true});
 });
+
+test('consultation UI capability stays staff-only, optional and boolean without becoming client authority',async()=>{
+ const validateStaff=(await import('../validators/staff-appointment.mjs')).default;
+ const validatePatient=(await import('../validators/patient-appointment.mjs')).default;
+ assert.equal(validateStaff(staff),true);
+ for(const value of [true,false])assert.equal(validateStaff({...staff,canManageConsultation:value}),true);
+ for(const value of ['owner',1,{actorId:7}])assert.equal(validateStaff({...staff,canManageConsultation:value}),false);
+ assert.equal(validatePatient({...appointment,canManageConsultation:true}),false);
+ assert.equal(validateStart({confirmStart:true,canManageConsultation:true}),false);
+});
