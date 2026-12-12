@@ -314,7 +314,9 @@ staffTeam(r'staff_team'),
 @JsonValue(r'staff_join')
 staffJoin(r'staff_join'),
 @JsonValue(r'app')
-app(r'app');
+app(r'app'),
+@JsonValue(r'clinic_availability')
+clinicAvailability(r'clinic_availability');
 
 const UsageEventScreenEnum(this.value);
 
@@ -506,7 +508,13 @@ reviewInvite(r'review_invite'),
 @JsonValue(r'sign_out')
 signOut(r'sign_out'),
 @JsonValue(r'check_verification')
-checkVerification(r'check_verification');
+checkVerification(r'check_verification'),
+@JsonValue(r'browse_slots')
+browseSlots(r'browse_slots'),
+@JsonValue(r'create_slot')
+createSlot(r'create_slot'),
+@JsonValue(r'cancel_slot')
+cancelSlot(r'cancel_slot');
 
 const UsageEventActionEnum(this.value);
 

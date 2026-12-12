@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -59,6 +59,26 @@
       "types": "./validators/public-clinic.d.mts",
       "default": "./validators/public-clinic.mjs"
     },
-    "./schemas/public-clinic.json": "./schemas/public-clinic.json"
+    "./schemas/public-clinic.json": "./schemas/public-clinic.json",
+    "./validators/slot-create": {
+      "types": "./validators/slot-create.d.mts",
+      "default": "./validators/slot-create.mjs"
+    },
+    "./schemas/slot-create.json": "./schemas/slot-create.json",
+    "./validators/public-slot-page": {
+      "types": "./validators/public-slot-page.d.mts",
+      "default": "./validators/public-slot-page.mjs"
+    },
+    "./schemas/public-slot-page.json": "./schemas/public-slot-page.json",
+    "./validators/managed-slot-page": {
+      "types": "./validators/managed-slot-page.d.mts",
+      "default": "./validators/managed-slot-page.mjs"
+    },
+    "./schemas/managed-slot-page.json": "./schemas/managed-slot-page.json",
+    "./validators/managed-slot": {
+      "types": "./validators/managed-slot.d.mts",
+      "default": "./validators/managed-slot.mjs"
+    },
+    "./schemas/managed-slot.json": "./schemas/managed-slot.json"
   }
 }

@@ -298,6 +298,7 @@ const _$UsageEventScreenEnumEnumMap = {
   UsageEventScreenEnum.staffTeam: 'staff_team',
   UsageEventScreenEnum.staffJoin: 'staff_join',
   UsageEventScreenEnum.app: 'app',
+  UsageEventScreenEnum.clinicAvailability: 'clinic_availability',
 };
 
 const _$UsageEventOutcomeEnumEnumMap = {
@@ -379,4 +380,7 @@ const _$UsageEventActionEnumEnumMap = {
   UsageEventActionEnum.reviewInvite: 'review_invite',
   UsageEventActionEnum.signOut: 'sign_out',
   UsageEventActionEnum.checkVerification: 'check_verification',
+  UsageEventActionEnum.browseSlots: 'browse_slots',
+  UsageEventActionEnum.createSlot: 'create_slot',
+  UsageEventActionEnum.cancelSlot: 'cancel_slot',
 };

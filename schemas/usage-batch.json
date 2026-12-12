@@ -74,7 +74,8 @@
               "clinic_publication",
               "staff_team",
               "staff_join",
-              "app"
+              "app",
+              "clinic_availability"
             ]
           },
           "outcome": {
@@ -172,7 +173,10 @@
               "remove_staff",
               "review_invite",
               "sign_out",
-              "check_verification"
+              "check_verification",
+              "browse_slots",
+              "create_slot",
+              "cancel_slot"
             ]
           },
           "step": {

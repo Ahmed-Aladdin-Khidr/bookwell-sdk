@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "practitionerId",
+    "publicName",
+    "publicNameAr",
+    "startsAt",
+    "durationMinutes",
+    "kind",
+    "confirmPublic",
+    "requestId"
+  ],
+  "properties": {
+    "practitionerId": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "publicName": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "publicNameAr": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "startsAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 180,
+      "multipleOf": 5
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "clinic",
+        "video"
+      ]
+    },
+    "confirmPublic": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    }
+  }
+}

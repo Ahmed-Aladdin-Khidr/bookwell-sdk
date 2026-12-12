@@ -724,7 +724,8 @@ var UsageEventScreenEnum = {
   ClinicPublication: "clinic_publication",
   StaffTeam: "staff_team",
   StaffJoin: "staff_join",
-  App: "app"
+  App: "app",
+  ClinicAvailability: "clinic_availability"
 };
 var UsageEventOutcomeEnum = {
   None: "none",
@@ -799,7 +800,10 @@ var UsageEventActionEnum = {
   RemoveStaff: "remove_staff",
   ReviewInvite: "review_invite",
   SignOut: "sign_out",
-  CheckVerification: "check_verification"
+  CheckVerification: "check_verification",
+  BrowseSlots: "browse_slots",
+  CreateSlot: "create_slot",
+  CancelSlot: "cancel_slot"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;
@@ -932,6 +936,428 @@ var AnalyticsApi = class extends BaseAPI {
       default:
         return await response.value();
     }
+  }
+};
+
+// clients/typescript/src/models/ManagedSlot.ts
+var ManagedSlotKindEnum = {
+  Clinic: "clinic",
+  Video: "video"
+};
+var ManagedSlotStatusEnum = {
+  Open: "open",
+  Booked: "booked",
+  Cancelled: "cancelled"
+};
+function instanceOfManagedSlot(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("publicName" in value) || value["publicName"] === void 0) return false;
+  if (!("publicNameAr" in value) || value["publicNameAr"] === void 0) return false;
+  if (!("startsAt" in value) || value["startsAt"] === void 0) return false;
+  if (!("endsAt" in value) || value["endsAt"] === void 0) return false;
+  if (!("kind" in value) || value["kind"] === void 0) return false;
+  if (!("practitionerId" in value) || value["practitionerId"] === void 0) return false;
+  if (!("status" in value) || value["status"] === void 0) return false;
+  return true;
+}
+function ManagedSlotFromJSON(json) {
+  return ManagedSlotFromJSONTyped(json, false);
+}
+function ManagedSlotFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "publicName": json["publicName"],
+    "publicNameAr": json["publicNameAr"],
+    "startsAt": json["startsAt"],
+    "endsAt": json["endsAt"],
+    "kind": json["kind"],
+    "practitionerId": json["practitionerId"],
+    "status": json["status"]
+  };
+}
+function ManagedSlotToJSON(json) {
+  return ManagedSlotToJSONTyped(json, false);
+}
+function ManagedSlotToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "publicName": value["publicName"],
+    "publicNameAr": value["publicNameAr"],
+    "startsAt": value["startsAt"],
+    "endsAt": value["endsAt"],
+    "kind": value["kind"],
+    "practitionerId": value["practitionerId"],
+    "status": value["status"]
+  };
+}
+
+// clients/typescript/src/models/ManagedSlotPage.ts
+function instanceOfManagedSlotPage(value) {
+  if (!("slots" in value) || value["slots"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function ManagedSlotPageFromJSON(json) {
+  return ManagedSlotPageFromJSONTyped(json, false);
+}
+function ManagedSlotPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "slots": json["slots"].map(ManagedSlotFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function ManagedSlotPageToJSON(json) {
+  return ManagedSlotPageToJSONTyped(json, false);
+}
+function ManagedSlotPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "slots": value["slots"].map(ManagedSlotToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
+// clients/typescript/src/models/PublicSlot.ts
+var PublicSlotKindEnum = {
+  Clinic: "clinic",
+  Video: "video"
+};
+function instanceOfPublicSlot(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("publicName" in value) || value["publicName"] === void 0) return false;
+  if (!("publicNameAr" in value) || value["publicNameAr"] === void 0) return false;
+  if (!("startsAt" in value) || value["startsAt"] === void 0) return false;
+  if (!("endsAt" in value) || value["endsAt"] === void 0) return false;
+  if (!("kind" in value) || value["kind"] === void 0) return false;
+  return true;
+}
+function PublicSlotFromJSON(json) {
+  return PublicSlotFromJSONTyped(json, false);
+}
+function PublicSlotFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "publicName": json["publicName"],
+    "publicNameAr": json["publicNameAr"],
+    "startsAt": json["startsAt"],
+    "endsAt": json["endsAt"],
+    "kind": json["kind"]
+  };
+}
+function PublicSlotToJSON(json) {
+  return PublicSlotToJSONTyped(json, false);
+}
+function PublicSlotToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "publicName": value["publicName"],
+    "publicNameAr": value["publicNameAr"],
+    "startsAt": value["startsAt"],
+    "endsAt": value["endsAt"],
+    "kind": value["kind"]
+  };
+}
+
+// clients/typescript/src/models/PublicSlotPage.ts
+function instanceOfPublicSlotPage(value) {
+  if (!("slots" in value) || value["slots"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function PublicSlotPageFromJSON(json) {
+  return PublicSlotPageFromJSONTyped(json, false);
+}
+function PublicSlotPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "slots": json["slots"].map(PublicSlotFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function PublicSlotPageToJSON(json) {
+  return PublicSlotPageToJSONTyped(json, false);
+}
+function PublicSlotPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "slots": value["slots"].map(PublicSlotToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
+// clients/typescript/src/models/SlotCreate.ts
+var SlotCreateKindEnum = {
+  Clinic: "clinic",
+  Video: "video"
+};
+function instanceOfSlotCreate(value) {
+  if (!("practitionerId" in value) || value["practitionerId"] === void 0) return false;
+  if (!("publicName" in value) || value["publicName"] === void 0) return false;
+  if (!("publicNameAr" in value) || value["publicNameAr"] === void 0) return false;
+  if (!("startsAt" in value) || value["startsAt"] === void 0) return false;
+  if (!("durationMinutes" in value) || value["durationMinutes"] === void 0) return false;
+  if (!("kind" in value) || value["kind"] === void 0) return false;
+  if (!("confirmPublic" in value) || value["confirmPublic"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function SlotCreateFromJSON(json) {
+  return SlotCreateFromJSONTyped(json, false);
+}
+function SlotCreateFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "practitionerId": json["practitionerId"],
+    "publicName": json["publicName"],
+    "publicNameAr": json["publicNameAr"],
+    "startsAt": json["startsAt"],
+    "durationMinutes": json["durationMinutes"],
+    "kind": json["kind"],
+    "confirmPublic": json["confirmPublic"],
+    "requestId": json["requestId"]
+  };
+}
+function SlotCreateToJSON(json) {
+  return SlotCreateToJSONTyped(json, false);
+}
+function SlotCreateToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "practitionerId": value["practitionerId"],
+    "publicName": value["publicName"],
+    "publicNameAr": value["publicNameAr"],
+    "startsAt": value["startsAt"],
+    "durationMinutes": value["durationMinutes"],
+    "kind": value["kind"],
+    "confirmPublic": value["confirmPublic"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/apis/AvailabilityApi.ts
+var AvailabilityApi = class extends BaseAPI {
+  /**
+   * Creates request options for cancelSlot without sending the request
+   */
+  async cancelSlotRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling cancelSlot().'
+      );
+    }
+    if (requestParameters["slotId"] == null) {
+      throw new RequiredError(
+        "slotId",
+        'Required parameter "slotId" was null or undefined when calling cancelSlot().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/slots/{slotId}`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    urlPath = urlPath.replace("{slotId}", encodeURIComponent(String(requestParameters["slotId"])));
+    return {
+      path: urlPath,
+      method: "DELETE",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Owners or the assigned practitioner may withdraw an open upcoming slot. Cancellation is idempotent; a booked slot conflicts and must use appointment cancellation instead. A receptionist or patient cannot withdraw availability. Membership is rechecked in the write.
+   */
+  async cancelSlotRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.cancelSlotRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ManagedSlotFromJSON(jsonValue));
+  }
+  /**
+   * Owners or the assigned practitioner may withdraw an open upcoming slot. Cancellation is idempotent; a booked slot conflicts and must use appointment cancellation instead. A receptionist or patient cannot withdraw availability. Membership is rechecked in the write.
+   */
+  async cancelSlot(requestParameters, initOverrides) {
+    const response = await this.cancelSlotRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for createSlot without sending the request
+   */
+  async createSlotRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling createSlot().'
+      );
+    }
+    if (requestParameters["slotCreate"] == null) {
+      throw new RequiredError(
+        "slotCreate",
+        'Required parameter "slotCreate" was null or undefined when calling createSlot().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/slots`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: SlotCreateToJSON(requestParameters["slotCreate"])
+    };
+  }
+  /**
+   * An owner may create a slot for a current practitioner in their clinic; a practitioner may create only their own. Receptionists and patients cannot create availability. Starts within the next90days; duration5–180minutes in5minute increments. Overlapping active slots for the same practitioner across clinics conflict atomically. Reusing a requestId returns the original slot if its input matches, otherwise409. Public labels require explicit publication consent.
+   */
+  async createSlotRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.createSlotRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ManagedSlotFromJSON(jsonValue));
+  }
+  /**
+   * An owner may create a slot for a current practitioner in their clinic; a practitioner may create only their own. Receptionists and patients cannot create availability. Starts within the next90days; duration5–180minutes in5minute increments. Overlapping active slots for the same practitioner across clinics conflict atomically. Reusing a requestId returns the original slot if its input matches, otherwise409. Public labels require explicit publication consent.
+   */
+  async createSlot(requestParameters, initOverrides) {
+    const response = await this.createSlotRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for listManagedSlots without sending the request
+   */
+  async listManagedSlotsRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling listManagedSlots().'
+      );
+    }
+    const queryParameters = {};
+    if (requestParameters["from"] != null) {
+      queryParameters["from"] = requestParameters["from"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/slots`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Clinic owners and receptionists see their clinic\'s slots; other practitioners see only their own. Patients and unrelated accounts have no access. Includes cancelled slots for staff visibility.
+   */
+  async listManagedSlotsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.listManagedSlotsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ManagedSlotPageFromJSON(jsonValue));
+  }
+  /**
+   * Clinic owners and receptionists see their clinic\'s slots; other practitioners see only their own. Patients and unrelated accounts have no access. Includes cancelled slots for staff visibility.
+   */
+  async listManagedSlots(requestParameters, initOverrides) {
+    const response = await this.listManagedSlotsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for listPublicSlots without sending the request
+   */
+  async listPublicSlotsRequestOpts(requestParameters) {
+    if (requestParameters["slug"] == null) {
+      throw new RequiredError(
+        "slug",
+        'Required parameter "slug" was null or undefined when calling listPublicSlots().'
+      );
+    }
+    const queryParameters = {};
+    if (requestParameters["from"] != null) {
+      queryParameters["from"] = requestParameters["from"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    const headerParameters = {};
+    let urlPath = `/directory/{slug}/availability`;
+    urlPath = urlPath.replace("{slug}", encodeURIComponent(String(requestParameters["slug"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Upcoming open slots from an explicitly published clinic. Public clinician labels are deliberately supplied by staff; no patient, staff-account or booking identifiers are exposed. An unpublished clinic is not found. Instants are UTC epoch milliseconds, displayed in the clinic timezone.
+   */
+  async listPublicSlotsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.listPublicSlotsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PublicSlotPageFromJSON(jsonValue));
+  }
+  /**
+   * Upcoming open slots from an explicitly published clinic. Public clinician labels are deliberately supplied by staff; no patient, staff-account or booking identifiers are exposed. An unpublished clinic is not found. Instants are UTC epoch milliseconds, displayed in the clinic timezone.
+   */
+  async listPublicSlots(requestParameters, initOverrides) {
+    const response = await this.listPublicSlotsRaw(requestParameters, initOverrides);
+    return await response.value();
   }
 };
 
@@ -2202,6 +2628,7 @@ export {
   ApiErrorFromJSONTyped,
   ApiErrorToJSON,
   ApiErrorToJSONTyped,
+  AvailabilityApi,
   BASE_PATH,
   BaseAPI,
   BlobApiResponse,
@@ -2269,6 +2696,16 @@ export {
   InvitationsPageToJSON,
   InvitationsPageToJSONTyped,
   JSONApiResponse,
+  ManagedSlotFromJSON,
+  ManagedSlotFromJSONTyped,
+  ManagedSlotKindEnum,
+  ManagedSlotPageFromJSON,
+  ManagedSlotPageFromJSONTyped,
+  ManagedSlotPageToJSON,
+  ManagedSlotPageToJSONTyped,
+  ManagedSlotStatusEnum,
+  ManagedSlotToJSON,
+  ManagedSlotToJSONTyped,
   ProfileUpdateFromJSON,
   ProfileUpdateFromJSONTyped,
   ProfileUpdateLanguageEnum,
@@ -2282,8 +2719,22 @@ export {
   PublicClinicSummaryToJSONTyped,
   PublicClinicToJSON,
   PublicClinicToJSONTyped,
+  PublicSlotFromJSON,
+  PublicSlotFromJSONTyped,
+  PublicSlotKindEnum,
+  PublicSlotPageFromJSON,
+  PublicSlotPageFromJSONTyped,
+  PublicSlotPageToJSON,
+  PublicSlotPageToJSONTyped,
+  PublicSlotToJSON,
+  PublicSlotToJSONTyped,
   RequiredError,
   ResponseError,
+  SlotCreateFromJSON,
+  SlotCreateFromJSONTyped,
+  SlotCreateKindEnum,
+  SlotCreateToJSON,
+  SlotCreateToJSONTyped,
   StaffApi,
   StaffInvitationFromJSON,
   StaffInvitationFromJSONTyped,
@@ -2343,9 +2794,14 @@ export {
   instanceOfInvitationCreated,
   instanceOfInvitationPreview,
   instanceOfInvitationsPage,
+  instanceOfManagedSlot,
+  instanceOfManagedSlotPage,
   instanceOfProfileUpdate,
   instanceOfPublicClinic,
   instanceOfPublicClinicSummary,
+  instanceOfPublicSlot,
+  instanceOfPublicSlotPage,
+  instanceOfSlotCreate,
   instanceOfStaffInvitation,
   instanceOfStaffMember,
   instanceOfStaffPage,

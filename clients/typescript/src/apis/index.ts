@@ -2,6 +2,7 @@
 /* eslint-disable */
 export * from './AccountApi';
 export * from './AnalyticsApi';
+export * from './AvailabilityApi';
 export * from './ClinicsApi';
 export * from './DirectoryApi';
 export * from './StaffApi';
