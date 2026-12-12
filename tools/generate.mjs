@@ -1,4 +1,6 @@
+import {syncVersion} from './sync-version.mjs';
 import {spawnSync} from 'node:child_process';import fs from 'node:fs';import path from 'node:path';
+await syncVersion(process.cwd());
 const result=spawnSync(process.execPath,['node_modules/@openapitools/openapi-generator-cli/main.js','generate'],{stdio:'inherit'});
 if(result.status!==0)process.exit(result.status||1);
 // Canonical whitespace is a deterministic generator step, not a hand edit.
