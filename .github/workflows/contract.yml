@@ -11,5 +11,27 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.12.2'
       - run: npm ci
       - run: npm run validate
+      - run: npm run generate
+      - run: npm ci --prefix clients/typescript
+      - run: npm run build --prefix clients/typescript
+      - run: node --test test/typescript-client.test.mjs
+      - name: Dart client verification
+        working-directory: clients/dart
+        run: |
+          dart pub get --enforce-lockfile
+          dart run build_runner build
+          dart analyze lib
+          dart test contract_test
+      - name: Generated source must match the contract
+        run: |
+          git diff --exit-code -- clients
+          test -z "$(git ls-files --others --exclude-standard -- clients)"
