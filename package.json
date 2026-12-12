@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -29,6 +29,12 @@
     "./validators/invitation-create": "./validators/invitation-create.mjs",
     "./schemas/invitation-create.json": "./schemas/invitation-create.json",
     "./validators/invitation-accept": "./validators/invitation-accept.mjs",
-    "./schemas/invitation-accept.json": "./schemas/invitation-accept.json"
+    "./schemas/invitation-accept.json": "./schemas/invitation-accept.json",
+    "./validators/directory-update": "./validators/directory-update.mjs",
+    "./schemas/directory-update.json": "./schemas/directory-update.json",
+    "./validators/directory-page": "./validators/directory-page.mjs",
+    "./schemas/directory-page.json": "./schemas/directory-page.json",
+    "./validators/public-clinic": "./validators/public-clinic.mjs",
+    "./schemas/public-clinic.json": "./schemas/public-clinic.json"
   }
 }

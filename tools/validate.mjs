@@ -5,6 +5,8 @@ for(const [path,item] of Object.entries(contract.paths))for(const [method,operat
  if(!['get','post','patch','delete','put'].includes(method))continue;
  if(!operation.operationId||names.has(operation.operationId))throw Error('Missing/duplicate operation identity');
  names.add(operation.operationId);
- if(!['/health','/events'].includes(path)&&!(operation.security||contract.security)?.some(entry=>'FirebaseBearer' in entry))throw Error('Account operation missing authentication');
+ const anonymous=(path==='/health'&&method==='get')||(path==='/events'&&method==='post')||(['/directory','/directory/{slug}'].includes(path)&&method==='get');
+ if(anonymous){if(!Array.isArray(operation.security)||operation.security.length!==0)throw Error('Public operation must declare anonymous access');}
+ else if(!(operation.security||contract.security)?.some(entry=>'FirebaseBearer' in entry))throw Error('Account operation missing authentication');
 }
 console.log(`Validated Bookwell ${contract.info.version}: ${names.size} operations`);
