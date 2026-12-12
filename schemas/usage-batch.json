@@ -73,7 +73,8 @@
               "clinic_directory",
               "clinic_publication",
               "staff_team",
-              "staff_join"
+              "staff_join",
+              "app"
             ]
           },
           "outcome": {
@@ -169,7 +170,9 @@
               "save_private_profile",
               "revoke_invite",
               "remove_staff",
-              "review_invite"
+              "review_invite",
+              "sign_out",
+              "check_verification"
             ]
           },
           "step": {
