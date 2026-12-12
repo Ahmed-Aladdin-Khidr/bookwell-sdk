@@ -719,7 +719,11 @@ var UsageEventScreenEnum = {
   Queue: "queue",
   Appointment: "appointment",
   Video: "video",
-  Downloads: "downloads"
+  Downloads: "downloads",
+  ClinicDirectory: "clinic_directory",
+  ClinicPublication: "clinic_publication",
+  StaffTeam: "staff_team",
+  StaffJoin: "staff_join"
 };
 var UsageEventOutcomeEnum = {
   None: "none",
@@ -782,7 +786,17 @@ var UsageEventActionEnum = {
   SwitchLanguage: "switch_language",
   DownloadAndroid: "download_android",
   InstallPwa: "install_pwa",
-  Tutorial: "tutorial"
+  Tutorial: "tutorial",
+  BrowseClinics: "browse_clinics",
+  FilterClinics: "filter_clinics",
+  ViewClinic: "view_clinic",
+  LoadMoreClinics: "load_more_clinics",
+  PublishClinic: "publish_clinic",
+  WithdrawClinic: "withdraw_clinic",
+  SavePrivateProfile: "save_private_profile",
+  RevokeInvite: "revoke_invite",
+  RemoveStaff: "remove_staff",
+  ReviewInvite: "review_invite"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;

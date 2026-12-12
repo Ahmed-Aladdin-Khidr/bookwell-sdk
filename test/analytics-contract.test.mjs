@@ -13,3 +13,13 @@ test('collector contract rejects identity, entered text and arbitrary action val
  assert.equal(validate({events:[{...event,session:'account-123'}]}),false);
  assert.equal(validate({events:[event],email:'person@example.invalid'}),false);
 });
+
+test('clinic discovery and owner actions use categorical cross-platform vocabulary only',()=>{
+ const actions={clinic_directory:['browse_clinics','filter_clinics','view_clinic','load_more_clinics'],clinic_publication:['publish_clinic','withdraw_clinic','save_private_profile'],staff_team:['invite_staff','revoke_invite','remove_staff'],staff_join:['review_invite','accept_invite']};
+ for(const platform of ['web','android','ios'])for(const [screen,names]of Object.entries(actions))for(const action of names){
+  const entry={...event,event:'action_success',platform,mode:platform==='web'?'browser':'native',screen,action};
+  delete entry.step;
+  assert.equal(validate({events:[entry]}),true,`${platform}/${screen}/${action}`);
+  for(const privateValue of [{clinicId:1},{slug:'clinic-synthetic'},{specialty:'General medicine'},{filter:'entered search'},{inviteToken:'private'}])assert.equal(validate({events:[{...entry,...privateValue}]}),false);
+ }
+});

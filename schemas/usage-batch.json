@@ -69,7 +69,11 @@
               "queue",
               "appointment",
               "video",
-              "downloads"
+              "downloads",
+              "clinic_directory",
+              "clinic_publication",
+              "staff_team",
+              "staff_join"
             ]
           },
           "outcome": {
@@ -155,7 +159,17 @@
               "switch_language",
               "download_android",
               "install_pwa",
-              "tutorial"
+              "tutorial",
+              "browse_clinics",
+              "filter_clinics",
+              "view_clinic",
+              "load_more_clinics",
+              "publish_clinic",
+              "withdraw_clinic",
+              "save_private_profile",
+              "revoke_invite",
+              "remove_staff",
+              "review_invite"
             ]
           },
           "step": {

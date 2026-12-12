@@ -293,6 +293,10 @@ const _$UsageEventScreenEnumEnumMap = {
   UsageEventScreenEnum.appointment: 'appointment',
   UsageEventScreenEnum.video: 'video',
   UsageEventScreenEnum.downloads: 'downloads',
+  UsageEventScreenEnum.clinicDirectory: 'clinic_directory',
+  UsageEventScreenEnum.clinicPublication: 'clinic_publication',
+  UsageEventScreenEnum.staffTeam: 'staff_team',
+  UsageEventScreenEnum.staffJoin: 'staff_join',
 };
 
 const _$UsageEventOutcomeEnumEnumMap = {
@@ -362,4 +366,14 @@ const _$UsageEventActionEnumEnumMap = {
   UsageEventActionEnum.downloadAndroid: 'download_android',
   UsageEventActionEnum.installPwa: 'install_pwa',
   UsageEventActionEnum.tutorial: 'tutorial',
+  UsageEventActionEnum.browseClinics: 'browse_clinics',
+  UsageEventActionEnum.filterClinics: 'filter_clinics',
+  UsageEventActionEnum.viewClinic: 'view_clinic',
+  UsageEventActionEnum.loadMoreClinics: 'load_more_clinics',
+  UsageEventActionEnum.publishClinic: 'publish_clinic',
+  UsageEventActionEnum.withdrawClinic: 'withdraw_clinic',
+  UsageEventActionEnum.savePrivateProfile: 'save_private_profile',
+  UsageEventActionEnum.revokeInvite: 'revoke_invite',
+  UsageEventActionEnum.removeStaff: 'remove_staff',
+  UsageEventActionEnum.reviewInvite: 'review_invite',
 };
