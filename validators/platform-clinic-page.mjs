@@ -1,0 +1,302 @@
+// Generated from spec/openapi.yaml. Do not edit.
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __commonJS = (cb, mod) => function __require() {
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
+};
+
+// node_modules/ajv/dist/runtime/ucs2length.js
+var require_ucs2length = __commonJS({
+  "node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    function ucs2length(str) {
+      const len = str.length;
+      let length = 0;
+      let pos = 0;
+      let value;
+      while (pos < len) {
+        length++;
+        value = str.charCodeAt(pos++);
+        if (value >= 55296 && value <= 56319 && pos < len) {
+          value = str.charCodeAt(pos);
+          if ((value & 64512) === 56320)
+            pos++;
+        }
+      }
+      return length;
+    }
+    exports.default = ucs2length;
+    ucs2length.code = 'require("ajv/dist/runtime/ucs2length").default';
+  }
+});
+
+// platform-clinic-page.mjs
+var validate = validate10;
+var platform_clinic_page_default = validate10;
+var schema11 = { "type": "object", "additionalProperties": false, "required": ["clinics", "nextAfter"], "properties": { "clinics": { "type": "array", "maxItems": 100, "items": { "type": "object", "additionalProperties": false, "required": ["clinicId", "name", "slug", "timezone", "published", "moderationStatus", "moderationVersion"], "properties": { "clinicId": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991 }, "name": { "type": "string", "minLength": 2, "maxLength": 100 }, "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "timezone": { "type": "string", "minLength": 1, "maxLength": 100 }, "published": { "type": "boolean", "description": "Whether the owner requested publication; a platform pause still hides it." }, "moderationStatus": { "type": "string", "enum": ["active", "paused"] }, "moderationVersion": { "type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991 } } } }, "nextAfter": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991, "nullable": true } } };
+var func2 = require_ucs2length().default;
+var pattern0 = new RegExp("^[a-z0-9-]+$", "u");
+function validate10(data, { instancePath = "", parentData, parentDataProperty, rootData = data } = {}) {
+  let vErrors = null;
+  let errors = 0;
+  if (errors === 0) {
+    if (data && typeof data == "object" && !Array.isArray(data)) {
+      let missing0;
+      if (data.clinics === void 0 && (missing0 = "clinics") || data.nextAfter === void 0 && (missing0 = "nextAfter")) {
+        validate10.errors = [{ instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: missing0 }, message: "must have required property '" + missing0 + "'" }];
+        return false;
+      } else {
+        const _errs1 = errors;
+        for (const key0 in data) {
+          if (!(key0 === "clinics" || key0 === "nextAfter")) {
+            validate10.errors = [{ instancePath, schemaPath: "#/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" }];
+            return false;
+            break;
+          }
+        }
+        if (_errs1 === errors) {
+          if (data.clinics !== void 0) {
+            let data0 = data.clinics;
+            const _errs2 = errors;
+            if (errors === _errs2) {
+              if (Array.isArray(data0)) {
+                if (data0.length > 100) {
+                  validate10.errors = [{ instancePath: instancePath + "/clinics", schemaPath: "#/properties/clinics/maxItems", keyword: "maxItems", params: { limit: 100 }, message: "must NOT have more than 100 items" }];
+                  return false;
+                } else {
+                  var valid1 = true;
+                  const len0 = data0.length;
+                  for (let i0 = 0; i0 < len0; i0++) {
+                    let data1 = data0[i0];
+                    const _errs4 = errors;
+                    if (errors === _errs4) {
+                      if (data1 && typeof data1 == "object" && !Array.isArray(data1)) {
+                        let missing1;
+                        if (data1.clinicId === void 0 && (missing1 = "clinicId") || data1.name === void 0 && (missing1 = "name") || data1.slug === void 0 && (missing1 = "slug") || data1.timezone === void 0 && (missing1 = "timezone") || data1.published === void 0 && (missing1 = "published") || data1.moderationStatus === void 0 && (missing1 = "moderationStatus") || data1.moderationVersion === void 0 && (missing1 = "moderationVersion")) {
+                          validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0, schemaPath: "#/properties/clinics/items/required", keyword: "required", params: { missingProperty: missing1 }, message: "must have required property '" + missing1 + "'" }];
+                          return false;
+                        } else {
+                          const _errs6 = errors;
+                          for (const key1 in data1) {
+                            if (!(key1 === "clinicId" || key1 === "name" || key1 === "slug" || key1 === "timezone" || key1 === "published" || key1 === "moderationStatus" || key1 === "moderationVersion")) {
+                              validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0, schemaPath: "#/properties/clinics/items/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key1 }, message: "must NOT have additional properties" }];
+                              return false;
+                              break;
+                            }
+                          }
+                          if (_errs6 === errors) {
+                            if (data1.clinicId !== void 0) {
+                              let data2 = data1.clinicId;
+                              const _errs7 = errors;
+                              if (!(typeof data2 == "number" && (!(data2 % 1) && !isNaN(data2)) && isFinite(data2))) {
+                                validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/clinicId", schemaPath: "#/properties/clinics/items/properties/clinicId/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                                return false;
+                              }
+                              if (errors === _errs7) {
+                                if (typeof data2 == "number" && isFinite(data2)) {
+                                  if (data2 > 9007199254740991 || isNaN(data2)) {
+                                    validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/clinicId", schemaPath: "#/properties/clinics/items/properties/clinicId/maximum", keyword: "maximum", params: { comparison: "<=", limit: 9007199254740991 }, message: "must be <= 9007199254740991" }];
+                                    return false;
+                                  } else {
+                                    if (data2 < 1 || isNaN(data2)) {
+                                      validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/clinicId", schemaPath: "#/properties/clinics/items/properties/clinicId/minimum", keyword: "minimum", params: { comparison: ">=", limit: 1 }, message: "must be >= 1" }];
+                                      return false;
+                                    }
+                                  }
+                                }
+                              }
+                              var valid2 = _errs7 === errors;
+                            } else {
+                              var valid2 = true;
+                            }
+                            if (valid2) {
+                              if (data1.name !== void 0) {
+                                let data3 = data1.name;
+                                const _errs9 = errors;
+                                if (errors === _errs9) {
+                                  if (typeof data3 === "string") {
+                                    if (func2(data3) > 100) {
+                                      validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/name", schemaPath: "#/properties/clinics/items/properties/name/maxLength", keyword: "maxLength", params: { limit: 100 }, message: "must NOT have more than 100 characters" }];
+                                      return false;
+                                    } else {
+                                      if (func2(data3) < 2) {
+                                        validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/name", schemaPath: "#/properties/clinics/items/properties/name/minLength", keyword: "minLength", params: { limit: 2 }, message: "must NOT have fewer than 2 characters" }];
+                                        return false;
+                                      }
+                                    }
+                                  } else {
+                                    validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/name", schemaPath: "#/properties/clinics/items/properties/name/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                    return false;
+                                  }
+                                }
+                                var valid2 = _errs9 === errors;
+                              } else {
+                                var valid2 = true;
+                              }
+                              if (valid2) {
+                                if (data1.slug !== void 0) {
+                                  let data4 = data1.slug;
+                                  const _errs11 = errors;
+                                  if (errors === _errs11) {
+                                    if (typeof data4 === "string") {
+                                      if (!pattern0.test(data4)) {
+                                        validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/slug", schemaPath: "#/properties/clinics/items/properties/slug/pattern", keyword: "pattern", params: { pattern: "^[a-z0-9-]+$" }, message: 'must match pattern "^[a-z0-9-]+$"' }];
+                                        return false;
+                                      }
+                                    } else {
+                                      validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/slug", schemaPath: "#/properties/clinics/items/properties/slug/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                      return false;
+                                    }
+                                  }
+                                  var valid2 = _errs11 === errors;
+                                } else {
+                                  var valid2 = true;
+                                }
+                                if (valid2) {
+                                  if (data1.timezone !== void 0) {
+                                    let data5 = data1.timezone;
+                                    const _errs13 = errors;
+                                    if (errors === _errs13) {
+                                      if (typeof data5 === "string") {
+                                        if (func2(data5) > 100) {
+                                          validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/timezone", schemaPath: "#/properties/clinics/items/properties/timezone/maxLength", keyword: "maxLength", params: { limit: 100 }, message: "must NOT have more than 100 characters" }];
+                                          return false;
+                                        } else {
+                                          if (func2(data5) < 1) {
+                                            validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/timezone", schemaPath: "#/properties/clinics/items/properties/timezone/minLength", keyword: "minLength", params: { limit: 1 }, message: "must NOT have fewer than 1 characters" }];
+                                            return false;
+                                          }
+                                        }
+                                      } else {
+                                        validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/timezone", schemaPath: "#/properties/clinics/items/properties/timezone/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                        return false;
+                                      }
+                                    }
+                                    var valid2 = _errs13 === errors;
+                                  } else {
+                                    var valid2 = true;
+                                  }
+                                  if (valid2) {
+                                    if (data1.published !== void 0) {
+                                      const _errs15 = errors;
+                                      if (typeof data1.published !== "boolean") {
+                                        validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/published", schemaPath: "#/properties/clinics/items/properties/published/type", keyword: "type", params: { type: "boolean" }, message: "must be boolean" }];
+                                        return false;
+                                      }
+                                      var valid2 = _errs15 === errors;
+                                    } else {
+                                      var valid2 = true;
+                                    }
+                                    if (valid2) {
+                                      if (data1.moderationStatus !== void 0) {
+                                        let data7 = data1.moderationStatus;
+                                        const _errs17 = errors;
+                                        if (typeof data7 !== "string") {
+                                          validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/moderationStatus", schemaPath: "#/properties/clinics/items/properties/moderationStatus/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                          return false;
+                                        }
+                                        if (!(data7 === "active" || data7 === "paused")) {
+                                          validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/moderationStatus", schemaPath: "#/properties/clinics/items/properties/moderationStatus/enum", keyword: "enum", params: { allowedValues: schema11.properties.clinics.items.properties.moderationStatus.enum }, message: "must be equal to one of the allowed values" }];
+                                          return false;
+                                        }
+                                        var valid2 = _errs17 === errors;
+                                      } else {
+                                        var valid2 = true;
+                                      }
+                                      if (valid2) {
+                                        if (data1.moderationVersion !== void 0) {
+                                          let data8 = data1.moderationVersion;
+                                          const _errs19 = errors;
+                                          if (!(typeof data8 == "number" && (!(data8 % 1) && !isNaN(data8)) && isFinite(data8))) {
+                                            validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/moderationVersion", schemaPath: "#/properties/clinics/items/properties/moderationVersion/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                                            return false;
+                                          }
+                                          if (errors === _errs19) {
+                                            if (typeof data8 == "number" && isFinite(data8)) {
+                                              if (data8 > 9007199254740991 || isNaN(data8)) {
+                                                validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/moderationVersion", schemaPath: "#/properties/clinics/items/properties/moderationVersion/maximum", keyword: "maximum", params: { comparison: "<=", limit: 9007199254740991 }, message: "must be <= 9007199254740991" }];
+                                                return false;
+                                              } else {
+                                                if (data8 < 0 || isNaN(data8)) {
+                                                  validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0 + "/moderationVersion", schemaPath: "#/properties/clinics/items/properties/moderationVersion/minimum", keyword: "minimum", params: { comparison: ">=", limit: 0 }, message: "must be >= 0" }];
+                                                  return false;
+                                                }
+                                              }
+                                            }
+                                          }
+                                          var valid2 = _errs19 === errors;
+                                        } else {
+                                          var valid2 = true;
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      } else {
+                        validate10.errors = [{ instancePath: instancePath + "/clinics/" + i0, schemaPath: "#/properties/clinics/items/type", keyword: "type", params: { type: "object" }, message: "must be object" }];
+                        return false;
+                      }
+                    }
+                    var valid1 = _errs4 === errors;
+                    if (!valid1) {
+                      break;
+                    }
+                  }
+                }
+              } else {
+                validate10.errors = [{ instancePath: instancePath + "/clinics", schemaPath: "#/properties/clinics/type", keyword: "type", params: { type: "array" }, message: "must be array" }];
+                return false;
+              }
+            }
+            var valid0 = _errs2 === errors;
+          } else {
+            var valid0 = true;
+          }
+          if (valid0) {
+            if (data.nextAfter !== void 0) {
+              let data9 = data.nextAfter;
+              const _errs21 = errors;
+              if (!(typeof data9 == "number" && (!(data9 % 1) && !isNaN(data9)) && isFinite(data9)) && data9 !== null) {
+                validate10.errors = [{ instancePath: instancePath + "/nextAfter", schemaPath: "#/properties/nextAfter/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
+                return false;
+              }
+              if (errors === _errs21) {
+                if (typeof data9 == "number" && isFinite(data9)) {
+                  if (data9 > 9007199254740991 || isNaN(data9)) {
+                    validate10.errors = [{ instancePath: instancePath + "/nextAfter", schemaPath: "#/properties/nextAfter/maximum", keyword: "maximum", params: { comparison: "<=", limit: 9007199254740991 }, message: "must be <= 9007199254740991" }];
+                    return false;
+                  } else {
+                    if (data9 < 1 || isNaN(data9)) {
+                      validate10.errors = [{ instancePath: instancePath + "/nextAfter", schemaPath: "#/properties/nextAfter/minimum", keyword: "minimum", params: { comparison: ">=", limit: 1 }, message: "must be >= 1" }];
+                      return false;
+                    }
+                  }
+                }
+              }
+              var valid0 = _errs21 === errors;
+            } else {
+              var valid0 = true;
+            }
+          }
+        }
+      }
+    } else {
+      validate10.errors = [{ instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" }];
+      return false;
+    }
+  }
+  validate10.errors = vErrors;
+  return errors === 0;
+}
+export {
+  platform_clinic_page_default as default,
+  validate
+};

@@ -75,7 +75,8 @@
               "staff_team",
               "staff_join",
               "app",
-              "clinic_availability"
+              "clinic_availability",
+              "platform_admin"
             ]
           },
           "outcome": {
@@ -176,7 +177,11 @@
               "check_verification",
               "browse_slots",
               "create_slot",
-              "cancel_slot"
+              "cancel_slot",
+              "view_platform",
+              "browse_platform_clinics",
+              "moderate_clinic",
+              "view_platform_audit"
             ]
           },
           "step": {

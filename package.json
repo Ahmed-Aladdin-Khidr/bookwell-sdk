@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -114,6 +114,36 @@
       "types": "./validators/staff-appointment-page.d.mts",
       "default": "./validators/staff-appointment-page.mjs"
     },
-    "./schemas/staff-appointment-page.json": "./schemas/staff-appointment-page.json"
+    "./schemas/staff-appointment-page.json": "./schemas/staff-appointment-page.json",
+    "./validators/platform-access": {
+      "types": "./validators/platform-access.d.mts",
+      "default": "./validators/platform-access.mjs"
+    },
+    "./schemas/platform-access.json": "./schemas/platform-access.json",
+    "./validators/platform-overview": {
+      "types": "./validators/platform-overview.d.mts",
+      "default": "./validators/platform-overview.mjs"
+    },
+    "./schemas/platform-overview.json": "./schemas/platform-overview.json",
+    "./validators/platform-clinic": {
+      "types": "./validators/platform-clinic.d.mts",
+      "default": "./validators/platform-clinic.mjs"
+    },
+    "./schemas/platform-clinic.json": "./schemas/platform-clinic.json",
+    "./validators/platform-clinic-page": {
+      "types": "./validators/platform-clinic-page.d.mts",
+      "default": "./validators/platform-clinic-page.mjs"
+    },
+    "./schemas/platform-clinic-page.json": "./schemas/platform-clinic-page.json",
+    "./validators/platform-moderation-update": {
+      "types": "./validators/platform-moderation-update.d.mts",
+      "default": "./validators/platform-moderation-update.mjs"
+    },
+    "./schemas/platform-moderation-update.json": "./schemas/platform-moderation-update.json",
+    "./validators/platform-audit-page": {
+      "types": "./validators/platform-audit-page.d.mts",
+      "default": "./validators/platform-audit-page.mjs"
+    },
+    "./schemas/platform-audit-page.json": "./schemas/platform-audit-page.json"
   }
 }

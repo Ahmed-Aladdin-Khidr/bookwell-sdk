@@ -316,7 +316,9 @@ staffJoin(r'staff_join'),
 @JsonValue(r'app')
 app(r'app'),
 @JsonValue(r'clinic_availability')
-clinicAvailability(r'clinic_availability');
+clinicAvailability(r'clinic_availability'),
+@JsonValue(r'platform_admin')
+platformAdmin(r'platform_admin');
 
 const UsageEventScreenEnum(this.value);
 
@@ -514,7 +516,15 @@ browseSlots(r'browse_slots'),
 @JsonValue(r'create_slot')
 createSlot(r'create_slot'),
 @JsonValue(r'cancel_slot')
-cancelSlot(r'cancel_slot');
+cancelSlot(r'cancel_slot'),
+@JsonValue(r'view_platform')
+viewPlatform(r'view_platform'),
+@JsonValue(r'browse_platform_clinics')
+browsePlatformClinics(r'browse_platform_clinics'),
+@JsonValue(r'moderate_clinic')
+moderateClinic(r'moderate_clinic'),
+@JsonValue(r'view_platform_audit')
+viewPlatformAudit(r'view_platform_audit');
 
 const UsageEventActionEnum(this.value);
 
