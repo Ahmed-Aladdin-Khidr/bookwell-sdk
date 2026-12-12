@@ -58,6 +58,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 *StaffApi* | [**createInvitation**](docs/StaffApi.md#createinvitation) | **POST** /clinics/{clinicId}/invitations |
 *StaffApi* | [**getInvitations**](docs/StaffApi.md#getinvitations) | **GET** /clinics/{clinicId}/invitations |
 *StaffApi* | [**getStaff**](docs/StaffApi.md#getstaff) | **GET** /clinics/{clinicId}/staff |
+*StaffApi* | [**previewInvitation**](docs/StaffApi.md#previewinvitation) | **POST** /invitations/preview |
 *StaffApi* | [**removeStaff**](docs/StaffApi.md#removestaff) | **DELETE** /clinics/{clinicId}/staff/{accountId} |
 *StaffApi* | [**revokeInvitation**](docs/StaffApi.md#revokeinvitation) | **DELETE** /clinics/{clinicId}/invitations/{invitationId} |
 *SystemApi* | [**getHealth**](docs/SystemApi.md#gethealth) | **GET** /health |
@@ -75,6 +76,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 - [InvitationAccept](docs/InvitationAccept.md)
 - [InvitationCreate](docs/InvitationCreate.md)
 - [InvitationCreated](docs/InvitationCreated.md)
+- [InvitationPreview](docs/InvitationPreview.md)
 - [InvitationsPage](docs/InvitationsPage.md)
 - [ProfileUpdate](docs/ProfileUpdate.md)
 - [StaffInvitation](docs/StaffInvitation.md)

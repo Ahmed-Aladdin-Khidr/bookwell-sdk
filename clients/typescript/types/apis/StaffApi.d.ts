@@ -15,6 +15,7 @@ import { type ClinicMembership } from '../models/ClinicMembership';
 import { type InvitationAccept } from '../models/InvitationAccept';
 import { type InvitationCreate } from '../models/InvitationCreate';
 import { type InvitationCreated } from '../models/InvitationCreated';
+import { type InvitationPreview } from '../models/InvitationPreview';
 import { type InvitationsPage } from '../models/InvitationsPage';
 import { type StaffPage } from '../models/StaffPage';
 export interface AcceptInvitationRequest {
@@ -60,6 +61,12 @@ export interface GetStaffRequest {
      *
      */
     after?: number;
+}
+export interface PreviewInvitationRequest {
+    /**
+     *
+     */
+    invitationAccept: InvitationAccept;
 }
 export interface RemoveStaffRequest {
     /**
@@ -131,6 +138,18 @@ export declare class StaffApi extends runtime.BaseAPI {
      * Owner-only staff listing. Patient memberships are excluded.
      */
     getStaff(requestParameters: GetStaffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StaffPage>;
+    /**
+     * Creates request options for previewInvitation without sending the request
+     */
+    previewInvitationRequestOpts(requestParameters: PreviewInvitationRequest): Promise<runtime.RequestOpts>;
+    /**
+     * Verified intended recipient can review the clinic and role before joining. No mutation.
+     */
+    previewInvitationRaw(requestParameters: PreviewInvitationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvitationPreview>>;
+    /**
+     * Verified intended recipient can review the clinic and role before joining. No mutation.
+     */
+    previewInvitation(requestParameters: PreviewInvitationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationPreview>;
     /**
      * Creates request options for removeStaff without sending the request
      */

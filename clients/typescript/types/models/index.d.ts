@@ -8,6 +8,7 @@ export * from './Health';
 export * from './InvitationAccept';
 export * from './InvitationCreate';
 export * from './InvitationCreated';
+export * from './InvitationPreview';
 export * from './InvitationsPage';
 export * from './ProfileUpdate';
 export * from './StaffInvitation';

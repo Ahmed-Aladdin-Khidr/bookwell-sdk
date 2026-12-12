@@ -25,6 +25,7 @@ export 'package:bookwell_sdk/src/model/health.dart';
 export 'package:bookwell_sdk/src/model/invitation_accept.dart';
 export 'package:bookwell_sdk/src/model/invitation_create.dart';
 export 'package:bookwell_sdk/src/model/invitation_created.dart';
+export 'package:bookwell_sdk/src/model/invitation_preview.dart';
 export 'package:bookwell_sdk/src/model/invitations_page.dart';
 export 'package:bookwell_sdk/src/model/profile_update.dart';
 export 'package:bookwell_sdk/src/model/staff_invitation.dart';
