@@ -5,6 +5,6 @@ for(const [path,item] of Object.entries(contract.paths))for(const [method,operat
  if(!['get','post','patch','delete','put'].includes(method))continue;
  if(!operation.operationId||names.has(operation.operationId))throw Error('Missing/duplicate operation identity');
  names.add(operation.operationId);
- if(path!=='/health'&&!(operation.security||contract.security)?.some(entry=>'FirebaseBearer' in entry))throw Error('Account operation missing authentication');
+ if(!['/health','/events'].includes(path)&&!(operation.security||contract.security)?.some(entry=>'FirebaseBearer' in entry))throw Error('Account operation missing authentication');
 }
 console.log(`Validated Bookwell ${contract.info.version}: ${names.size} operations`);

@@ -1,0 +1,170 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "events"
+  ],
+  "properties": {
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "session",
+          "event",
+          "screen",
+          "outcome",
+          "duration",
+          "platform",
+          "device",
+          "language",
+          "mode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+          },
+          "session": {
+            "type": "string",
+            "description": "Random session identifier; hashed by the collector, never an account identifier.",
+            "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "screen_view",
+              "action_attempt",
+              "action_success",
+              "action_failure",
+              "flow_abandon",
+              "load_complete",
+              "app_error",
+              "download",
+              "install",
+              "video_connection",
+              "tutorial_start",
+              "tutorial_step",
+              "tutorial_skip",
+              "tutorial_complete"
+            ]
+          },
+          "screen": {
+            "type": "string",
+            "enum": [
+              "marketing",
+              "signin",
+              "signup",
+              "verification",
+              "recovery",
+              "profile",
+              "clinic_setup",
+              "staff_invite",
+              "clinic",
+              "booking",
+              "queue",
+              "appointment",
+              "video",
+              "downloads"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "none",
+              "success",
+              "cancelled",
+              "network",
+              "timeout",
+              "validation",
+              "permission",
+              "unavailable",
+              "conflict",
+              "verification_required",
+              "unknown"
+            ]
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300000
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "web",
+              "android",
+              "ios"
+            ]
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "tablet",
+              "desktop"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "pwa",
+              "native"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "sign_in_google",
+              "sign_in_email",
+              "signup",
+              "reset_password",
+              "verify_email",
+              "save_profile",
+              "change_email",
+              "delete_account",
+              "create_clinic",
+              "edit_clinic",
+              "delete_clinic",
+              "invite_staff",
+              "accept_invite",
+              "join_clinic",
+              "select_clinic",
+              "book_appointment",
+              "request_arrival",
+              "confirm_arrival",
+              "start_consultation",
+              "complete_consultation",
+              "cancel_appointment",
+              "request_video",
+              "admit_video",
+              "join_video",
+              "leave_video",
+              "switch_language",
+              "download_android",
+              "install_pwa",
+              "tutorial"
+            ]
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        }
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ jobs:
       - run: npm run generate
       - run: npm ci --prefix clients/typescript
       - run: npm run build --prefix clients/typescript
-      - run: node --test test/typescript-client.test.mjs
+      - run: node --test test/*.test.mjs
       - name: Dart client verification
         working-directory: clients/dart
         run: |
@@ -33,5 +33,5 @@ jobs:
           dart test contract_test
       - name: Generated source must match the contract
         run: |
-          git diff --exit-code -- clients
-          test -z "$(git ls-files --others --exclude-standard -- clients)"
+          git diff --exit-code -- clients schemas validators
+          test -z "$(git ls-files --others --exclude-standard -- clients schemas validators)"

@@ -10,6 +10,7 @@ export 'package:bookwell_sdk/src/auth/oauth.dart';
 
 
 export 'package:bookwell_sdk/src/api/account_api.dart';
+export 'package:bookwell_sdk/src/api/analytics_api.dart';
 export 'package:bookwell_sdk/src/api/clinics_api.dart';
 export 'package:bookwell_sdk/src/api/system_api.dart';
 
@@ -17,6 +18,9 @@ export 'package:bookwell_sdk/src/model/account.dart';
 export 'package:bookwell_sdk/src/model/api_error.dart';
 export 'package:bookwell_sdk/src/model/clinic_create.dart';
 export 'package:bookwell_sdk/src/model/clinic_membership.dart';
+export 'package:bookwell_sdk/src/model/events_accepted.dart';
 export 'package:bookwell_sdk/src/model/health.dart';
 export 'package:bookwell_sdk/src/model/profile_update.dart';
+export 'package:bookwell_sdk/src/model/usage_batch.dart';
+export 'package:bookwell_sdk/src/model/usage_event.dart';
 export 'package:bookwell_sdk/src/model/user.dart';

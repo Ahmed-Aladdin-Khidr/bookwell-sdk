@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import SwaggerParser from '@apidevtools/swagger-parser';
+import Ajv from 'ajv';
+import standaloneCode from 'ajv/dist/standalone/index.js';
+const contract=await SwaggerParser.dereference('spec/openapi.yaml');
+const schema=JSON.parse(JSON.stringify(contract.components.schemas.UsageBatch));
+const ajv=new Ajv({code:{source:true,esm:true},strict:true,allErrors:false});
+const validate=ajv.compile(schema);
+fs.mkdirSync('schemas',{recursive:true});fs.mkdirSync('validators',{recursive:true});
+fs.writeFileSync('schemas/usage-batch.json',JSON.stringify(schema,null,2)+'\n');
+fs.writeFileSync('validators/usage-batch.mjs','// Generated from spec/openapi.yaml. Do not edit.\n'+standaloneCode(ajv,validate)+'\n');
