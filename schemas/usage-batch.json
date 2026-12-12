@@ -76,7 +76,8 @@
               "staff_join",
               "app",
               "clinic_availability",
-              "platform_admin"
+              "platform_admin",
+              "notifications"
             ]
           },
           "outcome": {
@@ -183,7 +184,10 @@
               "moderate_clinic",
               "view_platform_audit",
               "view_queue",
-              "refresh_queue"
+              "refresh_queue",
+              "view_notifications",
+              "refresh_notifications",
+              "read_notification"
             ]
           },
           "step": {

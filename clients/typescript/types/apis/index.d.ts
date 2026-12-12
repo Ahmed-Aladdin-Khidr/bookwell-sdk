@@ -5,6 +5,7 @@ export * from './AvailabilityApi';
 export * from './ClinicsApi';
 export * from './ConsultationsApi';
 export * from './DirectoryApi';
+export * from './NotificationsApi';
 export * from './PlatformApi';
 export * from './QueueApi';
 export * from './ReceptionApi';

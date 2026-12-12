@@ -18,6 +18,7 @@ import 'package:bookwell_sdk/src/model/directory_settings.dart';
 import 'package:bookwell_sdk/src/model/directory_update.dart';
 import 'package:bookwell_sdk/src/model/events_accepted.dart';
 import 'package:bookwell_sdk/src/model/health.dart';
+import 'package:bookwell_sdk/src/model/inbox_notification.dart';
 import 'package:bookwell_sdk/src/model/invitation_accept.dart';
 import 'package:bookwell_sdk/src/model/invitation_create.dart';
 import 'package:bookwell_sdk/src/model/invitation_created.dart';
@@ -26,6 +27,9 @@ import 'package:bookwell_sdk/src/model/invitations_page.dart';
 import 'package:bookwell_sdk/src/model/managed_slot.dart';
 import 'package:bookwell_sdk/src/model/managed_slot_page.dart';
 import 'package:bookwell_sdk/src/model/my_appointment_queue.dart';
+import 'package:bookwell_sdk/src/model/notification_clinic.dart';
+import 'package:bookwell_sdk/src/model/notification_page.dart';
+import 'package:bookwell_sdk/src/model/notification_read.dart';
 import 'package:bookwell_sdk/src/model/patient_appointment.dart';
 import 'package:bookwell_sdk/src/model/patient_appointment_page.dart';
 import 'package:bookwell_sdk/src/model/platform_access.dart';
@@ -109,6 +113,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return EventsAccepted.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Health':
           return Health.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'InboxNotification':
+          return InboxNotification.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'InvitationAccept':
           return InvitationAccept.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'InvitationCreate':
@@ -125,6 +131,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ManagedSlotPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MyAppointmentQueue':
           return MyAppointmentQueue.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'NotificationClinic':
+          return NotificationClinic.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'NotificationPage':
+          return NotificationPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'NotificationRead':
+          return NotificationRead.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PatientAppointment':
           return PatientAppointment.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PatientAppointmentPage':

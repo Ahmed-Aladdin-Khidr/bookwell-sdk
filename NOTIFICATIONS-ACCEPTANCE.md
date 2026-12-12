@@ -1,0 +1,13 @@
+# Notification inbox acceptance
+
+The server owns an immutable recipient event feed. Every new real booking/arrival/check-in/start/complete/cancel transition must enqueue appropriate patient/current reception/owner/assigned clinician recipients in the same atomic database transaction. Idempotent retries create no duplicates. Notifications are private; no guest identity, email scraping, clinical notes or arbitrary message payload. Source events never authorize clinical actions. Existing care persists after publication withdrawal/pause.
+
+Reads and read acknowledgements reauthorize recipient, live identity and appointment/clinic access. Offboarding/reassignment/deletion removes inaccessible items from rows and unread counts, including post-read races. Acknowledgement is exact explicit consent, scoped to one accessible recipient item, idempotent with immutable first read time. No client timestamps/status/category/user authority. No-store and strict CORS/query/size/rate guards apply. Bounded canonical cursors order newest occurredAt/id; counts and rows use one snapshot. Additive migration must preserve all existing clinic/appointment data and trigger invariants.
+
+Client: feature-focused generated TS/Dart/Riverpod adapters, EN/AR,44px controls, enlarged text, screen-reader announcements without repeated feed text, simple unread badge/inbox and local appointment navigation that reauthorizes destination. Foreground polling30seconds; pause/abort/background, no overlap, bounded backoff/stale/retry, no private disk caches, clear on identity/role revocation. Read acknowledgement uses returned persisted readAt. Never mark an item read just because it was listed or a route was prepared.
+
+Telemetry: fixed notifications screen and view_notifications/refresh_notifications/read_notification actions, outcomes, duration, abandonment and pending opt-out. No IDs, clinic names, category values, counts, contacts, raw errors or route data. Verify deployed collectors on web/Android/iOS before launch.
+
+This inbox is one separate notification feature, not proof that push delivery is implemented. Free browser/native push capabilities, explicit device consent, personal provider ownership, token rotation/revocation and iOS distribution/entitlement limitations still need their own implementation and real acceptance. Never claim email/push delivery from an inbox row or emulator-only result.
+
+Before merge: generated-client/strict-schema/transport tests, real SQLite transaction/idempotence/revocation races, HTTP guards, React mobile/desktop/Arabic/analytics and both native emulators. Before launch: deployed all-platform analytics and real account/provider lifecycle acceptance. No release/activation is implied by publishing this contract.

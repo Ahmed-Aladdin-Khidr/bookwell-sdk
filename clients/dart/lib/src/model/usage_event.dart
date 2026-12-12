@@ -318,7 +318,9 @@ app(r'app'),
 @JsonValue(r'clinic_availability')
 clinicAvailability(r'clinic_availability'),
 @JsonValue(r'platform_admin')
-platformAdmin(r'platform_admin');
+platformAdmin(r'platform_admin'),
+@JsonValue(r'notifications')
+notifications(r'notifications');
 
 const UsageEventScreenEnum(this.value);
 
@@ -528,7 +530,13 @@ viewPlatformAudit(r'view_platform_audit'),
 @JsonValue(r'view_queue')
 viewQueue(r'view_queue'),
 @JsonValue(r'refresh_queue')
-refreshQueue(r'refresh_queue');
+refreshQueue(r'refresh_queue'),
+@JsonValue(r'view_notifications')
+viewNotifications(r'view_notifications'),
+@JsonValue(r'refresh_notifications')
+refreshNotifications(r'refresh_notifications'),
+@JsonValue(r'read_notification')
+readNotification(r'read_notification');
 
 const UsageEventActionEnum(this.value);
 

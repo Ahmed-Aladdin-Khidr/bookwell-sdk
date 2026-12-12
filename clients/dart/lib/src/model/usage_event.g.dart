@@ -300,6 +300,7 @@ const _$UsageEventScreenEnumEnumMap = {
   UsageEventScreenEnum.app: 'app',
   UsageEventScreenEnum.clinicAvailability: 'clinic_availability',
   UsageEventScreenEnum.platformAdmin: 'platform_admin',
+  UsageEventScreenEnum.notifications: 'notifications',
 };
 
 const _$UsageEventOutcomeEnumEnumMap = {
@@ -390,4 +391,7 @@ const _$UsageEventActionEnumEnumMap = {
   UsageEventActionEnum.viewPlatformAudit: 'view_platform_audit',
   UsageEventActionEnum.viewQueue: 'view_queue',
   UsageEventActionEnum.refreshQueue: 'refresh_queue',
+  UsageEventActionEnum.viewNotifications: 'view_notifications',
+  UsageEventActionEnum.refreshNotifications: 'refresh_notifications',
+  UsageEventActionEnum.readNotification: 'read_notification',
 };
