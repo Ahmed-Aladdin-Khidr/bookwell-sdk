@@ -998,6 +998,581 @@ var ClinicsApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/ActionResult.ts
+function instanceOfActionResult(value) {
+  if (!("done" in value) || value["done"] === void 0) return false;
+  return true;
+}
+function ActionResultFromJSON(json) {
+  return ActionResultFromJSONTyped(json, false);
+}
+function ActionResultFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "done": json["done"]
+  };
+}
+function ActionResultToJSON(json) {
+  return ActionResultToJSONTyped(json, false);
+}
+function ActionResultToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "done": value["done"]
+  };
+}
+
+// clients/typescript/src/models/InvitationAccept.ts
+function instanceOfInvitationAccept(value) {
+  if (!("token" in value) || value["token"] === void 0) return false;
+  return true;
+}
+function InvitationAcceptFromJSON(json) {
+  return InvitationAcceptFromJSONTyped(json, false);
+}
+function InvitationAcceptFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "token": json["token"]
+  };
+}
+function InvitationAcceptToJSON(json) {
+  return InvitationAcceptToJSONTyped(json, false);
+}
+function InvitationAcceptToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "token": value["token"]
+  };
+}
+
+// clients/typescript/src/models/InvitationCreate.ts
+var InvitationCreateRoleEnum = {
+  Practitioner: "practitioner",
+  Receptionist: "receptionist"
+};
+function instanceOfInvitationCreate(value) {
+  if (!("email" in value) || value["email"] === void 0) return false;
+  if (!("role" in value) || value["role"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function InvitationCreateFromJSON(json) {
+  return InvitationCreateFromJSONTyped(json, false);
+}
+function InvitationCreateFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "email": json["email"],
+    "role": json["role"],
+    "requestId": json["requestId"]
+  };
+}
+function InvitationCreateToJSON(json) {
+  return InvitationCreateToJSONTyped(json, false);
+}
+function InvitationCreateToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "email": value["email"],
+    "role": value["role"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/models/StaffInvitation.ts
+var StaffInvitationRoleEnum = {
+  Practitioner: "practitioner",
+  Receptionist: "receptionist"
+};
+var StaffInvitationStatusEnum = {
+  Pending: "pending",
+  Accepted: "accepted",
+  Revoked: "revoked",
+  Expired: "expired"
+};
+function instanceOfStaffInvitation(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("email" in value) || value["email"] === void 0) return false;
+  if (!("role" in value) || value["role"] === void 0) return false;
+  if (!("status" in value) || value["status"] === void 0) return false;
+  if (!("expiresAt" in value) || value["expiresAt"] === void 0) return false;
+  return true;
+}
+function StaffInvitationFromJSON(json) {
+  return StaffInvitationFromJSONTyped(json, false);
+}
+function StaffInvitationFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "email": json["email"],
+    "role": json["role"],
+    "status": json["status"],
+    "expiresAt": json["expiresAt"]
+  };
+}
+function StaffInvitationToJSON(json) {
+  return StaffInvitationToJSONTyped(json, false);
+}
+function StaffInvitationToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "email": value["email"],
+    "role": value["role"],
+    "status": value["status"],
+    "expiresAt": value["expiresAt"]
+  };
+}
+
+// clients/typescript/src/models/InvitationCreated.ts
+function instanceOfInvitationCreated(value) {
+  if (!("invitation" in value) || value["invitation"] === void 0) return false;
+  if (!("token" in value) || value["token"] === void 0) return false;
+  return true;
+}
+function InvitationCreatedFromJSON(json) {
+  return InvitationCreatedFromJSONTyped(json, false);
+}
+function InvitationCreatedFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "invitation": StaffInvitationFromJSON(json["invitation"]),
+    "token": json["token"]
+  };
+}
+function InvitationCreatedToJSON(json) {
+  return InvitationCreatedToJSONTyped(json, false);
+}
+function InvitationCreatedToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "invitation": StaffInvitationToJSON(value["invitation"]),
+    "token": value["token"]
+  };
+}
+
+// clients/typescript/src/models/InvitationsPage.ts
+function instanceOfInvitationsPage(value) {
+  if (!("invitations" in value) || value["invitations"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function InvitationsPageFromJSON(json) {
+  return InvitationsPageFromJSONTyped(json, false);
+}
+function InvitationsPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "invitations": json["invitations"].map(StaffInvitationFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function InvitationsPageToJSON(json) {
+  return InvitationsPageToJSONTyped(json, false);
+}
+function InvitationsPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "invitations": value["invitations"].map(StaffInvitationToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
+// clients/typescript/src/models/StaffMember.ts
+var StaffMemberRoleEnum = {
+  Practitioner: "practitioner",
+  Dentist: "dentist",
+  Receptionist: "receptionist"
+};
+function instanceOfStaffMember(value) {
+  if (!("accountId" in value) || value["accountId"] === void 0) return false;
+  if (!("name" in value) || value["name"] === void 0) return false;
+  if (!("email" in value) || value["email"] === void 0) return false;
+  if (!("role" in value) || value["role"] === void 0) return false;
+  if (!("isOwner" in value) || value["isOwner"] === void 0) return false;
+  return true;
+}
+function StaffMemberFromJSON(json) {
+  return StaffMemberFromJSONTyped(json, false);
+}
+function StaffMemberFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "accountId": json["accountId"],
+    "name": json["name"],
+    "email": json["email"],
+    "role": json["role"],
+    "isOwner": json["isOwner"]
+  };
+}
+function StaffMemberToJSON(json) {
+  return StaffMemberToJSONTyped(json, false);
+}
+function StaffMemberToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "accountId": value["accountId"],
+    "name": value["name"],
+    "email": value["email"],
+    "role": value["role"],
+    "isOwner": value["isOwner"]
+  };
+}
+
+// clients/typescript/src/models/StaffPage.ts
+function instanceOfStaffPage(value) {
+  if (!("members" in value) || value["members"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  return true;
+}
+function StaffPageFromJSON(json) {
+  return StaffPageFromJSONTyped(json, false);
+}
+function StaffPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "members": json["members"].map(StaffMemberFromJSON),
+    "nextAfter": json["nextAfter"]
+  };
+}
+function StaffPageToJSON(json) {
+  return StaffPageToJSONTyped(json, false);
+}
+function StaffPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "members": value["members"].map(StaffMemberToJSON),
+    "nextAfter": value["nextAfter"]
+  };
+}
+
+// clients/typescript/src/apis/StaffApi.ts
+var StaffApi = class extends BaseAPI {
+  /**
+   * Creates request options for acceptInvitation without sending the request
+   */
+  async acceptInvitationRequestOpts(requestParameters) {
+    if (requestParameters["invitationAccept"] == null) {
+      throw new RequiredError(
+        "invitationAccept",
+        'Required parameter "invitationAccept" was null or undefined when calling acceptInvitation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/invitations/accept`;
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: InvitationAcceptToJSON(requestParameters["invitationAccept"])
+    };
+  }
+  /**
+   * Accept only as the verified intended email identity. Token goes in the body, never a query string. Replay cannot restore removed membership or another identity.
+   */
+  async acceptInvitationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.acceptInvitationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ClinicMembershipFromJSON(jsonValue));
+  }
+  /**
+   * Accept only as the verified intended email identity. Token goes in the body, never a query string. Replay cannot restore removed membership or another identity.
+   */
+  async acceptInvitation(requestParameters, initOverrides) {
+    const response = await this.acceptInvitationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for createInvitation without sending the request
+   */
+  async createInvitationRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling createInvitation().'
+      );
+    }
+    if (requestParameters["invitationCreate"] == null) {
+      throw new RequiredError(
+        "invitationCreate",
+        'Required parameter "invitationCreate" was null or undefined when calling createInvitation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/invitations`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: InvitationCreateToJSON(requestParameters["invitationCreate"])
+    };
+  }
+  /**
+   * Owner-only email-bound invitation. Returns a private token for explicit sharing; sends no email. Retries reuse requestId. Links expire after 72 hours.
+   */
+  async createInvitationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.createInvitationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => InvitationCreatedFromJSON(jsonValue));
+  }
+  /**
+   * Owner-only email-bound invitation. Returns a private token for explicit sharing; sends no email. Retries reuse requestId. Links expire after 72 hours.
+   */
+  async createInvitation(requestParameters, initOverrides) {
+    const response = await this.createInvitationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getInvitations without sending the request
+   */
+  async getInvitationsRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling getInvitations().'
+      );
+    }
+    const queryParameters = {};
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/invitations`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   */
+  async getInvitationsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getInvitationsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => InvitationsPageFromJSON(jsonValue));
+  }
+  /**
+   */
+  async getInvitations(requestParameters, initOverrides) {
+    const response = await this.getInvitationsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getStaff without sending the request
+   */
+  async getStaffRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling getStaff().'
+      );
+    }
+    const queryParameters = {};
+    if (requestParameters["limit"] != null) {
+      queryParameters["limit"] = requestParameters["limit"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/staff`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Owner-only staff listing. Patient memberships are excluded.
+   */
+  async getStaffRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getStaffRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => StaffPageFromJSON(jsonValue));
+  }
+  /**
+   * Owner-only staff listing. Patient memberships are excluded.
+   */
+  async getStaff(requestParameters, initOverrides) {
+    const response = await this.getStaffRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for removeStaff without sending the request
+   */
+  async removeStaffRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling removeStaff().'
+      );
+    }
+    if (requestParameters["accountId"] == null) {
+      throw new RequiredError(
+        "accountId",
+        'Required parameter "accountId" was null or undefined when calling removeStaff().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/staff/{accountId}`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    urlPath = urlPath.replace("{accountId}", encodeURIComponent(String(requestParameters["accountId"])));
+    return {
+      path: urlPath,
+      method: "DELETE",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Owner-only removal. Cannot remove an owner. Revokes accepted invitation replay.
+   */
+  async removeStaffRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.removeStaffRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ActionResultFromJSON(jsonValue));
+  }
+  /**
+   * Owner-only removal. Cannot remove an owner. Revokes accepted invitation replay.
+   */
+  async removeStaff(requestParameters, initOverrides) {
+    const response = await this.removeStaffRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for revokeInvitation without sending the request
+   */
+  async revokeInvitationRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling revokeInvitation().'
+      );
+    }
+    if (requestParameters["invitationId"] == null) {
+      throw new RequiredError(
+        "invitationId",
+        'Required parameter "invitationId" was null or undefined when calling revokeInvitation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/invitations/{invitationId}`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    urlPath = urlPath.replace("{invitationId}", encodeURIComponent(String(requestParameters["invitationId"])));
+    return {
+      path: urlPath,
+      method: "DELETE",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   */
+  async revokeInvitationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.revokeInvitationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ActionResultFromJSON(jsonValue));
+  }
+  /**
+   */
+  async revokeInvitation(requestParameters, initOverrides) {
+    const response = await this.revokeInvitationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
 // clients/typescript/src/models/Health.ts
 var HealthStatusEnum = {
   Ok: "ok"
@@ -1100,6 +1675,10 @@ export {
   AccountFromJSONTyped,
   AccountToJSON,
   AccountToJSONTyped,
+  ActionResultFromJSON,
+  ActionResultFromJSONTyped,
+  ActionResultToJSON,
+  ActionResultToJSONTyped,
   AnalyticsApi,
   ApiErrorFromJSON,
   ApiErrorFromJSONTyped,
@@ -1131,6 +1710,23 @@ export {
   HealthStatusEnum,
   HealthToJSON,
   HealthToJSONTyped,
+  InvitationAcceptFromJSON,
+  InvitationAcceptFromJSONTyped,
+  InvitationAcceptToJSON,
+  InvitationAcceptToJSONTyped,
+  InvitationCreateFromJSON,
+  InvitationCreateFromJSONTyped,
+  InvitationCreateRoleEnum,
+  InvitationCreateToJSON,
+  InvitationCreateToJSONTyped,
+  InvitationCreatedFromJSON,
+  InvitationCreatedFromJSONTyped,
+  InvitationCreatedToJSON,
+  InvitationCreatedToJSONTyped,
+  InvitationsPageFromJSON,
+  InvitationsPageFromJSONTyped,
+  InvitationsPageToJSON,
+  InvitationsPageToJSONTyped,
   JSONApiResponse,
   ProfileUpdateFromJSON,
   ProfileUpdateFromJSONTyped,
@@ -1139,6 +1735,22 @@ export {
   ProfileUpdateToJSONTyped,
   RequiredError,
   ResponseError,
+  StaffApi,
+  StaffInvitationFromJSON,
+  StaffInvitationFromJSONTyped,
+  StaffInvitationRoleEnum,
+  StaffInvitationStatusEnum,
+  StaffInvitationToJSON,
+  StaffInvitationToJSONTyped,
+  StaffMemberFromJSON,
+  StaffMemberFromJSONTyped,
+  StaffMemberRoleEnum,
+  StaffMemberToJSON,
+  StaffMemberToJSONTyped,
+  StaffPageFromJSON,
+  StaffPageFromJSONTyped,
+  StaffPageToJSON,
+  StaffPageToJSONTyped,
   SystemApi,
   TextApiResponse,
   UsageBatchFromJSON,
@@ -1167,12 +1779,20 @@ export {
   canConsumeForm,
   exists,
   instanceOfAccount,
+  instanceOfActionResult,
   instanceOfApiError,
   instanceOfClinicCreate,
   instanceOfClinicMembership,
   instanceOfEventsAccepted,
   instanceOfHealth,
+  instanceOfInvitationAccept,
+  instanceOfInvitationCreate,
+  instanceOfInvitationCreated,
+  instanceOfInvitationsPage,
   instanceOfProfileUpdate,
+  instanceOfStaffInvitation,
+  instanceOfStaffMember,
+  instanceOfStaffPage,
   instanceOfUsageBatch,
   instanceOfUsageEvent,
   instanceOfUser,

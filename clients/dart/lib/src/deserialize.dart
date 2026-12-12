@@ -1,10 +1,18 @@
 import 'package:bookwell_sdk/src/model/account.dart';
+import 'package:bookwell_sdk/src/model/action_result.dart';
 import 'package:bookwell_sdk/src/model/api_error.dart';
 import 'package:bookwell_sdk/src/model/clinic_create.dart';
 import 'package:bookwell_sdk/src/model/clinic_membership.dart';
 import 'package:bookwell_sdk/src/model/events_accepted.dart';
 import 'package:bookwell_sdk/src/model/health.dart';
+import 'package:bookwell_sdk/src/model/invitation_accept.dart';
+import 'package:bookwell_sdk/src/model/invitation_create.dart';
+import 'package:bookwell_sdk/src/model/invitation_created.dart';
+import 'package:bookwell_sdk/src/model/invitations_page.dart';
 import 'package:bookwell_sdk/src/model/profile_update.dart';
+import 'package:bookwell_sdk/src/model/staff_invitation.dart';
+import 'package:bookwell_sdk/src/model/staff_member.dart';
+import 'package:bookwell_sdk/src/model/staff_page.dart';
 import 'package:bookwell_sdk/src/model/usage_batch.dart';
 import 'package:bookwell_sdk/src/model/usage_event.dart';
 import 'package:bookwell_sdk/src/model/user.dart';
@@ -29,6 +37,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return (value is double ? value : double.parse('$value')) as ReturnType;
         case 'Account':
           return Account.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ActionResult':
+          return ActionResult.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ApiError':
           return ApiError.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicCreate':
@@ -39,8 +49,22 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return EventsAccepted.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Health':
           return Health.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'InvitationAccept':
+          return InvitationAccept.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'InvitationCreate':
+          return InvitationCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'InvitationCreated':
+          return InvitationCreated.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'InvitationsPage':
+          return InvitationsPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ProfileUpdate':
           return ProfileUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StaffInvitation':
+          return StaffInvitation.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StaffMember':
+          return StaffMember.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StaffPage':
+          return StaffPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UsageBatch':
           return UsageBatch.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UsageEvent':

@@ -1,12 +1,13 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "validate": "node tools/validate.mjs",
     "generate": "node tools/generate.mjs",
-    "package:client": "node tools/package-client.mjs"
+    "package:client": "node tools/package-client.mjs",
+    "verify:clients": "node tools/verify-clients.mjs"
   },
   "devDependencies": {
     "@apidevtools/swagger-parser": "12.1.0",
@@ -24,6 +25,10 @@
     "./client": {
       "types": "./clients/typescript/types/index.d.ts",
       "import": "./clients/typescript/bookwell-client.mjs"
-    }
+    },
+    "./validators/invitation-create": "./validators/invitation-create.mjs",
+    "./schemas/invitation-create.json": "./schemas/invitation-create.json",
+    "./validators/invitation-accept": "./validators/invitation-accept.mjs",
+    "./schemas/invitation-accept.json": "./schemas/invitation-accept.json"
   }
 }
