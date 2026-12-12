@@ -394,4 +394,5 @@ const _$UsageEventActionEnumEnumMap = {
   UsageEventActionEnum.viewNotifications: 'view_notifications',
   UsageEventActionEnum.refreshNotifications: 'refresh_notifications',
   UsageEventActionEnum.readNotification: 'read_notification',
+  UsageEventActionEnum.openNotification: 'open_notification',
 };

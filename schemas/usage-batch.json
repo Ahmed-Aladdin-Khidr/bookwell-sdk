@@ -187,7 +187,8 @@
               "refresh_queue",
               "view_notifications",
               "refresh_notifications",
-              "read_notification"
+              "read_notification",
+              "open_notification"
             ]
           },
           "step": {

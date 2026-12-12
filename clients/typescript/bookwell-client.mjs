@@ -814,7 +814,8 @@ var UsageEventActionEnum = {
   RefreshQueue: "refresh_queue",
   ViewNotifications: "view_notifications",
   RefreshNotifications: "refresh_notifications",
-  ReadNotification: "read_notification"
+  ReadNotification: "read_notification",
+  OpenNotification: "open_notification"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;
@@ -3761,6 +3762,56 @@ var ReceptionApi = class extends BaseAPI {
    */
   async confirmAppointmentCheckIn(requestParameters, initOverrides) {
     const response = await this.confirmAppointmentCheckInRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getClinicAppointment without sending the request
+   */
+  async getClinicAppointmentRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling getClinicAppointment().'
+      );
+    }
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling getClinicAppointment().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/appointments/{appointmentId}`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Reauthorize one private appointment when opening a notification or clinic context. Current owner/reception can read clinic appointments; other current practitioners only their assigned appointments. Patient contacts remain private and deleted patients are excluded. Recheck live membership, identity and assignment before returning the projection. Publication withdrawal/platform pause does not erase existing care access. Owning a notification or supplying its IDs never grants appointment access. Another clinic, offboarding or reassignment returns403/404. No patient data is cached on disk or sent to analytics.
+   */
+  async getClinicAppointmentRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getClinicAppointmentRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => StaffAppointmentFromJSON(jsonValue));
+  }
+  /**
+   * Reauthorize one private appointment when opening a notification or clinic context. Current owner/reception can read clinic appointments; other current practitioners only their assigned appointments. Patient contacts remain private and deleted patients are excluded. Recheck live membership, identity and assignment before returning the projection. Publication withdrawal/platform pause does not erase existing care access. Owning a notification or supplying its IDs never grants appointment access. Another clinic, offboarding or reassignment returns403/404. No patient data is cached on disk or sent to analytics.
+   */
+  async getClinicAppointment(requestParameters, initOverrides) {
+    const response = await this.getClinicAppointmentRaw(requestParameters, initOverrides);
     return await response.value();
   }
   /**

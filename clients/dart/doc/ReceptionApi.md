@@ -10,6 +10,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**confirmAppointmentCheckIn**](ReceptionApi.md#confirmappointmentcheckin) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/check-in |
+[**getClinicAppointment**](ReceptionApi.md#getclinicappointment) | **GET** /clinics/{clinicId}/appointments/{appointmentId} |
 [**getClinicAppointments**](ReceptionApi.md#getclinicappointments) | **GET** /clinics/{clinicId}/appointments |
 
 
@@ -56,6 +57,51 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getClinicAppointment**
+> StaffAppointment getClinicAppointment(clinicId, appointmentId)
+
+
+
+Reauthorize one private appointment when opening a notification or clinic context. Current owner/reception can read clinic appointments; other current practitioners only their assigned appointments. Patient contacts remain private and deleted patients are excluded. Recheck live membership, identity and assignment before returning the projection. Publication withdrawal/platform pause does not erase existing care access. Owning a notification or supplying its IDs never grants appointment access. Another clinic, offboarding or reassignment returns403/404. No patient data is cached on disk or sent to analytics.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getReceptionApi();
+final int clinicId = 789; // int |
+final String appointmentId = appointmentId_example; // String |
+
+try {
+    final response = api.getClinicAppointment(clinicId, appointmentId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ReceptionApi->getClinicAppointment: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clinicId** | **int**|  |
+ **appointmentId** | **String**|  |
+
+### Return type
+
+[**StaffAppointment**](StaffAppointment.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
