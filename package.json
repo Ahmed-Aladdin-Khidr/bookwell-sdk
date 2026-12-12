@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -164,6 +164,11 @@
       "types": "./validators/consultation-complete.d.mts",
       "default": "./validators/consultation-complete.mjs"
     },
-    "./schemas/consultation-complete.json": "./schemas/consultation-complete.json"
+    "./schemas/consultation-complete.json": "./schemas/consultation-complete.json",
+    "./validators/staff-clinic-queue": {
+      "types": "./validators/staff-clinic-queue.d.mts",
+      "default": "./validators/staff-clinic-queue.mjs"
+    },
+    "./schemas/staff-clinic-queue.json": "./schemas/staff-clinic-queue.json"
   }
 }

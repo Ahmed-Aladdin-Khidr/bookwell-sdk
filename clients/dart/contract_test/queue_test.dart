@@ -26,6 +26,15 @@ class QueueTransport implements HttpClientAdapter {
     final path = options.uri.path;
     final Object body = path.contains('/directory/')
         ? queueBody
+        : path == '/v1/clinics/7/queue'
+        ? {
+            'queue': queueBody,
+            'arrivalRequests': 2,
+            'appointments': [
+              {...staffArrival(checked: true), 'canManageConsultation': true},
+            ],
+            'nextAfter': null,
+          }
         : path.endsWith('/queue')
         ? {
             'queue': queueBody,
@@ -96,6 +105,32 @@ void main() {
 
       expect(body(2), {'confirmStart': true});
       expect(body(3), {'confirmComplete': true});
+    },
+  );
+  test(
+    'native live staff queue authenticates and keeps unconfirmed arrival count distinct',
+    () async {
+      final transport = QueueTransport(),
+          dio = Dio(BaseOptions(baseUrl: 'https://api.example.invalid/v1'));
+      dio.httpClientAdapter = transport;
+      final sdk = BookwellSdk(dio: dio)
+        ..setBearerAuth('FirebaseBearer', 'synthetic-token');
+      final result = await sdk.getQueueApi().getStaffClinicQueue(
+        clinicId: 7,
+        limit: 20,
+        after: 'synthetic-cursor',
+      );
+      expect(result.data!.arrivalRequests, 2);
+      expect(result.data!.queue.waiting, 3);
+      expect(result.data!.appointments.single.canManageConsultation, isTrue);
+      expect(
+        transport.calls.single.headers['Authorization'],
+        'Bearer synthetic-token',
+      );
+      expect(
+        transport.calls.single.queryParameters['after'],
+        'synthetic-cursor',
+      );
     },
   );
 }

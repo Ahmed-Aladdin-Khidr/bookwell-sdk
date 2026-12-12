@@ -67,6 +67,7 @@ export 'package:bookwell_sdk/src/model/public_slot_page.dart';
 export 'package:bookwell_sdk/src/model/slot_create.dart';
 export 'package:bookwell_sdk/src/model/staff_appointment.dart';
 export 'package:bookwell_sdk/src/model/staff_appointment_page.dart';
+export 'package:bookwell_sdk/src/model/staff_clinic_queue.dart';
 export 'package:bookwell_sdk/src/model/staff_invitation.dart';
 export 'package:bookwell_sdk/src/model/staff_member.dart';
 export 'package:bookwell_sdk/src/model/staff_page.dart';

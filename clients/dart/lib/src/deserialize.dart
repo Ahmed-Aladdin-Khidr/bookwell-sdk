@@ -43,6 +43,7 @@ import 'package:bookwell_sdk/src/model/public_slot_page.dart';
 import 'package:bookwell_sdk/src/model/slot_create.dart';
 import 'package:bookwell_sdk/src/model/staff_appointment.dart';
 import 'package:bookwell_sdk/src/model/staff_appointment_page.dart';
+import 'package:bookwell_sdk/src/model/staff_clinic_queue.dart';
 import 'package:bookwell_sdk/src/model/staff_invitation.dart';
 import 'package:bookwell_sdk/src/model/staff_member.dart';
 import 'package:bookwell_sdk/src/model/staff_page.dart';
@@ -158,6 +159,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return StaffAppointment.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffAppointmentPage':
           return StaffAppointmentPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StaffClinicQueue':
+          return StaffClinicQueue.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffInvitation':
           return StaffInvitation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffMember':

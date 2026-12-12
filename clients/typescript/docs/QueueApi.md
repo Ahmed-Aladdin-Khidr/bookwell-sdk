@@ -6,6 +6,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 |------------- | ------------- | -------------|
 | [**getMyAppointmentQueue**](QueueApi.md#getmyappointmentqueue) | **GET** /me/appointments/{appointmentId}/queue |  |
 | [**getPublicClinicQueue**](QueueApi.md#getpublicclinicqueue) | **GET** /directory/{slug}/queue |  |
+| [**getStaffClinicQueue**](QueueApi.md#getstaffclinicqueue) | **GET** /clinics/{clinicId}/queue |  |
 
 
 
@@ -144,6 +145,84 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Clinic-wide operational totals, not a promised waiting time. |  -  |
+| **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getStaffClinicQueue
+
+> StaffClinicQueue getStaffClinicQueue(clinicId, limit, after)
+
+
+
+Private live physical presence view. Current clinic owners/receptionists see current-day arrival requests awaiting reception, checked-in patients and every ongoing consultation, including overnight sessions; other practitioners see only their assigned patients. Counts are clinic-wide. Each page\&#39;s counts and contact rows share one database snapshot; live role/identity revocation discards the response. Owner withdrawal/platform pause does not remove existing staff care access. In-consultation rows sort first, then checked-in patients, then unconfirmed arrival requests. Within each group use first check-in/arrival-request timestamp (known start/scheduled time only as a legacy ordering fallback), then appointment ID. No historical timestamp is fabricated. The continuation is opaque and private; never put it in browser navigation or analytics.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  QueueApi,
+} from '@aladdin/bookwell-client';
+import type { GetStaffClinicQueueRequest } from '@aladdin/bookwell-client';
+
+async function example() {
+  console.log("🚀 Testing @aladdin/bookwell-client SDK...");
+  const config = new Configuration({
+    // Configure HTTP bearer authorization: FirebaseBearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new QueueApi(config);
+
+  const body = {
+    // number
+    clinicId: 789,
+    // number (optional)
+    limit: 56,
+    // string (optional)
+    after: after_example,
+  } satisfies GetStaffClinicQueueRequest;
+
+  try {
+    const data = await api.getStaffClinicQueue(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clinicId** | `number` |  | [Defaults to `undefined`] |
+| **limit** | `number` |  | [Optional] [Defaults to `20`] |
+| **after** | `string` |  | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**StaffClinicQueue**](StaffClinicQueue.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Bounded current queue with consented private staff contact projection and server capability hints. |  -  |
 | **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
