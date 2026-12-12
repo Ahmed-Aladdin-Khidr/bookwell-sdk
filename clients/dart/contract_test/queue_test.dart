@@ -35,7 +35,7 @@ class QueueTransport implements HttpClientAdapter {
             'clinicianInConsultation': true,
             'isCurrentClinicDay': true,
           }
-        : staffArrival(checked: true);
+        : {...staffArrival(checked: true), 'canManageConsultation': true};
     return ResponseBody.fromString(
       jsonEncode(body),
       200,
@@ -64,7 +64,7 @@ void main() {
       final mine = await sdk.getQueueApi().getMyAppointmentQueue(
         appointmentId: arrivalId,
       );
-      await sdk.getConsultationsApi().startClinicConsultation(
+      final started = await sdk.getConsultationsApi().startClinicConsultation(
         clinicId: 7,
         appointmentId: arrivalId,
         consultationStart: ConsultationStart(confirmStart: true),
@@ -75,6 +75,7 @@ void main() {
         consultationComplete: ConsultationComplete(confirmComplete: true),
       );
       expect(public.data!.waiting, 3);
+      expect(started.data!.canManageConsultation, isTrue);
       expect(mine.data!.position, 2);
       expect(
         transport.calls.first.headers.containsKey('Authorization'),

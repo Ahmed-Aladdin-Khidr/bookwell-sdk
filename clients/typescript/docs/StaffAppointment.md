@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `appointment` | [PatientAppointment](PatientAppointment.md)
 `patient` | [AppointmentPatientContact](AppointmentPatientContact.md)
+`canManageConsultation` | boolean
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { StaffAppointment } from '@aladdin/bookwell-client'
 const example = {
   "appointment": null,
   "patient": null,
+  "canManageConsultation": null,
 } satisfies StaffAppointment
 
 console.log(example)

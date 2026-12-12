@@ -198,6 +198,10 @@
                 "pattern": "^[0-9+() .-]*$"
               }
             }
+          },
+          "canManageConsultation": {
+            "type": "boolean",
+            "description": "Server-computed current assigned-practitioner access for this viewer. Missing means false. Clinic ownership alone does not grant access; this is a UI capability hint and the server always rechecks transitions."
           }
         }
       }
