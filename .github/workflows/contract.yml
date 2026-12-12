@@ -19,19 +19,8 @@ jobs:
         with:
           sdk: '3.12.2'
       - run: npm ci
-      - run: npm run validate
-      - run: npm run generate
-      - run: npm ci --prefix clients/typescript
-      - run: npm run build --prefix clients/typescript
-      - run: npm run package:client
-      - run: node --test test/*.test.mjs
-      - name: Dart client verification
-        working-directory: clients/dart
-        run: |
-          dart pub get --enforce-lockfile
-          dart run build_runner build
-          dart analyze lib
-          dart test contract_test
+      - name: Verify contract and both generated clients
+        run: npm run verify:clients
       - name: Generated source must match the contract
         run: |
           git diff --exit-code -- clients schemas validators

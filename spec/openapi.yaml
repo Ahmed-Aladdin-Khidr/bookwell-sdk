@@ -1,20 +1,21 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.2.0
+  version: 0.3.0
   description: >-
     Initial account and clinic workspace contract for the independent backend.
     Appointment, queue and consultation operations will be added in their feature PRs.
     Firebase authenticates users; server membership grants clinic permissions.
 servers:
   - url: https://api.booking.aladdinpop.com/v1
-    description: Planned production endpoint; not deployed yet.
+    description: Deployed API foundation; account writes remain gated until migration acceptance.
 security:
   - FirebaseBearer: []
 tags:
   - name: System
   - name: Account
   - name: Clinics
+  - name: Staff
   - name: Analytics
 paths:
   /health:
@@ -84,6 +85,115 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/ClinicMembership'}
         default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/staff:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+    get:
+      operationId: getStaff
+      tags: [Staff]
+      description: Owner-only staff listing. Patient memberships are excluded.
+      parameters:
+        - {$ref: '#/components/parameters/PageLimit'}
+        - name: after
+          in: query
+          schema: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991, default: 0}
+      responses:
+        '200':
+          description: One page of clinic staff.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StaffPage'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/staff/{accountId}:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+      - name: accountId
+        in: path
+        required: true
+        schema: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+    delete:
+      operationId: removeStaff
+      tags: [Staff]
+      description: Owner-only removal. Cannot remove an owner. Revokes accepted invitation replay.
+      responses:
+        '200':
+          description: Staff access removed without deleting the account or other clinics.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ActionResult'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/invitations:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+    get:
+      operationId: getInvitations
+      tags: [Staff]
+      parameters:
+        - {$ref: '#/components/parameters/PageLimit'}
+        - name: after
+          in: query
+          schema: {type: string, maxLength: 36, pattern: '^[0-9a-f-]{36}$'}
+      responses:
+        '200':
+          description: Owner-only invitation metadata, without invitation tokens.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/InvitationsPage'}
+        default: {$ref: '#/components/responses/ApiError'}
+    post:
+      operationId: createInvitation
+      tags: [Staff]
+      description: >-
+        Owner-only email-bound invitation. Returns a private token for explicit sharing;
+        sends no email. Retries reuse requestId. Links expire after 72 hours.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/InvitationCreate'}
+      responses:
+        '201':
+          description: Created or replayed invitation. Never log or track the token.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/InvitationCreated'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/invitations/{invitationId}:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+      - name: invitationId
+        in: path
+        required: true
+        schema: {type: string, maxLength: 36, pattern: '^[0-9a-f-]{36}$'}
+    delete:
+      operationId: revokeInvitation
+      tags: [Staff]
+      responses:
+        '200':
+          description: Owner-only revocation, including replay protection after acceptance.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ActionResult'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /invitations/accept:
+    post:
+      operationId: acceptInvitation
+      tags: [Staff]
+      description: >-
+        Accept only as the verified intended email identity. Token goes in the body,
+        never a query string. Replay cannot restore removed membership or another identity.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/InvitationAccept'}
+      responses:
+        '200':
+          description: Persisted server-owned membership.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ClinicMembership'}
+        default: {$ref: '#/components/responses/ApiError'}
   /events:
     post:
       operationId: submitEvents
@@ -107,6 +217,16 @@ paths:
           description: Do Not Track request honored; no collection.
         default: {$ref: '#/components/responses/ApiError'}
 components:
+  parameters:
+    ClinicId:
+      name: clinicId
+      in: path
+      required: true
+      schema: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+    PageLimit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 100, default: 25}
   securitySchemes:
     FirebaseBearer:
       type: http
@@ -126,7 +246,7 @@ components:
       required: [status, contractVersion]
       properties:
         status: {type: string, enum: [ok]}
-        contractVersion: {type: string, example: 0.1.0}
+        contractVersion: {type: string, example: 0.3.0}
     ApiError:
       type: object
       additionalProperties: false
@@ -229,3 +349,71 @@ components:
       required: [accepted]
       properties:
         accepted: {type: boolean, enum: [true]}
+
+    StaffMember:
+      type: object
+      additionalProperties: false
+      required: [accountId, name, email, role, isOwner]
+      properties:
+        accountId: {type: integer, format: int64, minimum: 1}
+        name: {type: string, maxLength: 100}
+        email: {type: string, maxLength: 254}
+        role: {type: string, enum: [practitioner, dentist, receptionist]}
+        isOwner: {type: boolean}
+    StaffPage:
+      type: object
+      additionalProperties: false
+      required: [members, nextAfter]
+      properties:
+        members:
+          type: array
+          maxItems: 100
+          items: {$ref: '#/components/schemas/StaffMember'}
+        nextAfter: {type: integer, format: int64, nullable: true}
+    StaffInvitation:
+      type: object
+      additionalProperties: false
+      required: [id, email, role, status, expiresAt]
+      properties:
+        id: {type: string, maxLength: 36}
+        email: {type: string, maxLength: 254}
+        role: {type: string, enum: [practitioner, receptionist]}
+        status: {type: string, enum: [pending, accepted, revoked, expired]}
+        expiresAt: {type: integer, format: int64, description: Unix timestamp in milliseconds.}
+    InvitationsPage:
+      type: object
+      additionalProperties: false
+      required: [invitations, nextAfter]
+      properties:
+        invitations:
+          type: array
+          maxItems: 100
+          items: {$ref: '#/components/schemas/StaffInvitation'}
+        nextAfter: {type: string, nullable: true}
+    InvitationCreate:
+      type: object
+      additionalProperties: false
+      required: [email, role, requestId]
+      properties:
+        email: {type: string, minLength: 3, maxLength: 254, pattern: '^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$'}
+        role: {type: string, enum: [practitioner, receptionist]}
+        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
+    InvitationAccept:
+      type: object
+      additionalProperties: false
+      required: [token]
+      properties:
+        token: {type: string, minLength: 43, maxLength: 43, pattern: '^[a-zA-Z0-9_-]+$', description: Private invitation secret. Never put in analytics or request URLs.}
+    InvitationCreated:
+      type: object
+      additionalProperties: false
+      required: [invitation, token]
+      properties:
+        invitation: {$ref: '#/components/schemas/StaffInvitation'}
+        token: {type: string, minLength: 43, maxLength: 43}
+    ActionResult:
+      type: object
+      additionalProperties: false
+      required: [done]
+      properties:
+        done: {type: boolean, enum: [true]}
