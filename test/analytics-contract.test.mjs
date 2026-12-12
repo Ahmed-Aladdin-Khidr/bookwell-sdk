@@ -23,3 +23,9 @@ test('clinic discovery and owner actions use categorical cross-platform vocabula
   for(const privateValue of [{clinicId:1},{slug:'clinic-synthetic'},{specialty:'General medicine'},{filter:'entered search'},{inviteToken:'private'}])assert.equal(validate({events:[{...entry,...privateValue}]}),false);
  }
 });
+
+test('account exit and verification checks have fixed action identities without account data',()=>{
+ for(const action of ['sign_out','check_verification'])for(const platform of ['web','android','ios'])assert.equal(validate({events:[{...event,event:'action_success',screen:action==='sign_out'?'profile':'verification',action,platform,mode:platform==='web'?'browser':'native'}]}),true);
+});
+
+test('unexpected application errors remain category-only across all runtimes',()=>{for(const platform of ['web','android','ios']){const entry={...event,event:'app_error',screen:'app',action:undefined,step:undefined,platform,mode:platform==='web'?'browser':'native',outcome:'unknown'};assert.equal(validate({events:[entry]}),true);assert.equal(validate({events:[{...entry,message:'private exception'}]}),false);}});

@@ -723,7 +723,8 @@ var UsageEventScreenEnum = {
   ClinicDirectory: "clinic_directory",
   ClinicPublication: "clinic_publication",
   StaffTeam: "staff_team",
-  StaffJoin: "staff_join"
+  StaffJoin: "staff_join",
+  App: "app"
 };
 var UsageEventOutcomeEnum = {
   None: "none",
@@ -796,7 +797,9 @@ var UsageEventActionEnum = {
   SavePrivateProfile: "save_private_profile",
   RevokeInvite: "revoke_invite",
   RemoveStaff: "remove_staff",
-  ReviewInvite: "review_invite"
+  ReviewInvite: "review_invite",
+  SignOut: "sign_out",
+  CheckVerification: "check_verification"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;

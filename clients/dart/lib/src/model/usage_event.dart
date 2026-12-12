@@ -312,7 +312,9 @@ clinicPublication(r'clinic_publication'),
 @JsonValue(r'staff_team')
 staffTeam(r'staff_team'),
 @JsonValue(r'staff_join')
-staffJoin(r'staff_join');
+staffJoin(r'staff_join'),
+@JsonValue(r'app')
+app(r'app');
 
 const UsageEventScreenEnum(this.value);
 
@@ -500,7 +502,11 @@ revokeInvite(r'revoke_invite'),
 @JsonValue(r'remove_staff')
 removeStaff(r'remove_staff'),
 @JsonValue(r'review_invite')
-reviewInvite(r'review_invite');
+reviewInvite(r'review_invite'),
+@JsonValue(r'sign_out')
+signOut(r'sign_out'),
+@JsonValue(r'check_verification')
+checkVerification(r'check_verification');
 
 const UsageEventActionEnum(this.value);
 
