@@ -728,7 +728,8 @@ var UsageEventScreenEnum = {
   ClinicAvailability: "clinic_availability",
   PlatformAdmin: "platform_admin",
   Notifications: "notifications",
-  ClinicianIntegrations: "clinician_integrations"
+  ClinicianIntegrations: "clinician_integrations",
+  PushSettings: "push_settings"
 };
 var UsageEventOutcomeEnum = {
   None: "none",
@@ -824,7 +825,11 @@ var UsageEventActionEnum = {
   ViewCalendly: "view_calendly",
   ConnectCalendly: "connect_calendly",
   CompleteCalendly: "complete_calendly",
-  DisconnectCalendly: "disconnect_calendly"
+  DisconnectCalendly: "disconnect_calendly",
+  ViewPushSettings: "view_push_settings",
+  EnablePush: "enable_push",
+  DisablePush: "disable_push",
+  TestPush: "test_push"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;
@@ -3847,6 +3852,557 @@ var PlatformApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/AndroidPushRegistration.ts
+var AndroidPushRegistrationLanguageEnum = {
+  En: "en",
+  Ar: "ar"
+};
+function instanceOfAndroidPushRegistration(value) {
+  if (!("installationId" in value) || value["installationId"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  if (!("expectedVersion" in value) || value["expectedVersion"] === void 0) return false;
+  if (!("confirmPermission" in value) || value["confirmPermission"] === void 0) return false;
+  if (!("language" in value) || value["language"] === void 0) return false;
+  if (!("token" in value) || value["token"] === void 0) return false;
+  return true;
+}
+function AndroidPushRegistrationFromJSON(json) {
+  return AndroidPushRegistrationFromJSONTyped(json, false);
+}
+function AndroidPushRegistrationFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "installationId": json["installationId"],
+    "requestId": json["requestId"],
+    "expectedVersion": json["expectedVersion"],
+    "confirmPermission": json["confirmPermission"],
+    "language": json["language"],
+    "token": json["token"]
+  };
+}
+function AndroidPushRegistrationToJSON(json) {
+  return AndroidPushRegistrationToJSONTyped(json, false);
+}
+function AndroidPushRegistrationToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "installationId": value["installationId"],
+    "requestId": value["requestId"],
+    "expectedVersion": value["expectedVersion"],
+    "confirmPermission": value["confirmPermission"],
+    "language": value["language"],
+    "token": value["token"]
+  };
+}
+
+// clients/typescript/src/models/PushConfiguration.ts
+function instanceOfPushConfiguration(value) {
+  if (!("webAvailable" in value) || value["webAvailable"] === void 0) return false;
+  if (!("androidAvailable" in value) || value["androidAvailable"] === void 0) return false;
+  if (!("vapidPublicKey" in value) || value["vapidPublicKey"] === void 0) return false;
+  return true;
+}
+function PushConfigurationFromJSON(json) {
+  return PushConfigurationFromJSONTyped(json, false);
+}
+function PushConfigurationFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "webAvailable": json["webAvailable"],
+    "androidAvailable": json["androidAvailable"],
+    "vapidPublicKey": json["vapidPublicKey"]
+  };
+}
+function PushConfigurationToJSON(json) {
+  return PushConfigurationToJSONTyped(json, false);
+}
+function PushConfigurationToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "webAvailable": value["webAvailable"],
+    "androidAvailable": value["androidAvailable"],
+    "vapidPublicKey": value["vapidPublicKey"]
+  };
+}
+
+// clients/typescript/src/models/PushDisable.ts
+function instanceOfPushDisable(value) {
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  if (!("expectedVersion" in value) || value["expectedVersion"] === void 0) return false;
+  if (!("confirmDisable" in value) || value["confirmDisable"] === void 0) return false;
+  return true;
+}
+function PushDisableFromJSON(json) {
+  return PushDisableFromJSONTyped(json, false);
+}
+function PushDisableFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "requestId": json["requestId"],
+    "expectedVersion": json["expectedVersion"],
+    "confirmDisable": json["confirmDisable"]
+  };
+}
+function PushDisableToJSON(json) {
+  return PushDisableToJSONTyped(json, false);
+}
+function PushDisableToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "requestId": value["requestId"],
+    "expectedVersion": value["expectedVersion"],
+    "confirmDisable": value["confirmDisable"]
+  };
+}
+
+// clients/typescript/src/models/PushInstallation.ts
+var PushInstallationTransportEnum = {
+  Webpush: "webpush",
+  Fcm: "fcm"
+};
+var PushInstallationLanguageEnum = {
+  En: "en",
+  Ar: "ar"
+};
+function instanceOfPushInstallation(value) {
+  if (!("installationId" in value) || value["installationId"] === void 0) return false;
+  if (!("version" in value) || value["version"] === void 0) return false;
+  if (!("enabled" in value) || value["enabled"] === void 0) return false;
+  if (!("transport" in value) || value["transport"] === void 0) return false;
+  if (!("language" in value) || value["language"] === void 0) return false;
+  if (!("updatedAt" in value) || value["updatedAt"] === void 0) return false;
+  return true;
+}
+function PushInstallationFromJSON(json) {
+  return PushInstallationFromJSONTyped(json, false);
+}
+function PushInstallationFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "installationId": json["installationId"],
+    "version": json["version"],
+    "enabled": json["enabled"],
+    "transport": json["transport"],
+    "language": json["language"],
+    "updatedAt": json["updatedAt"]
+  };
+}
+function PushInstallationToJSON(json) {
+  return PushInstallationToJSONTyped(json, false);
+}
+function PushInstallationToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "installationId": value["installationId"],
+    "version": value["version"],
+    "enabled": value["enabled"],
+    "transport": value["transport"],
+    "language": value["language"],
+    "updatedAt": value["updatedAt"]
+  };
+}
+
+// clients/typescript/src/models/PushTest.ts
+function instanceOfPushTest(value) {
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  if (!("confirmTest" in value) || value["confirmTest"] === void 0) return false;
+  return true;
+}
+function PushTestFromJSON(json) {
+  return PushTestFromJSONTyped(json, false);
+}
+function PushTestFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "requestId": json["requestId"],
+    "confirmTest": json["confirmTest"]
+  };
+}
+function PushTestToJSON(json) {
+  return PushTestToJSONTyped(json, false);
+}
+function PushTestToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "requestId": value["requestId"],
+    "confirmTest": value["confirmTest"]
+  };
+}
+
+// clients/typescript/src/models/PushTestReceipt.ts
+function instanceOfPushTestReceipt(value) {
+  if (!("queued" in value) || value["queued"] === void 0) return false;
+  return true;
+}
+function PushTestReceiptFromJSON(json) {
+  return PushTestReceiptFromJSONTyped(json, false);
+}
+function PushTestReceiptFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "queued": json["queued"]
+  };
+}
+function PushTestReceiptToJSON(json) {
+  return PushTestReceiptToJSONTyped(json, false);
+}
+function PushTestReceiptToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "queued": value["queued"]
+  };
+}
+
+// clients/typescript/src/models/WebPushRegistration.ts
+var WebPushRegistrationLanguageEnum = {
+  En: "en",
+  Ar: "ar"
+};
+function instanceOfWebPushRegistration(value) {
+  if (!("installationId" in value) || value["installationId"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  if (!("expectedVersion" in value) || value["expectedVersion"] === void 0) return false;
+  if (!("confirmPermission" in value) || value["confirmPermission"] === void 0) return false;
+  if (!("language" in value) || value["language"] === void 0) return false;
+  if (!("endpoint" in value) || value["endpoint"] === void 0) return false;
+  if (!("p256dh" in value) || value["p256dh"] === void 0) return false;
+  if (!("auth" in value) || value["auth"] === void 0) return false;
+  return true;
+}
+function WebPushRegistrationFromJSON(json) {
+  return WebPushRegistrationFromJSONTyped(json, false);
+}
+function WebPushRegistrationFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "installationId": json["installationId"],
+    "requestId": json["requestId"],
+    "expectedVersion": json["expectedVersion"],
+    "confirmPermission": json["confirmPermission"],
+    "language": json["language"],
+    "endpoint": json["endpoint"],
+    "p256dh": json["p256dh"],
+    "auth": json["auth"]
+  };
+}
+function WebPushRegistrationToJSON(json) {
+  return WebPushRegistrationToJSONTyped(json, false);
+}
+function WebPushRegistrationToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "installationId": value["installationId"],
+    "requestId": value["requestId"],
+    "expectedVersion": value["expectedVersion"],
+    "confirmPermission": value["confirmPermission"],
+    "language": value["language"],
+    "endpoint": value["endpoint"],
+    "p256dh": value["p256dh"],
+    "auth": value["auth"]
+  };
+}
+
+// clients/typescript/src/apis/PushApi.ts
+var PushApi = class extends BaseAPI {
+  /**
+   * Creates request options for disableMyPushInstallation without sending the request
+   */
+  async disableMyPushInstallationRequestOpts(requestParameters) {
+    if (requestParameters["installationId"] == null) {
+      throw new RequiredError(
+        "installationId",
+        'Required parameter "installationId" was null or undefined when calling disableMyPushInstallation().'
+      );
+    }
+    if (requestParameters["pushDisable"] == null) {
+      throw new RequiredError(
+        "pushDisable",
+        'Required parameter "pushDisable" was null or undefined when calling disableMyPushInstallation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/push/installations/{installationId}`;
+    urlPath = urlPath.replace("{installationId}", encodeURIComponent(String(requestParameters["installationId"])));
+    return {
+      path: urlPath,
+      method: "DELETE",
+      headers: headerParameters,
+      query: queryParameters,
+      body: PushDisableToJSON(requestParameters["pushDisable"])
+    };
+  }
+  /**
+   * Disable using a version-bound explicit command. Clients also remove their OS subscription/token on logout.
+   */
+  async disableMyPushInstallationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.disableMyPushInstallationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PushInstallationFromJSON(jsonValue));
+  }
+  /**
+   * Disable using a version-bound explicit command. Clients also remove their OS subscription/token on logout.
+   */
+  async disableMyPushInstallation(requestParameters, initOverrides) {
+    const response = await this.disableMyPushInstallationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getMyPushInstallation without sending the request
+   */
+  async getMyPushInstallationRequestOpts(requestParameters) {
+    if (requestParameters["installationId"] == null) {
+      throw new RequiredError(
+        "installationId",
+        'Required parameter "installationId" was null or undefined when calling getMyPushInstallation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/push/installations/{installationId}`;
+    urlPath = urlPath.replace("{installationId}", encodeURIComponent(String(requestParameters["installationId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Read only this identity-scoped installation projection.
+   */
+  async getMyPushInstallationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getMyPushInstallationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PushInstallationFromJSON(jsonValue));
+  }
+  /**
+   * Read only this identity-scoped installation projection.
+   */
+  async getMyPushInstallation(requestParameters, initOverrides) {
+    const response = await this.getMyPushInstallationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getPushConfiguration without sending the request
+   */
+  async getPushConfigurationRequestOpts() {
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/push/configuration`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Read supported push capabilities; no private provider credentials are returned.
+   */
+  async getPushConfigurationRaw(initOverrides) {
+    const requestOptions = await this.getPushConfigurationRequestOpts();
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PushConfigurationFromJSON(jsonValue));
+  }
+  /**
+   * Read supported push capabilities; no private provider credentials are returned.
+   */
+  async getPushConfiguration(initOverrides) {
+    const response = await this.getPushConfigurationRaw(initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for registerAndroidPush without sending the request
+   */
+  async registerAndroidPushRequestOpts(requestParameters) {
+    if (requestParameters["androidPushRegistration"] == null) {
+      throw new RequiredError(
+        "androidPushRegistration",
+        'Required parameter "androidPushRegistration" was null or undefined when calling registerAndroidPush().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/push/android`;
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: AndroidPushRegistrationToJSON(requestParameters["androidPushRegistration"])
+    };
+  }
+  /**
+   * Register a native Android delivery token after permission; no public iOS native delivery is implied.
+   */
+  async registerAndroidPushRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.registerAndroidPushRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PushInstallationFromJSON(jsonValue));
+  }
+  /**
+   * Register a native Android delivery token after permission; no public iOS native delivery is implied.
+   */
+  async registerAndroidPush(requestParameters, initOverrides) {
+    const response = await this.registerAndroidPushRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for registerWebPush without sending the request
+   */
+  async registerWebPushRequestOpts(requestParameters) {
+    if (requestParameters["webPushRegistration"] == null) {
+      throw new RequiredError(
+        "webPushRegistration",
+        'Required parameter "webPushRegistration" was null or undefined when calling registerWebPush().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/push/web`;
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: WebPushRegistrationToJSON(requestParameters["webPushRegistration"])
+    };
+  }
+  /**
+   * Register after explicit OS/browser notification permission. Encrypted delivery keys remain server-side.
+   */
+  async registerWebPushRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.registerWebPushRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PushInstallationFromJSON(jsonValue));
+  }
+  /**
+   * Register after explicit OS/browser notification permission. Encrypted delivery keys remain server-side.
+   */
+  async registerWebPush(requestParameters, initOverrides) {
+    const response = await this.registerWebPushRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for testMyPushInstallation without sending the request
+   */
+  async testMyPushInstallationRequestOpts(requestParameters) {
+    if (requestParameters["installationId"] == null) {
+      throw new RequiredError(
+        "installationId",
+        'Required parameter "installationId" was null or undefined when calling testMyPushInstallation().'
+      );
+    }
+    if (requestParameters["pushTest"] == null) {
+      throw new RequiredError(
+        "pushTest",
+        'Required parameter "pushTest" was null or undefined when calling testMyPushInstallation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/push/installations/{installationId}/test`;
+    urlPath = urlPath.replace("{installationId}", encodeURIComponent(String(requestParameters["installationId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: PushTestToJSON(requestParameters["pushTest"])
+    };
+  }
+  /**
+   * Queue one rate-limited generic self-test; queued does not mean delivered.
+   */
+  async testMyPushInstallationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.testMyPushInstallationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => PushTestReceiptFromJSON(jsonValue));
+  }
+  /**
+   * Queue one rate-limited generic self-test; queued does not mean delivered.
+   */
+  async testMyPushInstallation(requestParameters, initOverrides) {
+    const response = await this.testMyPushInstallationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
 // clients/typescript/src/models/ClinicQueue.ts
 var ClinicQueueRefreshAfterSecondsEnum = {
   NUMBER_15: 15
@@ -5859,6 +6415,11 @@ export {
   ActionResultToJSON,
   ActionResultToJSONTyped,
   AnalyticsApi,
+  AndroidPushRegistrationFromJSON,
+  AndroidPushRegistrationFromJSONTyped,
+  AndroidPushRegistrationLanguageEnum,
+  AndroidPushRegistrationToJSON,
+  AndroidPushRegistrationToJSONTyped,
   ApiErrorFromJSON,
   ApiErrorFromJSONTyped,
   ApiErrorToJSON,
@@ -6093,6 +6654,29 @@ export {
   PublicSlotPageToJSONTyped,
   PublicSlotToJSON,
   PublicSlotToJSONTyped,
+  PushApi,
+  PushConfigurationFromJSON,
+  PushConfigurationFromJSONTyped,
+  PushConfigurationToJSON,
+  PushConfigurationToJSONTyped,
+  PushDisableFromJSON,
+  PushDisableFromJSONTyped,
+  PushDisableToJSON,
+  PushDisableToJSONTyped,
+  PushInstallationFromJSON,
+  PushInstallationFromJSONTyped,
+  PushInstallationLanguageEnum,
+  PushInstallationToJSON,
+  PushInstallationToJSONTyped,
+  PushInstallationTransportEnum,
+  PushTestFromJSON,
+  PushTestFromJSONTyped,
+  PushTestReceiptFromJSON,
+  PushTestReceiptFromJSONTyped,
+  PushTestReceiptToJSON,
+  PushTestReceiptToJSONTyped,
+  PushTestToJSON,
+  PushTestToJSONTyped,
   QueueApi,
   ReceptionApi,
   RequiredError,
@@ -6197,11 +6781,17 @@ export {
   VideoSignalToJSON,
   VideoSignalToJSONTyped,
   VoidApiResponse,
+  WebPushRegistrationFromJSON,
+  WebPushRegistrationFromJSONTyped,
+  WebPushRegistrationLanguageEnum,
+  WebPushRegistrationToJSON,
+  WebPushRegistrationToJSONTyped,
   anyToJSON,
   canConsumeForm,
   exists,
   instanceOfAccount,
   instanceOfActionResult,
+  instanceOfAndroidPushRegistration,
   instanceOfApiError,
   instanceOfAppointmentClinic,
   instanceOfAppointmentCreate,
@@ -6251,6 +6841,11 @@ export {
   instanceOfPublicClinicSummary,
   instanceOfPublicSlot,
   instanceOfPublicSlotPage,
+  instanceOfPushConfiguration,
+  instanceOfPushDisable,
+  instanceOfPushInstallation,
+  instanceOfPushTest,
+  instanceOfPushTestReceipt,
   instanceOfSlotCreate,
   instanceOfStaffAppointment,
   instanceOfStaffAppointmentPage,
@@ -6270,6 +6865,7 @@ export {
   instanceOfVideoSignalCreate,
   instanceOfVideoSignalPage,
   instanceOfVideoSignalReceipt,
+  instanceOfWebPushRegistration,
   mapValues,
   parseContentDispositionFilename,
   parseDate,

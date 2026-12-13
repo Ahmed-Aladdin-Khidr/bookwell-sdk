@@ -17,6 +17,7 @@ import 'package:bookwell_sdk/src/api/consultations_api.dart';
 import 'package:bookwell_sdk/src/api/directory_api.dart';
 import 'package:bookwell_sdk/src/api/notifications_api.dart';
 import 'package:bookwell_sdk/src/api/platform_api.dart';
+import 'package:bookwell_sdk/src/api/push_api.dart';
 import 'package:bookwell_sdk/src/api/queue_api.dart';
 import 'package:bookwell_sdk/src/api/reception_api.dart';
 import 'package:bookwell_sdk/src/api/staff_api.dart';
@@ -172,6 +173,12 @@ class BookwellSdk {
   /// by doing that all interceptors will not be executed
   PlatformApi getPlatformApi() {
     return PlatformApi(dio);
+  }
+
+  /// Get PushApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PushApi getPushApi() {
+    return PushApi(dio);
   }
 
   /// Get QueueApi instance, base route and serializer can be overridden by a given but be careful,

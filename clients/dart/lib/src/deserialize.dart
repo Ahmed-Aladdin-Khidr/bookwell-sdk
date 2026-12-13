@@ -1,5 +1,6 @@
 import 'package:bookwell_sdk/src/model/account.dart';
 import 'package:bookwell_sdk/src/model/action_result.dart';
+import 'package:bookwell_sdk/src/model/android_push_registration.dart';
 import 'package:bookwell_sdk/src/model/api_error.dart';
 import 'package:bookwell_sdk/src/model/appointment_clinic.dart';
 import 'package:bookwell_sdk/src/model/appointment_create.dart';
@@ -49,6 +50,11 @@ import 'package:bookwell_sdk/src/model/public_clinic.dart';
 import 'package:bookwell_sdk/src/model/public_clinic_summary.dart';
 import 'package:bookwell_sdk/src/model/public_slot.dart';
 import 'package:bookwell_sdk/src/model/public_slot_page.dart';
+import 'package:bookwell_sdk/src/model/push_configuration.dart';
+import 'package:bookwell_sdk/src/model/push_disable.dart';
+import 'package:bookwell_sdk/src/model/push_installation.dart';
+import 'package:bookwell_sdk/src/model/push_test.dart';
+import 'package:bookwell_sdk/src/model/push_test_receipt.dart';
 import 'package:bookwell_sdk/src/model/slot_create.dart';
 import 'package:bookwell_sdk/src/model/staff_appointment.dart';
 import 'package:bookwell_sdk/src/model/staff_appointment_page.dart';
@@ -68,6 +74,7 @@ import 'package:bookwell_sdk/src/model/video_signal.dart';
 import 'package:bookwell_sdk/src/model/video_signal_create.dart';
 import 'package:bookwell_sdk/src/model/video_signal_page.dart';
 import 'package:bookwell_sdk/src/model/video_signal_receipt.dart';
+import 'package:bookwell_sdk/src/model/web_push_registration.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -91,6 +98,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return Account.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ActionResult':
           return ActionResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AndroidPushRegistration':
+          return AndroidPushRegistration.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ApiError':
           return ApiError.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppointmentClinic':
@@ -189,6 +198,16 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PublicSlot.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicSlotPage':
           return PublicSlotPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PushConfiguration':
+          return PushConfiguration.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PushDisable':
+          return PushDisable.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PushInstallation':
+          return PushInstallation.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PushTest':
+          return PushTest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PushTestReceipt':
+          return PushTestReceipt.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SlotCreate':
           return SlotCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffAppointment':
@@ -227,6 +246,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return VideoSignalPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'VideoSignalReceipt':
           return VideoSignalReceipt.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'WebPushRegistration':
+          return WebPushRegistration.fromJson(value as Map<String, dynamic>) as ReturnType;
         default:
           RegExpMatch? match;
 

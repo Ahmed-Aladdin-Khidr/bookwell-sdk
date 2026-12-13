@@ -322,7 +322,9 @@ platformAdmin(r'platform_admin'),
 @JsonValue(r'notifications')
 notifications(r'notifications'),
 @JsonValue(r'clinician_integrations')
-clinicianIntegrations(r'clinician_integrations');
+clinicianIntegrations(r'clinician_integrations'),
+@JsonValue(r'push_settings')
+pushSettings(r'push_settings');
 
 const UsageEventScreenEnum(this.value);
 
@@ -556,7 +558,15 @@ connectCalendly(r'connect_calendly'),
 @JsonValue(r'complete_calendly')
 completeCalendly(r'complete_calendly'),
 @JsonValue(r'disconnect_calendly')
-disconnectCalendly(r'disconnect_calendly');
+disconnectCalendly(r'disconnect_calendly'),
+@JsonValue(r'view_push_settings')
+viewPushSettings(r'view_push_settings'),
+@JsonValue(r'enable_push')
+enablePush(r'enable_push'),
+@JsonValue(r'disable_push')
+disablePush(r'disable_push'),
+@JsonValue(r'test_push')
+testPush(r'test_push');
 
 const UsageEventActionEnum(this.value);
 

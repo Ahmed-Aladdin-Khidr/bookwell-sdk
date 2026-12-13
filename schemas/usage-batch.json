@@ -78,7 +78,8 @@
               "clinic_availability",
               "platform_admin",
               "notifications",
-              "clinician_integrations"
+              "clinician_integrations",
+              "push_settings"
             ]
           },
           "outcome": {
@@ -197,7 +198,11 @@
               "view_calendly",
               "connect_calendly",
               "complete_calendly",
-              "disconnect_calendly"
+              "disconnect_calendly",
+              "view_push_settings",
+              "enable_push",
+              "disable_push",
+              "test_push"
             ]
           },
           "step": {

@@ -2,6 +2,7 @@
 /* eslint-disable */
 export * from './Account';
 export * from './ActionResult';
+export * from './AndroidPushRegistration';
 export * from './ApiError';
 export * from './AppointmentClinic';
 export * from './AppointmentCreate';
@@ -51,6 +52,11 @@ export * from './PublicClinic';
 export * from './PublicClinicSummary';
 export * from './PublicSlot';
 export * from './PublicSlotPage';
+export * from './PushConfiguration';
+export * from './PushDisable';
+export * from './PushInstallation';
+export * from './PushTest';
+export * from './PushTestReceipt';
 export * from './SlotCreate';
 export * from './StaffAppointment';
 export * from './StaffAppointmentPage';
@@ -70,3 +76,4 @@ export * from './VideoSignal';
 export * from './VideoSignalCreate';
 export * from './VideoSignalPage';
 export * from './VideoSignalReceipt';
+export * from './WebPushRegistration';

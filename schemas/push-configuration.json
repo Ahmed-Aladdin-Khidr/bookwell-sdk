@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "webAvailable",
+    "androidAvailable",
+    "vapidPublicKey"
+  ],
+  "properties": {
+    "webAvailable": {
+      "type": "boolean"
+    },
+    "androidAvailable": {
+      "type": "boolean"
+    },
+    "vapidPublicKey": {
+      "type": "string",
+      "nullable": true,
+      "pattern": "^[A-Za-z0-9_-]{87}$"
+    }
+  }
+}

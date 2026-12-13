@@ -302,6 +302,7 @@ const _$UsageEventScreenEnumEnumMap = {
   UsageEventScreenEnum.platformAdmin: 'platform_admin',
   UsageEventScreenEnum.notifications: 'notifications',
   UsageEventScreenEnum.clinicianIntegrations: 'clinician_integrations',
+  UsageEventScreenEnum.pushSettings: 'push_settings',
 };
 
 const _$UsageEventOutcomeEnumEnumMap = {
@@ -404,4 +405,8 @@ const _$UsageEventActionEnumEnumMap = {
   UsageEventActionEnum.connectCalendly: 'connect_calendly',
   UsageEventActionEnum.completeCalendly: 'complete_calendly',
   UsageEventActionEnum.disconnectCalendly: 'disconnect_calendly',
+  UsageEventActionEnum.viewPushSettings: 'view_push_settings',
+  UsageEventActionEnum.enablePush: 'enable_push',
+  UsageEventActionEnum.disablePush: 'disable_push',
+  UsageEventActionEnum.testPush: 'test_push',
 };
