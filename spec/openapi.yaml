@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.15.0
+  version: 0.15.1
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
     Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
@@ -1235,7 +1235,7 @@ components:
         status: {type: string, enum: [not_connected, authorizing, pending_confirmation, connected, reconnect_required]}
         version: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
         providerName: {type: string, nullable: true, maxLength: 100}
-        providerEmail: {type: string, nullable: true, maxLength: 254, pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'}
+        providerEmail: {type: string, nullable: true, maxLength: 254, pattern: '^[^\s@]+@(?=[^\s@].*\.[^\s@])[^\s@]+$'}
         connectedAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991}
         authorizationExpiresAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991}
         revocationPending: {type: boolean}
@@ -1511,7 +1511,7 @@ components:
         location: {type: string, minLength: 2, maxLength: 160}
         locationAr: {type: string, maxLength: 160}
         publicPhone: {type: string, maxLength: 30, pattern: '^[0-9+() .-]*$'}
-        publicEmail: {type: string, maxLength: 254, pattern: '^(?:$|[^\s@]+@[^\s@]+\.[^\s@]+)$'}
+        publicEmail: {type: string, maxLength: 254, pattern: '^(?:$|[^\s@]+@(?=[^\s@].*\.[^\s@])[^\s@]+)$'}
         timezone: {type: string, minLength: 1, maxLength: 100}
     AppointmentPractitioner:
       type: object
@@ -1559,7 +1559,7 @@ components:
       required: [name, email, phone]
       properties:
         name: {type: string, maxLength: 100}
-        email: {type: string, minLength: 3, maxLength: 254, pattern: '^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$'}
+        email: {type: string, minLength: 3, maxLength: 254, pattern: '^[^\s@<>]+@(?=[^\s@<>].*\.[^\s@<>])[^\s@<>]+$'}
         phone: {type: string, maxLength: 30, pattern: '^[0-9+() .-]*$'}
     StaffAppointment:
       type: object
@@ -1662,7 +1662,7 @@ components:
         description: {type: string, maxLength: 1200}
         descriptionAr: {type: string, maxLength: 1200}
         publicPhone: {type: string, maxLength: 30, pattern: '^[0-9+() .-]*$'}
-        publicEmail: {type: string, maxLength: 254, pattern: '^(?:$|[^\s@]+@[^\s@]+\.[^\s@]+)$'}
+        publicEmail: {type: string, maxLength: 254, pattern: '^(?:$|[^\s@]+@(?=[^\s@].*\.[^\s@])[^\s@]+)$'}
     DirectoryUpdate:
       type: object
       additionalProperties: false
@@ -1865,7 +1865,7 @@ components:
       additionalProperties: false
       required: [email, role, requestId]
       properties:
-        email: {type: string, minLength: 3, maxLength: 254, pattern: '^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$'}
+        email: {type: string, minLength: 3, maxLength: 254, pattern: '^[^\s@<>]+@(?=[^\s@<>].*\.[^\s@<>])[^\s@<>]+$'}
         role: {type: string, enum: [practitioner, receptionist]}
         requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
     InvitationAccept:

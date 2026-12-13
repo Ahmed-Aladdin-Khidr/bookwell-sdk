@@ -73,7 +73,7 @@
         "publicEmail": {
           "type": "string",
           "maxLength": 254,
-          "pattern": "^(?:$|[^\\s@]+@[^\\s@]+\\.[^\\s@]+)$"
+          "pattern": "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$"
         },
         "timezone": {
           "type": "string",

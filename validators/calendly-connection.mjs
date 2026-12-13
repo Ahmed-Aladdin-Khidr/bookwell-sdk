@@ -8,9 +8,9 @@ var __commonJS = (cb, mod) => function __require() {
   }
 };
 
-// node_modules/ajv/dist/runtime/ucs2length.js
+// ../bookwell-sdk-push-pr/node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS({
-  "node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
+  "../bookwell-sdk-push-pr/node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     function ucs2length(str) {
@@ -37,9 +37,9 @@ var require_ucs2length = __commonJS({
 // calendly-connection.mjs
 var validate = validate10;
 var calendly_connection_default = validate10;
-var schema11 = { "type": "object", "additionalProperties": false, "required": ["status", "version", "providerName", "providerEmail", "connectedAt", "authorizationExpiresAt", "revocationPending"], "properties": { "status": { "type": "string", "enum": ["not_connected", "authorizing", "pending_confirmation", "connected", "reconnect_required"] }, "version": { "type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991 }, "providerName": { "type": "string", "nullable": true, "maxLength": 100 }, "providerEmail": { "type": "string", "nullable": true, "maxLength": 254, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" }, "connectedAt": { "type": "integer", "format": "int64", "nullable": true, "minimum": 1, "maximum": 9007199254740991 }, "authorizationExpiresAt": { "type": "integer", "format": "int64", "nullable": true, "minimum": 1, "maximum": 9007199254740991 }, "revocationPending": { "type": "boolean" } } };
+var schema11 = { "type": "object", "additionalProperties": false, "required": ["status", "version", "providerName", "providerEmail", "connectedAt", "authorizationExpiresAt", "revocationPending"], "properties": { "status": { "type": "string", "enum": ["not_connected", "authorizing", "pending_confirmation", "connected", "reconnect_required"] }, "version": { "type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991 }, "providerName": { "type": "string", "nullable": true, "maxLength": 100 }, "providerEmail": { "type": "string", "nullable": true, "maxLength": 254, "pattern": "^[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+$" }, "connectedAt": { "type": "integer", "format": "int64", "nullable": true, "minimum": 1, "maximum": 9007199254740991 }, "authorizationExpiresAt": { "type": "integer", "format": "int64", "nullable": true, "minimum": 1, "maximum": 9007199254740991 }, "revocationPending": { "type": "boolean" } } };
 var func2 = require_ucs2length().default;
-var pattern0 = new RegExp("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", "u");
+var pattern0 = new RegExp("^[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+$", "u");
 function validate10(data, { instancePath = "", parentData, parentDataProperty, rootData = data } = {}) {
   let vErrors = null;
   let errors = 0;
@@ -134,7 +134,7 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                         return false;
                       } else {
                         if (!pattern0.test(data3)) {
-                          validate10.errors = [{ instancePath: instancePath + "/providerEmail", schemaPath: "#/properties/providerEmail/pattern", keyword: "pattern", params: { pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" }, message: 'must match pattern "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"' }];
+                          validate10.errors = [{ instancePath: instancePath + "/providerEmail", schemaPath: "#/properties/providerEmail/pattern", keyword: "pattern", params: { pattern: "^[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+$" }, message: 'must match pattern "^[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+$"' }];
                           return false;
                         }
                       }

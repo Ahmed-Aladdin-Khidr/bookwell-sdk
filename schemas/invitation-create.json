@@ -11,7 +11,7 @@
       "type": "string",
       "minLength": 3,
       "maxLength": 254,
-      "pattern": "^[^\\s@<>]+@[^\\s@<>]+\\.[^\\s@<>]+$"
+      "pattern": "^[^\\s@<>]+@(?=[^\\s@<>].*\\.[^\\s@<>])[^\\s@<>]+$"
     },
     "role": {
       "type": "string",
