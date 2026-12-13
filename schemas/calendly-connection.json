@@ -36,7 +36,7 @@
       "type": "string",
       "nullable": true,
       "maxLength": 254,
-      "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      "pattern": "^[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+$"
     },
     "connectedAt": {
       "type": "integer",
