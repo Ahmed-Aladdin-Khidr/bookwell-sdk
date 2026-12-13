@@ -54,6 +54,15 @@ import 'package:bookwell_sdk/src/model/staff_page.dart';
 import 'package:bookwell_sdk/src/model/usage_batch.dart';
 import 'package:bookwell_sdk/src/model/usage_event.dart';
 import 'package:bookwell_sdk/src/model/user.dart';
+import 'package:bookwell_sdk/src/model/video_admission.dart';
+import 'package:bookwell_sdk/src/model/video_end.dart';
+import 'package:bookwell_sdk/src/model/video_ice_server.dart';
+import 'package:bookwell_sdk/src/model/video_request.dart';
+import 'package:bookwell_sdk/src/model/video_session.dart';
+import 'package:bookwell_sdk/src/model/video_signal.dart';
+import 'package:bookwell_sdk/src/model/video_signal_create.dart';
+import 'package:bookwell_sdk/src/model/video_signal_page.dart';
+import 'package:bookwell_sdk/src/model/video_signal_receipt.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -185,6 +194,24 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return UsageEvent.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'User':
           return User.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoAdmission':
+          return VideoAdmission.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoEnd':
+          return VideoEnd.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoIceServer':
+          return VideoIceServer.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoRequest':
+          return VideoRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoSession':
+          return VideoSession.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoSignal':
+          return VideoSignal.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoSignalCreate':
+          return VideoSignalCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoSignalPage':
+          return VideoSignalPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'VideoSignalReceipt':
+          return VideoSignalReceipt.fromJson(value as Map<String, dynamic>) as ReturnType;
         default:
           RegExpMatch? match;
 

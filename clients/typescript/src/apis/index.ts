@@ -13,3 +13,4 @@ export * from './QueueApi';
 export * from './ReceptionApi';
 export * from './StaffApi';
 export * from './SystemApi';
+export * from './VideoApi';

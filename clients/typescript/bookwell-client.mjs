@@ -4616,6 +4616,773 @@ var SystemApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/VideoAdmission.ts
+function instanceOfVideoAdmission(value) {
+  if (!("confirmAdmission" in value) || value["confirmAdmission"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  if (!("epoch" in value) || value["epoch"] === void 0) return false;
+  return true;
+}
+function VideoAdmissionFromJSON(json) {
+  return VideoAdmissionFromJSONTyped(json, false);
+}
+function VideoAdmissionFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmAdmission": json["confirmAdmission"],
+    "requestId": json["requestId"],
+    "epoch": json["epoch"]
+  };
+}
+function VideoAdmissionToJSON(json) {
+  return VideoAdmissionToJSONTyped(json, false);
+}
+function VideoAdmissionToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmAdmission": value["confirmAdmission"],
+    "requestId": value["requestId"],
+    "epoch": value["epoch"]
+  };
+}
+
+// clients/typescript/src/models/VideoEnd.ts
+function instanceOfVideoEnd(value) {
+  if (!("confirmEnd" in value) || value["confirmEnd"] === void 0) return false;
+  if (!("epoch" in value) || value["epoch"] === void 0) return false;
+  return true;
+}
+function VideoEndFromJSON(json) {
+  return VideoEndFromJSONTyped(json, false);
+}
+function VideoEndFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmEnd": json["confirmEnd"],
+    "epoch": json["epoch"]
+  };
+}
+function VideoEndToJSON(json) {
+  return VideoEndToJSONTyped(json, false);
+}
+function VideoEndToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmEnd": value["confirmEnd"],
+    "epoch": value["epoch"]
+  };
+}
+
+// clients/typescript/src/models/VideoRequest.ts
+function instanceOfVideoRequest(value) {
+  if (!("confirmRequest" in value) || value["confirmRequest"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function VideoRequestFromJSON(json) {
+  return VideoRequestFromJSONTyped(json, false);
+}
+function VideoRequestFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmRequest": json["confirmRequest"],
+    "requestId": json["requestId"]
+  };
+}
+function VideoRequestToJSON(json) {
+  return VideoRequestToJSONTyped(json, false);
+}
+function VideoRequestToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmRequest": value["confirmRequest"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/models/VideoIceServer.ts
+function instanceOfVideoIceServer(value) {
+  if (!("urls" in value) || value["urls"] === void 0) return false;
+  if (!("username" in value) || value["username"] === void 0) return false;
+  if (!("credential" in value) || value["credential"] === void 0) return false;
+  return true;
+}
+function VideoIceServerFromJSON(json) {
+  return VideoIceServerFromJSONTyped(json, false);
+}
+function VideoIceServerFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "urls": json["urls"],
+    "username": json["username"],
+    "credential": json["credential"]
+  };
+}
+function VideoIceServerToJSON(json) {
+  return VideoIceServerToJSONTyped(json, false);
+}
+function VideoIceServerToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "urls": value["urls"],
+    "username": value["username"],
+    "credential": value["credential"]
+  };
+}
+
+// clients/typescript/src/models/VideoSession.ts
+var VideoSessionStateEnum = {
+  Waiting: "waiting",
+  Admitted: "admitted",
+  Ended: "ended",
+  Expired: "expired"
+};
+var VideoSessionParticipantEnum = {
+  Patient: "patient",
+  Clinician: "clinician"
+};
+var VideoSessionConnectivityEnum = {
+  DirectOnly: "direct_only",
+  RelayAvailable: "relay_available"
+};
+var VideoSessionRefreshAfterSecondsEnum = {
+  NUMBER_3: 3
+};
+function instanceOfVideoSession(value) {
+  if (!("sessionId" in value) || value["sessionId"] === void 0) return false;
+  if (!("epoch" in value) || value["epoch"] === void 0) return false;
+  if (!("state" in value) || value["state"] === void 0) return false;
+  if (!("participant" in value) || value["participant"] === void 0) return false;
+  if (!("expiresAt" in value) || value["expiresAt"] === void 0) return false;
+  if (!("canAdmit" in value) || value["canAdmit"] === void 0) return false;
+  if (!("canSignal" in value) || value["canSignal"] === void 0) return false;
+  if (!("connectivity" in value) || value["connectivity"] === void 0) return false;
+  if (!("iceServers" in value) || value["iceServers"] === void 0) return false;
+  if (!("generatedAt" in value) || value["generatedAt"] === void 0) return false;
+  if (!("refreshAfterSeconds" in value) || value["refreshAfterSeconds"] === void 0) return false;
+  if (value["refreshAfterSeconds"] !== 3) return false;
+  return true;
+}
+function VideoSessionFromJSON(json) {
+  return VideoSessionFromJSONTyped(json, false);
+}
+function VideoSessionFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "sessionId": json["sessionId"],
+    "epoch": json["epoch"],
+    "state": json["state"],
+    "participant": json["participant"],
+    "expiresAt": json["expiresAt"],
+    "canAdmit": json["canAdmit"],
+    "canSignal": json["canSignal"],
+    "connectivity": json["connectivity"],
+    "iceServers": json["iceServers"].map(VideoIceServerFromJSON),
+    "generatedAt": json["generatedAt"],
+    "refreshAfterSeconds": json["refreshAfterSeconds"]
+  };
+}
+function VideoSessionToJSON(json) {
+  return VideoSessionToJSONTyped(json, false);
+}
+function VideoSessionToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "sessionId": value["sessionId"],
+    "epoch": value["epoch"],
+    "state": value["state"],
+    "participant": value["participant"],
+    "expiresAt": value["expiresAt"],
+    "canAdmit": value["canAdmit"],
+    "canSignal": value["canSignal"],
+    "connectivity": value["connectivity"],
+    "iceServers": value["iceServers"].map(VideoIceServerToJSON),
+    "generatedAt": value["generatedAt"],
+    "refreshAfterSeconds": value["refreshAfterSeconds"]
+  };
+}
+
+// clients/typescript/src/models/VideoSignalCreate.ts
+var VideoSignalCreateKindEnum = {
+  Offer: "offer",
+  Answer: "answer",
+  Ice: "ice"
+};
+function instanceOfVideoSignalCreate(value) {
+  if (!("clientId" in value) || value["clientId"] === void 0) return false;
+  if (!("epoch" in value) || value["epoch"] === void 0) return false;
+  if (!("kind" in value) || value["kind"] === void 0) return false;
+  if (!("payload" in value) || value["payload"] === void 0) return false;
+  return true;
+}
+function VideoSignalCreateFromJSON(json) {
+  return VideoSignalCreateFromJSONTyped(json, false);
+}
+function VideoSignalCreateFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clientId": json["clientId"],
+    "epoch": json["epoch"],
+    "kind": json["kind"],
+    "payload": json["payload"]
+  };
+}
+function VideoSignalCreateToJSON(json) {
+  return VideoSignalCreateToJSONTyped(json, false);
+}
+function VideoSignalCreateToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clientId": value["clientId"],
+    "epoch": value["epoch"],
+    "kind": value["kind"],
+    "payload": value["payload"]
+  };
+}
+
+// clients/typescript/src/models/VideoSignal.ts
+var VideoSignalKindEnum = {
+  Offer: "offer",
+  Answer: "answer",
+  Ice: "ice"
+};
+function instanceOfVideoSignal(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("clientId" in value) || value["clientId"] === void 0) return false;
+  if (!("epoch" in value) || value["epoch"] === void 0) return false;
+  if (!("kind" in value) || value["kind"] === void 0) return false;
+  if (!("payload" in value) || value["payload"] === void 0) return false;
+  return true;
+}
+function VideoSignalFromJSON(json) {
+  return VideoSignalFromJSONTyped(json, false);
+}
+function VideoSignalFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "clientId": json["clientId"],
+    "epoch": json["epoch"],
+    "kind": json["kind"],
+    "payload": json["payload"]
+  };
+}
+function VideoSignalToJSON(json) {
+  return VideoSignalToJSONTyped(json, false);
+}
+function VideoSignalToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "clientId": value["clientId"],
+    "epoch": value["epoch"],
+    "kind": value["kind"],
+    "payload": value["payload"]
+  };
+}
+
+// clients/typescript/src/models/VideoSignalPage.ts
+function instanceOfVideoSignalPage(value) {
+  if (!("signals" in value) || value["signals"] === void 0) return false;
+  if (!("nextAfter" in value) || value["nextAfter"] === void 0) return false;
+  if (!("generatedAt" in value) || value["generatedAt"] === void 0) return false;
+  return true;
+}
+function VideoSignalPageFromJSON(json) {
+  return VideoSignalPageFromJSONTyped(json, false);
+}
+function VideoSignalPageFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "signals": json["signals"].map(VideoSignalFromJSON),
+    "nextAfter": json["nextAfter"],
+    "generatedAt": json["generatedAt"]
+  };
+}
+function VideoSignalPageToJSON(json) {
+  return VideoSignalPageToJSONTyped(json, false);
+}
+function VideoSignalPageToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "signals": value["signals"].map(VideoSignalToJSON),
+    "nextAfter": value["nextAfter"],
+    "generatedAt": value["generatedAt"]
+  };
+}
+
+// clients/typescript/src/models/VideoSignalReceipt.ts
+function instanceOfVideoSignalReceipt(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("clientId" in value) || value["clientId"] === void 0) return false;
+  if (!("epoch" in value) || value["epoch"] === void 0) return false;
+  return true;
+}
+function VideoSignalReceiptFromJSON(json) {
+  return VideoSignalReceiptFromJSONTyped(json, false);
+}
+function VideoSignalReceiptFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "clientId": json["clientId"],
+    "epoch": json["epoch"]
+  };
+}
+function VideoSignalReceiptToJSON(json) {
+  return VideoSignalReceiptToJSONTyped(json, false);
+}
+function VideoSignalReceiptToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "clientId": value["clientId"],
+    "epoch": value["epoch"]
+  };
+}
+
+// clients/typescript/src/apis/VideoApi.ts
+var VideoApi = class extends BaseAPI {
+  /**
+   * Creates request options for admitVideoConsultation without sending the request
+   */
+  async admitVideoConsultationRequestOpts(requestParameters) {
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling admitVideoConsultation().'
+      );
+    }
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling admitVideoConsultation().'
+      );
+    }
+    if (requestParameters["videoAdmission"] == null) {
+      throw new RequiredError(
+        "videoAdmission",
+        'Required parameter "videoAdmission" was null or undefined when calling admitVideoConsultation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/appointments/{appointmentId}/video/admit`;
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: VideoAdmissionToJSON(requestParameters["videoAdmission"])
+    };
+  }
+  /**
+   * Assigned active clinician deliberately admits a waiting patient. Admission rotates the signaling epoch and enforces one active consultation across clinics.
+   */
+  async admitVideoConsultationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.admitVideoConsultationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => VideoSessionFromJSON(jsonValue));
+  }
+  /**
+   * Assigned active clinician deliberately admits a waiting patient. Admission rotates the signaling epoch and enforces one active consultation across clinics.
+   */
+  async admitVideoConsultation(requestParameters, initOverrides) {
+    const response = await this.admitVideoConsultationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for endVideoConsultation without sending the request
+   */
+  async endVideoConsultationRequestOpts(requestParameters) {
+    if (requestParameters["sessionId"] == null) {
+      throw new RequiredError(
+        "sessionId",
+        'Required parameter "sessionId" was null or undefined when calling endVideoConsultation().'
+      );
+    }
+    if (requestParameters["videoEnd"] == null) {
+      throw new RequiredError(
+        "videoEnd",
+        'Required parameter "videoEnd" was null or undefined when calling endVideoConsultation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/video/{sessionId}/end`;
+    urlPath = urlPath.replace("{sessionId}", encodeURIComponent(String(requestParameters["sessionId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: VideoEndToJSON(requestParameters["videoEnd"])
+    };
+  }
+  /**
+   * Either current participant may end or withdraw the matching epoch. Remove ephemeral signaling and require clients to stop media tracks.
+   */
+  async endVideoConsultationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.endVideoConsultationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => VideoSessionFromJSON(jsonValue));
+  }
+  /**
+   * Either current participant may end or withdraw the matching epoch. Remove ephemeral signaling and require clients to stop media tracks.
+   */
+  async endVideoConsultation(requestParameters, initOverrides) {
+    const response = await this.endVideoConsultationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getClinicVideoConsultation without sending the request
+   */
+  async getClinicVideoConsultationRequestOpts(requestParameters) {
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling getClinicVideoConsultation().'
+      );
+    }
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling getClinicVideoConsultation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/appointments/{appointmentId}/video`;
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Assigned active clinician only. Owners and receptionists gain no video access from administrative permissions.
+   */
+  async getClinicVideoConsultationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getClinicVideoConsultationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => VideoSessionFromJSON(jsonValue));
+  }
+  /**
+   * Assigned active clinician only. Owners and receptionists gain no video access from administrative permissions.
+   */
+  async getClinicVideoConsultation(requestParameters, initOverrides) {
+    const response = await this.getClinicVideoConsultationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getMyVideoConsultation without sending the request
+   */
+  async getMyVideoConsultationRequestOpts(requestParameters) {
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling getMyVideoConsultation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/appointments/{appointmentId}/video`;
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Only the current patient may inspect their scheduled video appointment request.
+   */
+  async getMyVideoConsultationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getMyVideoConsultationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => VideoSessionFromJSON(jsonValue));
+  }
+  /**
+   * Only the current patient may inspect their scheduled video appointment request.
+   */
+  async getMyVideoConsultation(requestParameters, initOverrides) {
+    const response = await this.getMyVideoConsultationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getVideoSession without sending the request
+   */
+  async getVideoSessionRequestOpts(requestParameters) {
+    if (requestParameters["sessionId"] == null) {
+      throw new RequiredError(
+        "sessionId",
+        'Required parameter "sessionId" was null or undefined when calling getVideoSession().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/video/{sessionId}`;
+    urlPath = urlPath.replace("{sessionId}", encodeURIComponent(String(requestParameters["sessionId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Current patient or assigned active clinician only; reauthorize every request and clear expired signaling.
+   */
+  async getVideoSessionRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getVideoSessionRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => VideoSessionFromJSON(jsonValue));
+  }
+  /**
+   * Current patient or assigned active clinician only; reauthorize every request and clear expired signaling.
+   */
+  async getVideoSession(requestParameters, initOverrides) {
+    const response = await this.getVideoSessionRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getVideoSignals without sending the request
+   */
+  async getVideoSignalsRequestOpts(requestParameters) {
+    if (requestParameters["sessionId"] == null) {
+      throw new RequiredError(
+        "sessionId",
+        'Required parameter "sessionId" was null or undefined when calling getVideoSignals().'
+      );
+    }
+    if (requestParameters["epoch"] == null) {
+      throw new RequiredError(
+        "epoch",
+        'Required parameter "epoch" was null or undefined when calling getVideoSignals().'
+      );
+    }
+    const queryParameters = {};
+    if (requestParameters["epoch"] != null) {
+      queryParameters["epoch"] = requestParameters["epoch"];
+    }
+    if (requestParameters["after"] != null) {
+      queryParameters["after"] = requestParameters["after"];
+    }
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/video/{sessionId}/signals`;
+    urlPath = urlPath.replace("{sessionId}", encodeURIComponent(String(requestParameters["sessionId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Admitted current participants only. Return only the other participant signals for this epoch; no media is recorded.
+   */
+  async getVideoSignalsRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getVideoSignalsRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => VideoSignalPageFromJSON(jsonValue));
+  }
+  /**
+   * Admitted current participants only. Return only the other participant signals for this epoch; no media is recorded.
+   */
+  async getVideoSignals(requestParameters, initOverrides) {
+    const response = await this.getVideoSignalsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for requestVideoConsultation without sending the request
+   */
+  async requestVideoConsultationRequestOpts(requestParameters) {
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling requestVideoConsultation().'
+      );
+    }
+    if (requestParameters["videoRequest"] == null) {
+      throw new RequiredError(
+        "videoRequest",
+        'Required parameter "videoRequest" was null or undefined when calling requestVideoConsultation().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/me/appointments/{appointmentId}/video`;
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: VideoRequestToJSON(requestParameters["videoRequest"])
+    };
+  }
+  /**
+   * Explicitly request the assigned clinician for a scheduled video appointment. The server enforces ownership and time eligibility; replaying a request never starts media.
+   */
+  async requestVideoConsultationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.requestVideoConsultationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => VideoSessionFromJSON(jsonValue));
+  }
+  /**
+   * Explicitly request the assigned clinician for a scheduled video appointment. The server enforces ownership and time eligibility; replaying a request never starts media.
+   */
+  async requestVideoConsultation(requestParameters, initOverrides) {
+    const response = await this.requestVideoConsultationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for sendVideoSignal without sending the request
+   */
+  async sendVideoSignalRequestOpts(requestParameters) {
+    if (requestParameters["sessionId"] == null) {
+      throw new RequiredError(
+        "sessionId",
+        'Required parameter "sessionId" was null or undefined when calling sendVideoSignal().'
+      );
+    }
+    if (requestParameters["videoSignalCreate"] == null) {
+      throw new RequiredError(
+        "videoSignalCreate",
+        'Required parameter "videoSignalCreate" was null or undefined when calling sendVideoSignal().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/video/{sessionId}/signals`;
+    urlPath = urlPath.replace("{sessionId}", encodeURIComponent(String(requestParameters["sessionId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: VideoSignalCreateToJSON(requestParameters["videoSignalCreate"])
+    };
+  }
+  /**
+   * Admitted current participants only. Validate signaling type and payload server-side, deduplicate clientId, bound session traffic and reject stale epochs. Never log SDP or ICE.
+   */
+  async sendVideoSignalRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.sendVideoSignalRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => VideoSignalReceiptFromJSON(jsonValue));
+  }
+  /**
+   * Admitted current participants only. Validate signaling type and payload server-side, deduplicate clientId, bound session traffic and reject stale epochs. Never log SDP or ICE.
+   */
+  async sendVideoSignal(requestParameters, initOverrides) {
+    const response = await this.sendVideoSignalRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
 // clients/typescript/src/models/ApiError.ts
 function instanceOfApiError(value) {
   if (!("code" in value) || value["code"] === void 0) return false;
@@ -4929,6 +5696,49 @@ export {
   UserLanguageEnum,
   UserToJSON,
   UserToJSONTyped,
+  VideoAdmissionFromJSON,
+  VideoAdmissionFromJSONTyped,
+  VideoAdmissionToJSON,
+  VideoAdmissionToJSONTyped,
+  VideoApi,
+  VideoEndFromJSON,
+  VideoEndFromJSONTyped,
+  VideoEndToJSON,
+  VideoEndToJSONTyped,
+  VideoIceServerFromJSON,
+  VideoIceServerFromJSONTyped,
+  VideoIceServerToJSON,
+  VideoIceServerToJSONTyped,
+  VideoRequestFromJSON,
+  VideoRequestFromJSONTyped,
+  VideoRequestToJSON,
+  VideoRequestToJSONTyped,
+  VideoSessionConnectivityEnum,
+  VideoSessionFromJSON,
+  VideoSessionFromJSONTyped,
+  VideoSessionParticipantEnum,
+  VideoSessionRefreshAfterSecondsEnum,
+  VideoSessionStateEnum,
+  VideoSessionToJSON,
+  VideoSessionToJSONTyped,
+  VideoSignalCreateFromJSON,
+  VideoSignalCreateFromJSONTyped,
+  VideoSignalCreateKindEnum,
+  VideoSignalCreateToJSON,
+  VideoSignalCreateToJSONTyped,
+  VideoSignalFromJSON,
+  VideoSignalFromJSONTyped,
+  VideoSignalKindEnum,
+  VideoSignalPageFromJSON,
+  VideoSignalPageFromJSONTyped,
+  VideoSignalPageToJSON,
+  VideoSignalPageToJSONTyped,
+  VideoSignalReceiptFromJSON,
+  VideoSignalReceiptFromJSONTyped,
+  VideoSignalReceiptToJSON,
+  VideoSignalReceiptToJSONTyped,
+  VideoSignalToJSON,
+  VideoSignalToJSONTyped,
   VoidApiResponse,
   anyToJSON,
   canConsumeForm,
@@ -4989,6 +5799,15 @@ export {
   instanceOfUsageBatch,
   instanceOfUsageEvent,
   instanceOfUser,
+  instanceOfVideoAdmission,
+  instanceOfVideoEnd,
+  instanceOfVideoIceServer,
+  instanceOfVideoRequest,
+  instanceOfVideoSession,
+  instanceOfVideoSignal,
+  instanceOfVideoSignalCreate,
+  instanceOfVideoSignalPage,
+  instanceOfVideoSignalReceipt,
   mapValues,
   parseContentDispositionFilename,
   parseDate,

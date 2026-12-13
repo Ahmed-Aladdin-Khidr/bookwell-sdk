@@ -20,6 +20,7 @@ import 'package:bookwell_sdk/src/api/queue_api.dart';
 import 'package:bookwell_sdk/src/api/reception_api.dart';
 import 'package:bookwell_sdk/src/api/staff_api.dart';
 import 'package:bookwell_sdk/src/api/system_api.dart';
+import 'package:bookwell_sdk/src/api/video_api.dart';
 
 class BookwellSdk {
   static const String basePath = r'https://api.booking.aladdinpop.com/v1';
@@ -188,5 +189,11 @@ class BookwellSdk {
   /// by doing that all interceptors will not be executed
   SystemApi getSystemApi() {
     return SystemApi(dio);
+  }
+
+  /// Get VideoApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  VideoApi getVideoApi() {
+    return VideoApi(dio);
   }
 }
