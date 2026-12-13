@@ -18,6 +18,7 @@ Name | Type
 `mode` | string
 `action` | string
 `step` | number
+`campaign` | string
 
 ## Example
 
@@ -38,6 +39,7 @@ const example = {
   "mode": null,
   "action": null,
   "step": null,
+  "campaign": null,
 } satisfies UsageEvent
 
 console.log(example)

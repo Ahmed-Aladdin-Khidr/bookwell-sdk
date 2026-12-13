@@ -209,6 +209,17 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 12
+          },
+          "campaign": {
+            "type": "string",
+            "description": "Optional reviewed campaign category, captured only when analytics is permitted. Never accept arbitrary UTM strings, URLs, referrers, click IDs or identity values. Absence means unattributed, not a guessed direct visit.",
+            "enum": [
+              "mvp_launch",
+              "scheduled_video",
+              "notifications",
+              "calendly",
+              "on_demand"
+            ]
           }
         }
       }

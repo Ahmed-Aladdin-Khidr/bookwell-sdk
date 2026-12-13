@@ -31,6 +31,8 @@ abstract class _$UsageEventCWProxy {
 
   UsageEvent step(int? step);
 
+  UsageEvent campaign(UsageEventCampaignEnum? campaign);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UsageEvent(...).copyWith.fieldName(value)`.
@@ -52,6 +54,7 @@ abstract class _$UsageEventCWProxy {
     UsageEventModeEnum mode,
     UsageEventActionEnum? action,
     int? step,
+    UsageEventCampaignEnum? campaign,
   });
 }
 
@@ -100,6 +103,10 @@ class _$UsageEventCWProxyImpl implements _$UsageEventCWProxy {
   @override
   UsageEvent step(int? step) => call(step: step);
 
+  @override
+  UsageEvent campaign(UsageEventCampaignEnum? campaign) =>
+      call(campaign: campaign);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UsageEvent(...).copyWith.fieldName(value)`.
@@ -122,6 +129,7 @@ class _$UsageEventCWProxyImpl implements _$UsageEventCWProxy {
     Object? mode = const $CopyWithPlaceholder(),
     Object? action = const $CopyWithPlaceholder(),
     Object? step = const $CopyWithPlaceholder(),
+    Object? campaign = const $CopyWithPlaceholder(),
   }) {
     return UsageEvent(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -172,6 +180,10 @@ class _$UsageEventCWProxyImpl implements _$UsageEventCWProxy {
           ? _value.step
           // ignore: cast_nullable_to_non_nullable
           : step as int?,
+      campaign: campaign == const $CopyWithPlaceholder()
+          ? _value.campaign
+          // ignore: cast_nullable_to_non_nullable
+          : campaign as UsageEventCampaignEnum?,
     );
   }
 }
@@ -241,6 +253,10 @@ UsageEvent _$UsageEventFromJson(Map<String, dynamic> json) =>
           (v) => $enumDecodeNullable(_$UsageEventActionEnumEnumMap, v),
         ),
         step: $checkedConvert('step', (v) => (v as num?)?.toInt()),
+        campaign: $checkedConvert(
+          'campaign',
+          (v) => $enumDecodeNullable(_$UsageEventCampaignEnumEnumMap, v),
+        ),
       );
       return val;
     });
@@ -259,6 +275,7 @@ Map<String, dynamic> _$UsageEventToJson(UsageEvent instance) =>
       'mode': _$UsageEventModeEnumEnumMap[instance.mode]!,
       'action': ?_$UsageEventActionEnumEnumMap[instance.action],
       'step': ?instance.step,
+      'campaign': ?_$UsageEventCampaignEnumEnumMap[instance.campaign],
     };
 
 const _$UsageEventEventEnumEnumMap = {
@@ -409,4 +426,12 @@ const _$UsageEventActionEnumEnumMap = {
   UsageEventActionEnum.enablePush: 'enable_push',
   UsageEventActionEnum.disablePush: 'disable_push',
   UsageEventActionEnum.testPush: 'test_push',
+};
+
+const _$UsageEventCampaignEnumEnumMap = {
+  UsageEventCampaignEnum.mvpLaunch: 'mvp_launch',
+  UsageEventCampaignEnum.scheduledVideo: 'scheduled_video',
+  UsageEventCampaignEnum.notifications: 'notifications',
+  UsageEventCampaignEnum.calendly: 'calendly',
+  UsageEventCampaignEnum.onDemand: 'on_demand',
 };

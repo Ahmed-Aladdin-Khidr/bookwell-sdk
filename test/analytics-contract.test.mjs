@@ -38,3 +38,13 @@ test('media control interactions remain fixed categories without room or device 
   for(const extra of [{sessionId:event.id},{appointmentId:event.id},{epoch:event.id},{payload:'private SDP'},{candidate:'private ICE'},{deviceId:'private-device'},{label:'device name'}]) assert.equal(validate({events:[{...entry,...extra}]}),false);
  }
 });
+
+
+test('campaign attribution accepts reviewed categories only and keeps unattributed events valid',()=>{
+ for(const platform of ['web','android','ios']){
+  for(const campaign of ['mvp_launch','scheduled_video','notifications','calendly','on_demand'])assert.equal(validate({events:[{...event,platform,campaign}]}),true);
+  for(const campaign of ['',null,'arbitrary','https://example.invalid/?email=private','person@example.invalid',event.session])assert.equal(validate({events:[{...event,platform,campaign}]}),false);
+  for(const extra of [{utm_source:'arbitrary'},{utm_campaign:'mvp_launch'},{clickId:event.id},{referrer:'https://private.invalid'},{campaignAccountId:1}])assert.equal(validate({events:[{...event,platform,...extra}]}),false);
+  assert.equal(validate({events:[{...event,platform}]}),true);
+ }
+});

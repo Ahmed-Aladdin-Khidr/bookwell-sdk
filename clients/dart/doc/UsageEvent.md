@@ -20,5 +20,6 @@ Name | Type | Description | Notes
 **mode** | **String** |  |
 **action** | **String** |  | [optional]
 **step** | **int** |  | [optional]
+**campaign** | **String** | Optional reviewed campaign category, captured only when analytics is permitted. Never accept arbitrary UTM strings, URLs, referrers, click IDs or identity values. Absence means unattributed, not a guessed direct visit. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
