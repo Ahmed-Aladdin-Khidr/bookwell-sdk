@@ -170,4 +170,6 @@ const _$InboxNotificationKindEnumEnumMap = {
   InboxNotificationKindEnum.consultationStarted: 'consultation_started',
   InboxNotificationKindEnum.consultationCompleted: 'consultation_completed',
   InboxNotificationKindEnum.appointmentCancelled: 'appointment_cancelled',
+  InboxNotificationKindEnum.videoRequested: 'video_requested',
+  InboxNotificationKindEnum.videoAdmitted: 'video_admitted',
 };

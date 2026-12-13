@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.12.1
+  version: 0.13.0
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
     Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
@@ -1186,12 +1186,17 @@ components:
         name: {type: string, minLength: 2, maxLength: 100}
         nameAr: {type: string, maxLength: 100}
     InboxNotification:
+      description: >-
+        Recipient-private current-care update. Video requests notify only the currently assigned clinician;
+        video admission notifies only the patient. Delivery and navigation must reauthorize current access.
+        Each accepted video session may create its own request/admission event; retries never duplicate it.
+        Notifications do not grant media consent, start devices or expose signaling, join links or recordings.
       type: object
       additionalProperties: false
       required: [id, kind, occurredAt, readAt, clinic, appointmentId]
       properties:
         id: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
-        kind: {type: string, enum: [appointment_booked, arrival_requested, patient_checked_in, consultation_started, consultation_completed, appointment_cancelled]}
+        kind: {type: string, enum: [appointment_booked, arrival_requested, patient_checked_in, consultation_started, consultation_completed, appointment_cancelled, video_requested, video_admitted]}
         occurredAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
         readAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991}
         clinic: {$ref: '#/components/schemas/NotificationClinic'}

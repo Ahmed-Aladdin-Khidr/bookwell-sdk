@@ -156,7 +156,11 @@ consultationStarted(r'consultation_started'),
 @JsonValue(r'consultation_completed')
 consultationCompleted(r'consultation_completed'),
 @JsonValue(r'appointment_cancelled')
-appointmentCancelled(r'appointment_cancelled');
+appointmentCancelled(r'appointment_cancelled'),
+@JsonValue(r'video_requested')
+videoRequested(r'video_requested'),
+@JsonValue(r'video_admitted')
+videoAdmitted(r'video_admitted');
 
 const InboxNotificationKindEnum(this.value);
 
