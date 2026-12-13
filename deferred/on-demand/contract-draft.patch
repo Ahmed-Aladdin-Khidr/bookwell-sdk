@@ -1,0 +1,184 @@
+diff --git a/package.json b/package.json
+index 29d97b6..837c548 100644
+--- a/package.json
++++ b/package.json
+@@ -244,6 +244,61 @@
+       "types": "./validators/calendly-connection.d.mts",
+       "default": "./validators/calendly-connection.mjs"
+     },
+-    "./schemas/calendly-connection.json": "./schemas/calendly-connection.json"
++    "./schemas/calendly-connection.json": "./schemas/calendly-connection.json",
++    "./validators/public-on-demand-clinician": {
++      "types": "./validators/public-on-demand-clinician.d.mts",
++      "default": "./validators/public-on-demand-clinician.mjs"
++    },
++    "./schemas/public-on-demand-clinician.json": "./schemas/public-on-demand-clinician.json",
++    "./validators/public-on-demand-page": {
++      "types": "./validators/public-on-demand-page.d.mts",
++      "default": "./validators/public-on-demand-page.mjs"
++    },
++    "./schemas/public-on-demand-page.json": "./schemas/public-on-demand-page.json",
++    "./validators/on-demand-availability": {
++      "types": "./validators/on-demand-availability.d.mts",
++      "default": "./validators/on-demand-availability.mjs"
++    },
++    "./schemas/on-demand-availability.json": "./schemas/on-demand-availability.json",
++    "./validators/on-demand-availability-update": {
++      "types": "./validators/on-demand-availability-update.d.mts",
++      "default": "./validators/on-demand-availability-update.mjs"
++    },
++    "./schemas/on-demand-availability-update.json": "./schemas/on-demand-availability-update.json",
++    "./validators/on-demand-create": {
++      "types": "./validators/on-demand-create.d.mts",
++      "default": "./validators/on-demand-create.mjs"
++    },
++    "./schemas/on-demand-create.json": "./schemas/on-demand-create.json",
++    "./validators/on-demand-cancel": {
++      "types": "./validators/on-demand-cancel.d.mts",
++      "default": "./validators/on-demand-cancel.mjs"
++    },
++    "./schemas/on-demand-cancel.json": "./schemas/on-demand-cancel.json",
++    "./validators/on-demand-decision": {
++      "types": "./validators/on-demand-decision.d.mts",
++      "default": "./validators/on-demand-decision.mjs"
++    },
++    "./schemas/on-demand-decision.json": "./schemas/on-demand-decision.json",
++    "./validators/on-demand-request": {
++      "types": "./validators/on-demand-request.d.mts",
++      "default": "./validators/on-demand-request.mjs"
++    },
++    "./schemas/on-demand-request.json": "./schemas/on-demand-request.json",
++    "./validators/staff-on-demand-request": {
++      "types": "./validators/staff-on-demand-request.d.mts",
++      "default": "./validators/staff-on-demand-request.mjs"
++    },
++    "./schemas/staff-on-demand-request.json": "./schemas/staff-on-demand-request.json",
++    "./validators/on-demand-request-page": {
++      "types": "./validators/on-demand-request-page.d.mts",
++      "default": "./validators/on-demand-request-page.mjs"
++    },
++    "./schemas/on-demand-request-page.json": "./schemas/on-demand-request-page.json",
++    "./validators/staff-on-demand-page": {
++      "types": "./validators/staff-on-demand-page.d.mts",
++      "default": "./validators/staff-on-demand-page.mjs"
++    },
++    "./schemas/staff-on-demand-page.json": "./schemas/staff-on-demand-page.json"
+   }
+ }
+diff --git a/spec/openapi.yaml b/spec/openapi.yaml
+index fcf79fe..ef8f6ff 100644
+--- a/spec/openapi.yaml
++++ b/spec/openapi.yaml
+@@ -1,7 +1,7 @@
+ openapi: 3.0.3
+ info:
+   title: Bookwell clinic API
+-  version: 0.14.0
++  version: 0.15.0
+   description: >-
+     Account, clinic workspace, availability and patient booking contract for the independent backend.
+     Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
+@@ -28,7 +28,33 @@ tags:
+   - name: Notifications
+   - name: Analytics
+   - name: Calendly
++  - name: OnDemand
+ paths:
++  /directory/{slug}/on-demand:
++    parameters: [{"$ref": "#/components/parameters/ClinicSlug"}]
++    get: {"tags": ["OnDemand"], "operationId": "listPublicOnDemandAvailability", "summary": "listPublicOnDemandAvailability", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/PublicOnDemandPage"}}}}}, "security": []}
++  /clinics/{clinicId}/on-demand/availability:
++    parameters: [{"$ref": "#/components/parameters/ClinicId"}]
++    get: {"tags": ["OnDemand"], "operationId": "getMyOnDemandAvailability", "summary": "getMyOnDemandAvailability", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandAvailability"}}}}}}
++    post: {"tags": ["OnDemand"], "operationId": "updateMyOnDemandAvailability", "summary": "updateMyOnDemandAvailability", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandAvailability"}}}}}, "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandAvailabilityUpdate"}}}}}
++  /me/on-demand:
++    get: {"tags": ["OnDemand"], "operationId": "listMyOnDemandRequests", "summary": "listMyOnDemandRequests", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandRequestPage"}}}}}, "parameters": [{"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 25, "default": 25}}, {"name": "after", "in": "query", "schema": {"type": "string", "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}}]}
++    post: {"tags": ["OnDemand"], "operationId": "createOnDemandRequest", "summary": "createOnDemandRequest", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandRequest"}}}}}, "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandCreate"}}}}}
++  /me/on-demand/{onDemandId}:
++    parameters: [{"$ref": "#/components/parameters/OnDemandId"}]
++    get: {"tags": ["OnDemand"], "operationId": "getMyOnDemandRequest", "summary": "getMyOnDemandRequest", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandRequest"}}}}}}
++  /me/on-demand/{onDemandId}/cancel:
++    parameters: [{"$ref": "#/components/parameters/OnDemandId"}]
++    post: {"tags": ["OnDemand"], "operationId": "cancelMyOnDemandRequest", "summary": "cancelMyOnDemandRequest", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandRequest"}}}}}, "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandCancel"}}}}}
++  /clinics/{clinicId}/on-demand:
++    parameters: [{"$ref": "#/components/parameters/ClinicId"}]
++    get: {"tags": ["OnDemand"], "operationId": "listClinicOnDemandRequests", "summary": "listClinicOnDemandRequests", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/StaffOnDemandPage"}}}}}, "parameters": [{"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 25, "default": 25}}, {"name": "after", "in": "query", "schema": {"type": "string", "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}}]}
++  /clinics/{clinicId}/on-demand/{onDemandId}:
++    parameters: [{"$ref": "#/components/parameters/ClinicId"}, {"$ref": "#/components/parameters/OnDemandId"}]
++    get: {"tags": ["OnDemand"], "operationId": "getClinicOnDemandRequest", "summary": "getClinicOnDemandRequest", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/StaffOnDemandRequest"}}}}}}
++  /clinics/{clinicId}/on-demand/{onDemandId}/decision:
++    parameters: [{"$ref": "#/components/parameters/ClinicId"}, {"$ref": "#/components/parameters/OnDemandId"}]
++    post: {"tags": ["OnDemand"], "operationId": "decideOnDemandRequest", "summary": "decideOnDemandRequest", "responses": {"200": {"description": "Current authorized projection. No video credentials are included.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/StaffOnDemandRequest"}}}}}, "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/OnDemandDecision"}}}}}
+   /clinics/{clinicId}/integrations/calendly:
+     parameters:
+       - {$ref: '#/components/parameters/ClinicId'}
+@@ -1126,6 +1152,7 @@ paths:
+         default: {$ref: '#/components/responses/ApiError'}
+ components:
+   parameters:
++    OnDemandId: {"name": "onDemandId", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}}
+     PlatformAfter:
+       name: after
+       in: query
+@@ -1176,6 +1203,17 @@ components:
+         application/json:
+           schema: {$ref: '#/components/schemas/ApiError'}
+   schemas:
++    PublicOnDemandClinician: {"type": "object", "additionalProperties": false, "required": ["id", "publicName", "publicNameAr"], "properties": {"id": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}, "publicName": {"type": "string", "minLength": 2, "maxLength": 100}, "publicNameAr": {"type": "string", "maxLength": 100}}}
++    PublicOnDemandPage: {"type": "object", "additionalProperties": false, "required": ["clinicians", "generatedAt", "refreshAfterSeconds"], "properties": {"clinicians": {"type": "array", "maxItems": 25, "items": {"$ref": "#/components/schemas/PublicOnDemandClinician"}}, "generatedAt": {"type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991}, "refreshAfterSeconds": {"type": "integer", "enum": [15]}}}
++    OnDemandAvailability: {"type": "object", "additionalProperties": false, "required": ["id", "version", "accepting", "expiresAt", "publicName", "publicNameAr"], "properties": {"id": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", "nullable": true}, "version": {"type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991}, "accepting": {"type": "boolean"}, "expiresAt": {"type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991, "nullable": true}, "publicName": {"type": "string", "maxLength": 100}, "publicNameAr": {"type": "string", "maxLength": 100}}}
++    OnDemandAvailabilityUpdate: {"type": "object", "additionalProperties": false, "required": ["requestId", "expectedVersion", "confirmAvailability", "accepting", "publicName", "publicNameAr"], "properties": {"requestId": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}, "expectedVersion": {"type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991}, "confirmAvailability": {"type": "boolean", "enum": [true]}, "accepting": {"type": "boolean"}, "publicName": {"type": "string", "minLength": 2, "maxLength": 100}, "publicNameAr": {"type": "string", "maxLength": 100}}}
++    OnDemandCreate: {"type": "object", "additionalProperties": false, "required": ["requestId", "clinicSlug", "availabilityId", "confirmRequest", "consentToShareContact"], "properties": {"requestId": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}, "clinicSlug": {"type": "string", "minLength": 3, "maxLength": 80, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}, "availabilityId": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}, "confirmRequest": {"type": "boolean", "enum": [true]}, "consentToShareContact": {"type": "boolean", "enum": [true]}}}
++    OnDemandCancel: {"type": "object", "additionalProperties": false, "required": ["requestId", "expectedVersion", "confirmCancel"], "properties": {"requestId": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}, "expectedVersion": {"type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991}, "confirmCancel": {"type": "boolean", "enum": [true]}}}
++    OnDemandDecision: {"type": "object", "additionalProperties": false, "required": ["requestId", "expectedVersion", "confirmDecision", "decision"], "properties": {"requestId": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}, "expectedVersion": {"type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991}, "confirmDecision": {"type": "boolean", "enum": [true]}, "decision": {"type": "string", "enum": ["accept", "decline"]}}}
++    OnDemandRequest: {"type": "object", "additionalProperties": false, "required": ["id", "version", "status", "clinic", "clinician", "createdAt", "expiresAt", "appointmentId", "generatedAt", "refreshAfterSeconds"], "properties": {"id": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}, "version": {"type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991}, "status": {"type": "string", "enum": ["pending", "accepted", "declined", "cancelled", "expired", "unavailable", "completed"]}, "clinic": {"type": "object", "additionalProperties": false, "required": ["clinicId", "slug", "name", "nameAr"], "properties": {"clinicId": {"type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991}, "slug": {"type": "string", "maxLength": 80}, "name": {"type": "string", "maxLength": 100}, "nameAr": {"type": "string", "maxLength": 100}}}, "clinician": {"type": "object", "additionalProperties": false, "required": ["publicName", "publicNameAr"], "properties": {"publicName": {"type": "string", "minLength": 2, "maxLength": 100}, "publicNameAr": {"type": "string", "maxLength": 100}}}, "createdAt": {"type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991}, "expiresAt": {"type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991}, "appointmentId": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", "nullable": true}, "generatedAt": {"type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991}, "refreshAfterSeconds": {"type": "integer", "enum": [5]}}}
++    StaffOnDemandRequest: {"type": "object", "additionalProperties": false, "required": ["request", "patient"], "properties": {"request": {"$ref": "#/components/schemas/OnDemandRequest"}, "patient": {"type": "object", "additionalProperties": false, "required": ["name", "email", "phone"], "properties": {"name": {"type": "string", "maxLength": 100}, "email": {"type": "string", "maxLength": 254}, "phone": {"type": "string", "maxLength": 30}}}}}
++    OnDemandRequestPage: {"type": "object", "additionalProperties": false, "required": ["requests", "nextAfter"], "properties": {"requests": {"type": "array", "maxItems": 25, "items": {"$ref": "#/components/schemas/OnDemandRequest"}}, "nextAfter": {"type": "string", "nullable": true, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}}}
++    StaffOnDemandPage: {"type": "object", "additionalProperties": false, "required": ["requests", "nextAfter"], "properties": {"requests": {"type": "array", "maxItems": 25, "items": {"$ref": "#/components/schemas/StaffOnDemandRequest"}}, "nextAfter": {"type": "string", "nullable": true, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}}}
+     CalendlyConnectStart:
+       type: object
+       additionalProperties: false
+@@ -1768,7 +1806,7 @@ components:
+           enum: [screen_view, action_attempt, action_success, action_failure, flow_abandon, load_complete, app_error, download, install, video_connection, tutorial_start, tutorial_step, tutorial_skip, tutorial_complete]
+         screen:
+           type: string
+-          enum: [marketing, signin, signup, verification, recovery, profile, clinic_setup, staff_invite, clinic, booking, queue, appointment, video, downloads, clinic_directory, clinic_publication, staff_team, staff_join, app, clinic_availability, platform_admin, notifications, clinician_integrations]
++          enum: [marketing, signin, signup, verification, recovery, profile, clinic_setup, staff_invite, clinic, booking, queue, appointment, video, downloads, clinic_directory, clinic_publication, staff_team, staff_join, app, clinic_availability, platform_admin, notifications, clinician_integrations, on_demand]
+         outcome:
+           type: string
+           enum: [none, success, cancelled, network, timeout, validation, permission, unavailable, conflict, verification_required, unknown]
+@@ -1779,7 +1817,7 @@ components:
+         mode: {type: string, enum: [browser, pwa, native]}
+         action:
+           type: string
+-          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, mute_microphone, unmute_microphone, pause_camera, resume_camera, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit, view_queue, refresh_queue, view_notifications, refresh_notifications, read_notification, open_notification, view_calendly, connect_calendly, complete_calendly, disconnect_calendly]
++          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, mute_microphone, unmute_microphone, pause_camera, resume_camera, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit, view_queue, refresh_queue, view_notifications, refresh_notifications, read_notification, open_notification, view_calendly, connect_calendly, complete_calendly, disconnect_calendly, view_on_demand, set_on_demand_availability, request_on_demand, accept_on_demand, decline_on_demand, cancel_on_demand]
+         step: {type: integer, minimum: 1, maximum: 12}
+     UsageBatch:
+       type: object
+diff --git a/tools/generate-validators.mjs b/tools/generate-validators.mjs
+index c57d441..5a7d9bb 100644
+--- a/tools/generate-validators.mjs
++++ b/tools/generate-validators.mjs
+@@ -5,7 +5,7 @@ import Ajv from 'ajv';
+ import standaloneCode from 'ajv/dist/standalone/index.js';
+ const contract=await SwaggerParser.dereference('spec/openapi.yaml');
+ fs.mkdirSync('schemas',{recursive:true});fs.mkdirSync('validators',{recursive:true});
+-for(const [name,type] of [["calendly-connect-start","CalendlyConnectStart"],["calendly-connect-complete","CalendlyConnectComplete"],["calendly-disconnect","CalendlyDisconnect"],["calendly-authorization","CalendlyAuthorization"],["calendly-connection","CalendlyConnection"],["video-request", "VideoRequest"],["video-admission", "VideoAdmission"],["video-end", "VideoEnd"],["video-session", "VideoSession"],["video-signal-create", "VideoSignalCreate"],["video-signal-receipt", "VideoSignalReceipt"],["video-signal-page", "VideoSignalPage"],['notification-read','NotificationRead'],['inbox-notification','InboxNotification'],['notification-page','NotificationPage'],['staff-clinic-queue','StaffClinicQueue'],['clinic-queue','ClinicQueue'],['my-appointment-queue','MyAppointmentQueue'],['consultation-start','ConsultationStart'],['consultation-complete','ConsultationComplete'],['platform-access','PlatformAccess'],['platform-overview','PlatformOverview'],['platform-clinic','PlatformClinic'],['platform-clinic-page','PlatformClinicPage'],['platform-moderation-update','PlatformModerationUpdate'],['platform-audit-page','PlatformAuditPage'],['usage-batch','UsageBatch'],['profile-update','ProfileUpdate'],['clinic-create','ClinicCreate'],['invitation-create','InvitationCreate'],['invitation-accept','InvitationAccept'],['directory-update','DirectoryUpdate'],['directory-page','DirectoryPage'],['public-clinic','PublicClinic'],['slot-create','SlotCreate'],['public-slot-page','PublicSlotPage'],['managed-slot-page','ManagedSlotPage'],['managed-slot','ManagedSlot'],['appointment-create','AppointmentCreate'],['patient-appointment','PatientAppointment'],['patient-appointment-page','PatientAppointmentPage'],['arrival-request','ArrivalRequest'],['check-in-confirmation','CheckInConfirmation'],['staff-appointment','StaffAppointment'],['staff-appointment-page','StaffAppointmentPage']]){
++for(const [name,type] of [["public-on-demand-clinician", "PublicOnDemandClinician"],["public-on-demand-page", "PublicOnDemandPage"],["on-demand-availability", "OnDemandAvailability"],["on-demand-availability-update", "OnDemandAvailabilityUpdate"],["on-demand-create", "OnDemandCreate"],["on-demand-cancel", "OnDemandCancel"],["on-demand-decision", "OnDemandDecision"],["on-demand-request", "OnDemandRequest"],["staff-on-demand-request", "StaffOnDemandRequest"],["on-demand-request-page", "OnDemandRequestPage"],["staff-on-demand-page", "StaffOnDemandPage"],["calendly-connect-start","CalendlyConnectStart"],["calendly-connect-complete","CalendlyConnectComplete"],["calendly-disconnect","CalendlyDisconnect"],["calendly-authorization","CalendlyAuthorization"],["calendly-connection","CalendlyConnection"],["video-request", "VideoRequest"],["video-admission", "VideoAdmission"],["video-end", "VideoEnd"],["video-session", "VideoSession"],["video-signal-create", "VideoSignalCreate"],["video-signal-receipt", "VideoSignalReceipt"],["video-signal-page", "VideoSignalPage"],['notification-read','NotificationRead'],['inbox-notification','InboxNotification'],['notification-page','NotificationPage'],['staff-clinic-queue','StaffClinicQueue'],['clinic-queue','ClinicQueue'],['my-appointment-queue','MyAppointmentQueue'],['consultation-start','ConsultationStart'],['consultation-complete','ConsultationComplete'],['platform-access','PlatformAccess'],['platform-overview','PlatformOverview'],['platform-clinic','PlatformClinic'],['platform-clinic-page','PlatformClinicPage'],['platform-moderation-update','PlatformModerationUpdate'],['platform-audit-page','PlatformAuditPage'],['usage-batch','UsageBatch'],['profile-update','ProfileUpdate'],['clinic-create','ClinicCreate'],['invitation-create','InvitationCreate'],['invitation-accept','InvitationAccept'],['directory-update','DirectoryUpdate'],['directory-page','DirectoryPage'],['public-clinic','PublicClinic'],['slot-create','SlotCreate'],['public-slot-page','PublicSlotPage'],['managed-slot-page','ManagedSlotPage'],['managed-slot','ManagedSlot'],['appointment-create','AppointmentCreate'],['patient-appointment','PatientAppointment'],['patient-appointment-page','PatientAppointmentPage'],['arrival-request','ArrivalRequest'],['check-in-confirmation','CheckInConfirmation'],['staff-appointment','StaffAppointment'],['staff-appointment-page','StaffAppointmentPage']]){
+  const schema=JSON.parse(JSON.stringify(contract.components.schemas[type]));
+  const ajv=new Ajv({code:{source:true,esm:true},strict:true,allErrors:false});
+  // OpenAPI's example is a non-validating documentation annotation.
+diff --git a/tools/validate.mjs b/tools/validate.mjs
+index b276c12..a09e565 100644
+--- a/tools/validate.mjs
++++ b/tools/validate.mjs
+@@ -5,7 +5,7 @@ for(const [path,item] of Object.entries(contract.paths))for(const [method,operat
+  if(!['get','post','patch','delete','put'].includes(method))continue;
+  if(!operation.operationId||names.has(operation.operationId))throw Error('Missing/duplicate operation identity');
+  names.add(operation.operationId);
+- const anonymous=(path==='/health'&&method==='get')||(path==='/events'&&method==='post')||(['/directory','/directory/{slug}','/directory/{slug}/availability','/directory/{slug}/availability/{slotId}','/directory/{slug}/queue'].includes(path)&&method==='get');
++ const anonymous=(path==='/health'&&method==='get')||(path==='/events'&&method==='post')||(['/directory','/directory/{slug}','/directory/{slug}/availability','/directory/{slug}/availability/{slotId}','/directory/{slug}/queue','/directory/{slug}/on-demand'].includes(path)&&method==='get');
+  if(path==='/integrations/calendly/callback'&&method==='get'){if(JSON.stringify(operation.security)!==JSON.stringify([{CalendlyBrowserBinding:[]}]))throw Error('Callback browser binding required');}
+  else if(anonymous){if(!Array.isArray(operation.security)||operation.security.length!==0)throw Error('Public operation must declare anonymous access');}
+  else if(!(operation.security||contract.security)?.some(entry=>'FirebaseBearer' in entry))throw Error('Account operation missing authentication');

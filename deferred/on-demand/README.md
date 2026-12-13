@@ -1,0 +1,9 @@
+# Deferred on-demand consultations — not part of the MVP
+
+This branch preserves an unfinished contract draft, not a released feature. Existing scheduled WebRTC signaling, media controls and admission are reusable. The missing business workflow is clinician availability, patient request with sharing consent, assignment, accept/decline/cancel/timeout and creation of the appointment that enters the existing video engine.
+
+`contract-draft.patch` preserves the initial 0.15 contract work verbatim. It has NOT passed contract validation or client generation. In particular its ClinicSlug reference still needs reconciling with the existing literal directory-slug parameter. Generated clients/validators are not present for the draft; do not pin clients to it, publish it as an SDK release or enable its routes. The active SDK files remain at the known baseline.
+
+Resume in a separate feature PR. Design must cover short-lived clinician availability, no double acceptance or patient/clinician overlapping calls, live role/identity checks, explicit sharing of contact details, patient cancellation, clinician rejection, request expiry and unavailable clinicians. Notifications require current-recipient authorization. Acceptance should enter the existing appointment/video flow without introducing another media engine. Public availability must never expose patient identities or private contact fields. Keep telemetry categorical and campaign attribution bounded.
+
+Before release: finalize contract, regenerate TypeScript/Dart deterministically, implement atomic SQL lifecycle and role/tenant/race tests, build web/native screens, verify actual notification delivery and scheduled-engine reuse, and collect mobile EN/AR and emulator evidence. Then a separate release and feature-specific UTM campaign/post.
