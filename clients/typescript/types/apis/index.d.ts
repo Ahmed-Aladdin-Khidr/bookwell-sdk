@@ -8,6 +8,7 @@ export * from './ConsultationsApi';
 export * from './DirectoryApi';
 export * from './NotificationsApi';
 export * from './PlatformApi';
+export * from './PushApi';
 export * from './QueueApi';
 export * from './ReceptionApi';
 export * from './StaffApi';

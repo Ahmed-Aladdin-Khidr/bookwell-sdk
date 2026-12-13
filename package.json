@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -244,6 +244,41 @@
       "types": "./validators/calendly-connection.d.mts",
       "default": "./validators/calendly-connection.mjs"
     },
-    "./schemas/calendly-connection.json": "./schemas/calendly-connection.json"
+    "./schemas/calendly-connection.json": "./schemas/calendly-connection.json",
+    "./validators/push-configuration": {
+      "types": "./validators/push-configuration.d.mts",
+      "default": "./validators/push-configuration.mjs"
+    },
+    "./schemas/push-configuration.json": "./schemas/push-configuration.json",
+    "./validators/web-push-registration": {
+      "types": "./validators/web-push-registration.d.mts",
+      "default": "./validators/web-push-registration.mjs"
+    },
+    "./schemas/web-push-registration.json": "./schemas/web-push-registration.json",
+    "./validators/android-push-registration": {
+      "types": "./validators/android-push-registration.d.mts",
+      "default": "./validators/android-push-registration.mjs"
+    },
+    "./schemas/android-push-registration.json": "./schemas/android-push-registration.json",
+    "./validators/push-disable": {
+      "types": "./validators/push-disable.d.mts",
+      "default": "./validators/push-disable.mjs"
+    },
+    "./schemas/push-disable.json": "./schemas/push-disable.json",
+    "./validators/push-installation": {
+      "types": "./validators/push-installation.d.mts",
+      "default": "./validators/push-installation.mjs"
+    },
+    "./schemas/push-installation.json": "./schemas/push-installation.json",
+    "./validators/push-test": {
+      "types": "./validators/push-test.d.mts",
+      "default": "./validators/push-test.mjs"
+    },
+    "./schemas/push-test.json": "./schemas/push-test.json",
+    "./validators/push-test-receipt": {
+      "types": "./validators/push-test-receipt.d.mts",
+      "default": "./validators/push-test-receipt.mjs"
+    },
+    "./schemas/push-test-receipt.json": "./schemas/push-test-receipt.json"
   }
 }

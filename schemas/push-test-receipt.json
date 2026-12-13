@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "queued"
+  ],
+  "properties": {
+    "queued": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    }
+  }
+}
