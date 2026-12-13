@@ -320,7 +320,9 @@ clinicAvailability(r'clinic_availability'),
 @JsonValue(r'platform_admin')
 platformAdmin(r'platform_admin'),
 @JsonValue(r'notifications')
-notifications(r'notifications');
+notifications(r'notifications'),
+@JsonValue(r'clinician_integrations')
+clinicianIntegrations(r'clinician_integrations');
 
 const UsageEventScreenEnum(this.value);
 
@@ -546,7 +548,15 @@ refreshNotifications(r'refresh_notifications'),
 @JsonValue(r'read_notification')
 readNotification(r'read_notification'),
 @JsonValue(r'open_notification')
-openNotification(r'open_notification');
+openNotification(r'open_notification'),
+@JsonValue(r'view_calendly')
+viewCalendly(r'view_calendly'),
+@JsonValue(r'connect_calendly')
+connectCalendly(r'connect_calendly'),
+@JsonValue(r'complete_calendly')
+completeCalendly(r'complete_calendly'),
+@JsonValue(r'disconnect_calendly')
+disconnectCalendly(r'disconnect_calendly');
 
 const UsageEventActionEnum(this.value);
 

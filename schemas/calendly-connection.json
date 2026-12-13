@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "version",
+    "providerName",
+    "providerEmail",
+    "connectedAt",
+    "authorizationExpiresAt",
+    "revocationPending"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_connected",
+        "authorizing",
+        "pending_confirmation",
+        "connected",
+        "reconnect_required"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "providerName": {
+      "type": "string",
+      "nullable": true,
+      "maxLength": 100
+    },
+    "providerEmail": {
+      "type": "string",
+      "nullable": true,
+      "maxLength": 254,
+      "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+    },
+    "connectedAt": {
+      "type": "integer",
+      "format": "int64",
+      "nullable": true,
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "authorizationExpiresAt": {
+      "type": "integer",
+      "format": "int64",
+      "nullable": true,
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "revocationPending": {
+      "type": "boolean"
+    }
+  }
+}

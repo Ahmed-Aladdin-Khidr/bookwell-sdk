@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -219,6 +219,31 @@
       "types": "./validators/video-signal-page.d.mts",
       "default": "./validators/video-signal-page.mjs"
     },
-    "./schemas/video-signal-page.json": "./schemas/video-signal-page.json"
+    "./schemas/video-signal-page.json": "./schemas/video-signal-page.json",
+    "./validators/calendly-connect-start": {
+      "types": "./validators/calendly-connect-start.d.mts",
+      "default": "./validators/calendly-connect-start.mjs"
+    },
+    "./schemas/calendly-connect-start.json": "./schemas/calendly-connect-start.json",
+    "./validators/calendly-connect-complete": {
+      "types": "./validators/calendly-connect-complete.d.mts",
+      "default": "./validators/calendly-connect-complete.mjs"
+    },
+    "./schemas/calendly-connect-complete.json": "./schemas/calendly-connect-complete.json",
+    "./validators/calendly-disconnect": {
+      "types": "./validators/calendly-disconnect.d.mts",
+      "default": "./validators/calendly-disconnect.mjs"
+    },
+    "./schemas/calendly-disconnect.json": "./schemas/calendly-disconnect.json",
+    "./validators/calendly-authorization": {
+      "types": "./validators/calendly-authorization.d.mts",
+      "default": "./validators/calendly-authorization.mjs"
+    },
+    "./schemas/calendly-authorization.json": "./schemas/calendly-authorization.json",
+    "./validators/calendly-connection": {
+      "types": "./validators/calendly-connection.d.mts",
+      "default": "./validators/calendly-connection.mjs"
+    },
+    "./schemas/calendly-connection.json": "./schemas/calendly-connection.json"
   }
 }

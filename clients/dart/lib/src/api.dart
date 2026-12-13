@@ -11,6 +11,7 @@ import 'package:bookwell_sdk/src/api/account_api.dart';
 import 'package:bookwell_sdk/src/api/analytics_api.dart';
 import 'package:bookwell_sdk/src/api/appointments_api.dart';
 import 'package:bookwell_sdk/src/api/availability_api.dart';
+import 'package:bookwell_sdk/src/api/calendly_api.dart';
 import 'package:bookwell_sdk/src/api/clinics_api.dart';
 import 'package:bookwell_sdk/src/api/consultations_api.dart';
 import 'package:bookwell_sdk/src/api/directory_api.dart';
@@ -135,6 +136,12 @@ class BookwellSdk {
   /// by doing that all interceptors will not be executed
   AvailabilityApi getAvailabilityApi() {
     return AvailabilityApi(dio);
+  }
+
+  /// Get CalendlyApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  CalendlyApi getCalendlyApi() {
+    return CalendlyApi(dio);
   }
 
   /// Get ClinicsApi instance, base route and serializer can be overridden by a given but be careful,

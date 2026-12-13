@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.13.0
+  version: 0.14.0
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
     Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
@@ -27,7 +27,98 @@ tags:
   - name: Video
   - name: Notifications
   - name: Analytics
+  - name: Calendly
 paths:
+  /clinics/{clinicId}/integrations/calendly:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+    get:
+      operationId: getCalendlyConnection
+      tags: [Calendly]
+      description: Current practitioner only; ownership or reception rights do not grant another clinician connection access. Provider tokens, state and codes never appear in this projection.
+      responses:
+        '200':
+          description: Private current clinician connection state.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CalendlyConnection'}
+        default: {$ref: '#/components/responses/ApiError'}
+    delete:
+      operationId: disconnectCalendly
+      tags: [Calendly]
+      description: Explicitly disable this clinician connection locally before provider revocation. A pending upstream revocation must never permit new sync work.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CalendlyDisconnect'}
+      responses:
+        '200':
+          description: Private current clinician connection state; revocationPending is honest about provider cleanup.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CalendlyConnection'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/integrations/calendly/authorize:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+    post:
+      operationId: beginCalendlyAuthorization
+      tags: [Calendly]
+      description: Fresh Firebase verification and current clinician membership required. This endpoint alone allows exact-origin credentialed CORS for its short-lived HttpOnly browser binding; general account routes remain bearer-only. No patient information is shared.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CalendlyConnectStart'}
+      responses:
+        '200':
+          description: Fixed-provider PKCE authorization URL and expiry; never log or track the URL/state.
+          headers:
+            Set-Cookie:
+              description: Host-only Secure HttpOnly SameSite=Lax browser binding, maximum ten minutes; no Firebase credential is stored in it.
+              schema: {type: string}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CalendlyAuthorization'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/integrations/calendly/complete:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+    post:
+      operationId: completeCalendlyAuthorization
+      tags: [Calendly]
+      description: After the browser callback, fresh bearer authentication and explicit confirmation complete the same clinician/clinic attempt exactly once. Provider exchange uses server-held encrypted code/verifier; none is accepted from client fields.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CalendlyConnectComplete'}
+      responses:
+        '200':
+          description: Private current clinician connection state.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CalendlyConnection'}
+        default: {$ref: '#/components/responses/ApiError'}
+  /integrations/calendly/callback:
+    get:
+      operationId: receiveCalendlyBrowserCallback
+      tags: [Calendly]
+      security:
+        - CalendlyBrowserBinding: []
+      description: Provider browser navigation only, never a client SDK login operation. State and HttpOnly browser binding must both match; stage the code encrypted and redirect to the fixed app without codes/state/identifiers. State alone never grants Firebase identity or a connected account. The freshly bearer-authenticated completion endpoint remains required.
+      parameters:
+        - {name: state, in: query, required: true, schema: {type: string, minLength: 43, maxLength: 43, pattern: '^[A-Za-z0-9_-]+$'}}
+        - {name: code, in: query, schema: {type: string, minLength: 16, maxLength: 1024, pattern: '^[A-Za-z0-9_-]+$'}}
+        - {name: error, in: query, schema: {type: string, maxLength: 80, pattern: '^[a-z_]+$'}}
+      responses:
+        '303':
+          description: Fixed branded app return only; private/no-store/no-referrer. No code exchange or connection is claimed by this redirect.
+          headers:
+            Location:
+              schema: {type: string, enum: ['https://app.booking.aladdinpop.com/app/']}
+        default: {$ref: '#/components/responses/ApiError'}
   /me/appointments/{appointmentId}/video:
     parameters:
       - {$ref: '#/components/parameters/AppointmentId'}
@@ -1068,6 +1159,11 @@ components:
       in: query
       schema: {type: integer, minimum: 1, maximum: 100, default: 25}
   securitySchemes:
+    CalendlyBrowserBinding:
+      type: apiKey
+      in: cookie
+      name: __Host-bookwell_calendly
+      description: Short-lived host-only OAuth browser binding, never a substitute for fresh bearer completion.
     FirebaseBearer:
       type: http
       scheme: bearer
@@ -1080,6 +1176,47 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/ApiError'}
   schemas:
+    CalendlyConnectStart:
+      type: object
+      additionalProperties: false
+      required: [confirmConnect, requestId]
+      properties:
+        confirmConnect: {type: boolean, enum: [true]}
+        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[A-Za-z0-9_-]+$'}
+    CalendlyConnectComplete:
+      type: object
+      additionalProperties: false
+      required: [confirmConnection, requestId]
+      properties:
+        confirmConnection: {type: boolean, enum: [true]}
+        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[A-Za-z0-9_-]+$'}
+    CalendlyDisconnect:
+      type: object
+      additionalProperties: false
+      required: [confirmDisconnect, expectedVersion, requestId]
+      properties:
+        confirmDisconnect: {type: boolean, enum: [true]}
+        expectedVersion: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[A-Za-z0-9_-]+$'}
+    CalendlyAuthorization:
+      type: object
+      additionalProperties: false
+      required: [authorizationUrl, expiresAt]
+      properties:
+        authorizationUrl: {type: string, maxLength: 2048, pattern: '^https://auth\.calendly\.com/oauth/authorize\?[^\s#]+$'}
+        expiresAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
+    CalendlyConnection:
+      type: object
+      additionalProperties: false
+      required: [status, version, providerName, providerEmail, connectedAt, authorizationExpiresAt, revocationPending]
+      properties:
+        status: {type: string, enum: [not_connected, authorizing, pending_confirmation, connected, reconnect_required]}
+        version: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
+        providerName: {type: string, nullable: true, maxLength: 100}
+        providerEmail: {type: string, nullable: true, maxLength: 254, pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'}
+        connectedAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991}
+        authorizationExpiresAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991}
+        revocationPending: {type: boolean}
     VideoRequest:
       type: object
       additionalProperties: false
@@ -1631,7 +1768,7 @@ components:
           enum: [screen_view, action_attempt, action_success, action_failure, flow_abandon, load_complete, app_error, download, install, video_connection, tutorial_start, tutorial_step, tutorial_skip, tutorial_complete]
         screen:
           type: string
-          enum: [marketing, signin, signup, verification, recovery, profile, clinic_setup, staff_invite, clinic, booking, queue, appointment, video, downloads, clinic_directory, clinic_publication, staff_team, staff_join, app, clinic_availability, platform_admin, notifications]
+          enum: [marketing, signin, signup, verification, recovery, profile, clinic_setup, staff_invite, clinic, booking, queue, appointment, video, downloads, clinic_directory, clinic_publication, staff_team, staff_join, app, clinic_availability, platform_admin, notifications, clinician_integrations]
         outcome:
           type: string
           enum: [none, success, cancelled, network, timeout, validation, permission, unavailable, conflict, verification_required, unknown]
@@ -1642,7 +1779,7 @@ components:
         mode: {type: string, enum: [browser, pwa, native]}
         action:
           type: string
-          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, mute_microphone, unmute_microphone, pause_camera, resume_camera, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit, view_queue, refresh_queue, view_notifications, refresh_notifications, read_notification, open_notification]
+          enum: [sign_in_google, sign_in_email, signup, reset_password, verify_email, save_profile, change_email, delete_account, create_clinic, edit_clinic, delete_clinic, invite_staff, accept_invite, join_clinic, select_clinic, book_appointment, request_arrival, confirm_arrival, start_consultation, complete_consultation, cancel_appointment, request_video, admit_video, join_video, leave_video, mute_microphone, unmute_microphone, pause_camera, resume_camera, switch_language, download_android, install_pwa, tutorial, browse_clinics, filter_clinics, view_clinic, load_more_clinics, publish_clinic, withdraw_clinic, save_private_profile, revoke_invite, remove_staff, review_invite, sign_out, check_verification, browse_slots, create_slot, cancel_slot, view_platform, browse_platform_clinics, moderate_clinic, view_platform_audit, view_queue, refresh_queue, view_notifications, refresh_notifications, read_notification, open_notification, view_calendly, connect_calendly, complete_calendly, disconnect_calendly]
         step: {type: integer, minimum: 1, maximum: 12}
     UsageBatch:
       type: object

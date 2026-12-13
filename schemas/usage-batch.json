@@ -77,7 +77,8 @@
               "app",
               "clinic_availability",
               "platform_admin",
-              "notifications"
+              "notifications",
+              "clinician_integrations"
             ]
           },
           "outcome": {
@@ -192,7 +193,11 @@
               "view_notifications",
               "refresh_notifications",
               "read_notification",
-              "open_notification"
+              "open_notification",
+              "view_calendly",
+              "connect_calendly",
+              "complete_calendly",
+              "disconnect_calendly"
             ]
           },
           "step": {
