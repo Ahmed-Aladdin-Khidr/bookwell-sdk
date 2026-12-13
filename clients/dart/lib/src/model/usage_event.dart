@@ -481,6 +481,14 @@ admitVideo(r'admit_video'),
 joinVideo(r'join_video'),
 @JsonValue(r'leave_video')
 leaveVideo(r'leave_video'),
+@JsonValue(r'mute_microphone')
+muteMicrophone(r'mute_microphone'),
+@JsonValue(r'unmute_microphone')
+unmuteMicrophone(r'unmute_microphone'),
+@JsonValue(r'pause_camera')
+pauseCamera(r'pause_camera'),
+@JsonValue(r'resume_camera')
+resumeCamera(r'resume_camera'),
 @JsonValue(r'switch_language')
 switchLanguage(r'switch_language'),
 @JsonValue(r'download_android')

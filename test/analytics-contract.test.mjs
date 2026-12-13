@@ -29,3 +29,12 @@ test('account exit and verification checks have fixed action identities without 
 });
 
 test('unexpected application errors remain category-only across all runtimes',()=>{for(const platform of ['web','android','ios']){const entry={...event,event:'app_error',screen:'app',action:undefined,step:undefined,platform,mode:platform==='web'?'browser':'native',outcome:'unknown'};assert.equal(validate({events:[entry]}),true);assert.equal(validate({events:[{...entry,message:'private exception'}]}),false);}});
+
+
+test('media control interactions remain fixed categories without room or device data',()=>{
+ for(const platform of ['web','android','ios'])for(const action of ['mute_microphone','unmute_microphone','pause_camera','resume_camera']){
+  const entry={...event,event:'action_success',screen:'video',step:undefined,action,platform,mode:platform==='web'?'browser':'native'};
+  assert.equal(validate({events:[entry]}),true,`${platform}/${action}`);
+  for(const extra of [{sessionId:event.id},{appointmentId:event.id},{epoch:event.id},{payload:'private SDP'},{candidate:'private ICE'},{deviceId:'private-device'},{label:'device name'}]) assert.equal(validate({events:[{...entry,...extra}]}),false);
+ }
+});
