@@ -434,7 +434,7 @@ _responseData = rawData == null ? null : deserialize<CalendlyConnection, Calendl
           {
             'type': 'apiKey',
             'name': 'CalendlyBrowserBinding',
-            'keyName': '__Secure-bookwell_calendly',
+            'keyName': '__Host-bookwell_calendly',
             'where': '',
           },
         ],

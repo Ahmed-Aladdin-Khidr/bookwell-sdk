@@ -28,6 +28,7 @@ test('provider callback requires browser binding while every clinic connection o
  const spec=await SwaggerParser.parse('spec/openapi.yaml');
  assert.deepEqual(spec.paths['/integrations/calendly/callback'].get.security,[{CalendlyBrowserBinding:[]}]);
  assert.equal(spec.components.securitySchemes.CalendlyBrowserBinding.in,'cookie');
+ assert.equal(spec.components.securitySchemes.CalendlyBrowserBinding.name,'__Host-bookwell_calendly');
  for(const [path,entry] of Object.entries(spec.paths))if(path.includes('/clinics/')&&path.includes('/integrations/calendly'))for(const method of ['get','post','delete'])if(entry[method])assert.deepEqual(entry[method].security||spec.security,[{FirebaseBearer:[]}]);
 });
 test('generated client keeps private commands in bodies and uses credentials only on the explicit integration call',async()=>{

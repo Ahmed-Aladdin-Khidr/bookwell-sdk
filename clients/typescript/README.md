@@ -188,7 +188,7 @@ Authentication schemes defined for the API:
 
 
 - **Type**: API key
-- **API key parameter name**: `__Secure-bookwell_calendly`
+- **API key parameter name**: `__Host-bookwell_calendly`
 - **Location**:
 <a id="FirebaseBearer"></a>
 #### FirebaseBearer
