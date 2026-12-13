@@ -43,6 +43,8 @@ class UsageEvent {
      this.action,
 
      this.step,
+
+     this.campaign,
   });
 
   @JsonKey(
@@ -194,6 +196,19 @@ class UsageEvent {
 
 
 
+      /// Optional reviewed campaign category, captured only when analytics is permitted. Never accept arbitrary UTM strings, URLs, referrers, click IDs or identity values. Absence means unattributed, not a guessed direct visit.
+  @JsonKey(
+
+    name: r'campaign',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final UsageEventCampaignEnum? campaign;
+
+
+
 
 
     @override
@@ -209,7 +224,8 @@ class UsageEvent {
       other.language == language &&
       other.mode == mode &&
       other.action == action &&
-      other.step == step;
+      other.step == step &&
+      other.campaign == campaign;
 
     @override
     int get hashCode =>
@@ -224,7 +240,8 @@ class UsageEvent {
         language.hashCode +
         mode.hashCode +
         action.hashCode +
-        step.hashCode;
+        step.hashCode +
+        campaign.hashCode;
 
   factory UsageEvent.fromJson(Map<String, dynamic> json) => _$UsageEventFromJson(json);
 
@@ -569,6 +586,28 @@ disablePush(r'disable_push'),
 testPush(r'test_push');
 
 const UsageEventActionEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
+
+/// Optional reviewed campaign category, captured only when analytics is permitted. Never accept arbitrary UTM strings, URLs, referrers, click IDs or identity values. Absence means unattributed, not a guessed direct visit.
+enum UsageEventCampaignEnum {
+@JsonValue(r'mvp_launch')
+mvpLaunch(r'mvp_launch'),
+@JsonValue(r'scheduled_video')
+scheduledVideo(r'scheduled_video'),
+@JsonValue(r'notifications')
+notifications(r'notifications'),
+@JsonValue(r'calendly')
+calendly(r'calendly'),
+@JsonValue(r'on_demand')
+onDemand(r'on_demand');
+
+const UsageEventCampaignEnum(this.value);
 
 final String value;
 

@@ -831,6 +831,13 @@ var UsageEventActionEnum = {
   DisablePush: "disable_push",
   TestPush: "test_push"
 };
+var UsageEventCampaignEnum = {
+  MvpLaunch: "mvp_launch",
+  ScheduledVideo: "scheduled_video",
+  Notifications: "notifications",
+  Calendly: "calendly",
+  OnDemand: "on_demand"
+};
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;
   if (!("session" in value) || value["session"] === void 0) return false;
@@ -863,7 +870,8 @@ function UsageEventFromJSONTyped(json, ignoreDiscriminator) {
     "language": json["language"],
     "mode": json["mode"],
     "action": json["action"] == null ? void 0 : json["action"],
-    "step": json["step"] == null ? void 0 : json["step"]
+    "step": json["step"] == null ? void 0 : json["step"],
+    "campaign": json["campaign"] == null ? void 0 : json["campaign"]
   };
 }
 function UsageEventToJSON(json) {
@@ -885,7 +893,8 @@ function UsageEventToJSONTyped(value, ignoreDiscriminator = false) {
     "language": value["language"],
     "mode": value["mode"],
     "action": value["action"],
-    "step": value["step"]
+    "step": value["step"],
+    "campaign": value["campaign"]
   };
 }
 
@@ -6721,6 +6730,7 @@ export {
   UsageBatchToJSON,
   UsageBatchToJSONTyped,
   UsageEventActionEnum,
+  UsageEventCampaignEnum,
   UsageEventDeviceEnum,
   UsageEventEventEnum,
   UsageEventFromJSON,
