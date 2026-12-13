@@ -71,3 +71,5 @@ Deploy compatible React/native consumers before the backend begins producing the
 ## Clinician-owned Calendly connection (0.14)
 
 The generated settings/begin/complete/disconnect contract separates Firebase identity from the provider browser callback and never exposes provider tokens or patient data. General account calls remain bearer-only; only explicit integration operations opt into the short-lived browser binding. See CALENDLY-CONNECTION-ACCEPTANCE.md for replay, scope, callback, consent, analytics and backend/client acceptance still required. This contract does not implement automatic patient mirroring or register a provider app.
+
+CI restores the exact pinned OpenAPI Generator JAR after npm ci, using its generator release as the cache key. Client/contract version changes do not force a new download of the same generator. A cache miss still uses the original official download; no mirror, alternate client identity or unbounded retry is used. Both generated-client checks and drift rejection remain required.
