@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -184,6 +184,41 @@
       "types": "./validators/notification-page.d.mts",
       "default": "./validators/notification-page.mjs"
     },
-    "./schemas/notification-page.json": "./schemas/notification-page.json"
+    "./schemas/notification-page.json": "./schemas/notification-page.json",
+    "./validators/video-request": {
+      "types": "./validators/video-request.d.mts",
+      "default": "./validators/video-request.mjs"
+    },
+    "./schemas/video-request.json": "./schemas/video-request.json",
+    "./validators/video-admission": {
+      "types": "./validators/video-admission.d.mts",
+      "default": "./validators/video-admission.mjs"
+    },
+    "./schemas/video-admission.json": "./schemas/video-admission.json",
+    "./validators/video-end": {
+      "types": "./validators/video-end.d.mts",
+      "default": "./validators/video-end.mjs"
+    },
+    "./schemas/video-end.json": "./schemas/video-end.json",
+    "./validators/video-session": {
+      "types": "./validators/video-session.d.mts",
+      "default": "./validators/video-session.mjs"
+    },
+    "./schemas/video-session.json": "./schemas/video-session.json",
+    "./validators/video-signal-create": {
+      "types": "./validators/video-signal-create.d.mts",
+      "default": "./validators/video-signal-create.mjs"
+    },
+    "./schemas/video-signal-create.json": "./schemas/video-signal-create.json",
+    "./validators/video-signal-receipt": {
+      "types": "./validators/video-signal-receipt.d.mts",
+      "default": "./validators/video-signal-receipt.mjs"
+    },
+    "./schemas/video-signal-receipt.json": "./schemas/video-signal-receipt.json",
+    "./validators/video-signal-page": {
+      "types": "./validators/video-signal-page.d.mts",
+      "default": "./validators/video-signal-page.mjs"
+    },
+    "./schemas/video-signal-page.json": "./schemas/video-signal-page.json"
   }
 }

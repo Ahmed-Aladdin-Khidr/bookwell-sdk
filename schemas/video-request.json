@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirmRequest",
+    "requestId"
+  ],
+  "properties": {
+    "confirmRequest": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    }
+  }
+}

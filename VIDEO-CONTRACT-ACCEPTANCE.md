@@ -1,0 +1,11 @@
+# Shared video signaling contract
+
+Version0.12 introduces scheduled appointment video requests, assigned-clinician admission, participant session reads/end and epoch-scoped WebRTC signaling. It does not record or transport media through the HTTP API. Both generated clients use Firebase bearer authentication. The backend must check current patient ownership, active assigned clinician, identity tombstones, appointment eligibility, epoch, expiry and traffic bounds on every operation; client capability booleans are display hints only. Reception and administrative ownership do not confer clinical access.
+
+Waiting requests expire after15minutes. Admission rotates a random epoch; only an admitted current participant can exchange signaling, and the clinician has only one active consultation across clinics. End/expiry removes SDP and ICE immediately. The backend must enforce finite admitted duration, per-session signal and UTF-8 byte limits, offer/answer sequencing, candidate syntax and idempotent client message IDs. No names, contact details, tokens or SDP/ICE enter analytics, logs, URLs or offline caches. User media starts only after local Join consent and tracks stop on leave, denial, end or expiry. Server-side cleanup and lifecycle tests are required before enabling the feature.
+
+The default free path uses direct WebRTC with STUN and reports `direct_only`; restrictive networks can fail. Provider credentials are never shipped to clients: any eventual relay configuration uses short-lived credentials only. Cloudflare documentation checked13December2026 confirms free STUN and a metered TURN allowance, not an unlimited free relay or a hard no-charge cap. No billing or provider activation is part of this contract PR.
+
+Sources: https://developers.cloudflare.com/realtime/turn/faq/ and https://webrtc.org/getting-started/peer-connections
+
+Validation includes strict command/projection/payload validators, eight generated TypeScript operation transports, native Dart transport and the existing full SDK verification command. This foundation is scheduled appointment video only; clinic on-demand requests remain a required subsequent feature. Backend implementation, actual peer media tests, revocation/expiry cleanup, clinical notifications and both UI integrations remain pending.
