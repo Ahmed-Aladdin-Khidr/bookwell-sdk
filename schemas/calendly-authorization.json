@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "authorizationUrl",
+    "expiresAt"
+  ],
+  "properties": {
+    "authorizationUrl": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https://auth\\.calendly\\.com/oauth/authorize\\?[^\\s#]+$"
+    },
+    "expiresAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  }
+}

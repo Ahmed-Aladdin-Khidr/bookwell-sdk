@@ -6,6 +6,11 @@ import 'package:bookwell_sdk/src/model/appointment_create.dart';
 import 'package:bookwell_sdk/src/model/appointment_patient_contact.dart';
 import 'package:bookwell_sdk/src/model/appointment_practitioner.dart';
 import 'package:bookwell_sdk/src/model/arrival_request.dart';
+import 'package:bookwell_sdk/src/model/calendly_authorization.dart';
+import 'package:bookwell_sdk/src/model/calendly_connect_complete.dart';
+import 'package:bookwell_sdk/src/model/calendly_connect_start.dart';
+import 'package:bookwell_sdk/src/model/calendly_connection.dart';
+import 'package:bookwell_sdk/src/model/calendly_disconnect.dart';
 import 'package:bookwell_sdk/src/model/check_in_confirmation.dart';
 import 'package:bookwell_sdk/src/model/clinic_create.dart';
 import 'package:bookwell_sdk/src/model/clinic_membership.dart';
@@ -98,6 +103,16 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AppointmentPractitioner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ArrivalRequest':
           return ArrivalRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CalendlyAuthorization':
+          return CalendlyAuthorization.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CalendlyConnectComplete':
+          return CalendlyConnectComplete.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CalendlyConnectStart':
+          return CalendlyConnectStart.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CalendlyConnection':
+          return CalendlyConnection.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CalendlyDisconnect':
+          return CalendlyDisconnect.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CheckInConfirmation':
           return CheckInConfirmation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicCreate':

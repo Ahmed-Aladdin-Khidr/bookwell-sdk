@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirmDisconnect",
+    "expectedVersion",
+    "requestId"
+  ],
+  "properties": {
+    "confirmDisconnect": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "expectedVersion": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    }
+  }
+}

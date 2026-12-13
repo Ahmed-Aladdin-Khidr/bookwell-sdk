@@ -67,3 +67,7 @@ Notification inbox0.11 adds live-recipient `/me/notifications` and explicit idem
 `video_requested` is a private update for the currently assigned clinician; `video_admitted` tells the patient they may join. Neither event starts devices or grants media access. They reuse the bounded inbox/read-acknowledgement and reauthorized appointment navigation contract. No session IDs, join URLs, SDP, ICE, contact details or free-form message fields are added. Each accepted session may produce its own event; mutation retries must not duplicate it, and migration must not invent historical events.
 
 Deploy compatible React/native consumers before the backend begins producing the new enum values. This contract does not implement push delivery or on-demand calls. Both remain separate required work, and account activation stays gated.
+
+## Clinician-owned Calendly connection (0.14)
+
+The generated settings/begin/complete/disconnect contract separates Firebase identity from the provider browser callback and never exposes provider tokens or patient data. General account calls remain bearer-only; only explicit integration operations opt into the short-lived browser binding. See CALENDLY-CONNECTION-ACCEPTANCE.md for replay, scope, callback, consent, analytics and backend/client acceptance still required. This contract does not implement automatic patient mirroring or register a provider app.

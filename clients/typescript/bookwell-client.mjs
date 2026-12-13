@@ -727,7 +727,8 @@ var UsageEventScreenEnum = {
   App: "app",
   ClinicAvailability: "clinic_availability",
   PlatformAdmin: "platform_admin",
-  Notifications: "notifications"
+  Notifications: "notifications",
+  ClinicianIntegrations: "clinician_integrations"
 };
 var UsageEventOutcomeEnum = {
   None: "none",
@@ -819,7 +820,11 @@ var UsageEventActionEnum = {
   ViewNotifications: "view_notifications",
   RefreshNotifications: "refresh_notifications",
   ReadNotification: "read_notification",
-  OpenNotification: "open_notification"
+  OpenNotification: "open_notification",
+  ViewCalendly: "view_calendly",
+  ConnectCalendly: "connect_calendly",
+  CompleteCalendly: "complete_calendly",
+  DisconnectCalendly: "disconnect_calendly"
 };
 function instanceOfUsageEvent(value) {
   if (!("id" in value) || value["id"] === void 0) return false;
@@ -1887,6 +1892,461 @@ var AvailabilityApi = class extends BaseAPI {
    */
   async listPublicSlots(requestParameters, initOverrides) {
     const response = await this.listPublicSlotsRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+};
+
+// clients/typescript/src/models/ApiError.ts
+function instanceOfApiError(value) {
+  if (!("code" in value) || value["code"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function ApiErrorFromJSON(json) {
+  return ApiErrorFromJSONTyped(json, false);
+}
+function ApiErrorFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "code": json["code"],
+    "requestId": json["requestId"]
+  };
+}
+function ApiErrorToJSON(json) {
+  return ApiErrorToJSONTyped(json, false);
+}
+function ApiErrorToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "code": value["code"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/models/CalendlyAuthorization.ts
+function instanceOfCalendlyAuthorization(value) {
+  if (!("authorizationUrl" in value) || value["authorizationUrl"] === void 0) return false;
+  if (!("expiresAt" in value) || value["expiresAt"] === void 0) return false;
+  return true;
+}
+function CalendlyAuthorizationFromJSON(json) {
+  return CalendlyAuthorizationFromJSONTyped(json, false);
+}
+function CalendlyAuthorizationFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "authorizationUrl": json["authorizationUrl"],
+    "expiresAt": json["expiresAt"]
+  };
+}
+function CalendlyAuthorizationToJSON(json) {
+  return CalendlyAuthorizationToJSONTyped(json, false);
+}
+function CalendlyAuthorizationToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "authorizationUrl": value["authorizationUrl"],
+    "expiresAt": value["expiresAt"]
+  };
+}
+
+// clients/typescript/src/models/CalendlyConnectComplete.ts
+function instanceOfCalendlyConnectComplete(value) {
+  if (!("confirmConnection" in value) || value["confirmConnection"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function CalendlyConnectCompleteFromJSON(json) {
+  return CalendlyConnectCompleteFromJSONTyped(json, false);
+}
+function CalendlyConnectCompleteFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmConnection": json["confirmConnection"],
+    "requestId": json["requestId"]
+  };
+}
+function CalendlyConnectCompleteToJSON(json) {
+  return CalendlyConnectCompleteToJSONTyped(json, false);
+}
+function CalendlyConnectCompleteToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmConnection": value["confirmConnection"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/models/CalendlyConnectStart.ts
+function instanceOfCalendlyConnectStart(value) {
+  if (!("confirmConnect" in value) || value["confirmConnect"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function CalendlyConnectStartFromJSON(json) {
+  return CalendlyConnectStartFromJSONTyped(json, false);
+}
+function CalendlyConnectStartFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmConnect": json["confirmConnect"],
+    "requestId": json["requestId"]
+  };
+}
+function CalendlyConnectStartToJSON(json) {
+  return CalendlyConnectStartToJSONTyped(json, false);
+}
+function CalendlyConnectStartToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmConnect": value["confirmConnect"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/models/CalendlyConnection.ts
+var CalendlyConnectionStatusEnum = {
+  NotConnected: "not_connected",
+  Authorizing: "authorizing",
+  PendingConfirmation: "pending_confirmation",
+  Connected: "connected",
+  ReconnectRequired: "reconnect_required"
+};
+function instanceOfCalendlyConnection(value) {
+  if (!("status" in value) || value["status"] === void 0) return false;
+  if (!("version" in value) || value["version"] === void 0) return false;
+  if (!("providerName" in value) || value["providerName"] === void 0) return false;
+  if (!("providerEmail" in value) || value["providerEmail"] === void 0) return false;
+  if (!("connectedAt" in value) || value["connectedAt"] === void 0) return false;
+  if (!("authorizationExpiresAt" in value) || value["authorizationExpiresAt"] === void 0) return false;
+  if (!("revocationPending" in value) || value["revocationPending"] === void 0) return false;
+  return true;
+}
+function CalendlyConnectionFromJSON(json) {
+  return CalendlyConnectionFromJSONTyped(json, false);
+}
+function CalendlyConnectionFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "status": json["status"],
+    "version": json["version"],
+    "providerName": json["providerName"],
+    "providerEmail": json["providerEmail"],
+    "connectedAt": json["connectedAt"],
+    "authorizationExpiresAt": json["authorizationExpiresAt"],
+    "revocationPending": json["revocationPending"]
+  };
+}
+function CalendlyConnectionToJSON(json) {
+  return CalendlyConnectionToJSONTyped(json, false);
+}
+function CalendlyConnectionToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "status": value["status"],
+    "version": value["version"],
+    "providerName": value["providerName"],
+    "providerEmail": value["providerEmail"],
+    "connectedAt": value["connectedAt"],
+    "authorizationExpiresAt": value["authorizationExpiresAt"],
+    "revocationPending": value["revocationPending"]
+  };
+}
+
+// clients/typescript/src/models/CalendlyDisconnect.ts
+function instanceOfCalendlyDisconnect(value) {
+  if (!("confirmDisconnect" in value) || value["confirmDisconnect"] === void 0) return false;
+  if (!("expectedVersion" in value) || value["expectedVersion"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function CalendlyDisconnectFromJSON(json) {
+  return CalendlyDisconnectFromJSONTyped(json, false);
+}
+function CalendlyDisconnectFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "confirmDisconnect": json["confirmDisconnect"],
+    "expectedVersion": json["expectedVersion"],
+    "requestId": json["requestId"]
+  };
+}
+function CalendlyDisconnectToJSON(json) {
+  return CalendlyDisconnectToJSONTyped(json, false);
+}
+function CalendlyDisconnectToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "confirmDisconnect": value["confirmDisconnect"],
+    "expectedVersion": value["expectedVersion"],
+    "requestId": value["requestId"]
+  };
+}
+
+// clients/typescript/src/apis/CalendlyApi.ts
+var CalendlyApi = class extends BaseAPI {
+  /**
+   * Creates request options for beginCalendlyAuthorization without sending the request
+   */
+  async beginCalendlyAuthorizationRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling beginCalendlyAuthorization().'
+      );
+    }
+    if (requestParameters["calendlyConnectStart"] == null) {
+      throw new RequiredError(
+        "calendlyConnectStart",
+        'Required parameter "calendlyConnectStart" was null or undefined when calling beginCalendlyAuthorization().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/integrations/calendly/authorize`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: CalendlyConnectStartToJSON(requestParameters["calendlyConnectStart"])
+    };
+  }
+  /**
+   * Fresh Firebase verification and current clinician membership required. This endpoint alone allows exact-origin credentialed CORS for its short-lived HttpOnly browser binding; general account routes remain bearer-only. No patient information is shared.
+   */
+  async beginCalendlyAuthorizationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.beginCalendlyAuthorizationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => CalendlyAuthorizationFromJSON(jsonValue));
+  }
+  /**
+   * Fresh Firebase verification and current clinician membership required. This endpoint alone allows exact-origin credentialed CORS for its short-lived HttpOnly browser binding; general account routes remain bearer-only. No patient information is shared.
+   */
+  async beginCalendlyAuthorization(requestParameters, initOverrides) {
+    const response = await this.beginCalendlyAuthorizationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for completeCalendlyAuthorization without sending the request
+   */
+  async completeCalendlyAuthorizationRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling completeCalendlyAuthorization().'
+      );
+    }
+    if (requestParameters["calendlyConnectComplete"] == null) {
+      throw new RequiredError(
+        "calendlyConnectComplete",
+        'Required parameter "calendlyConnectComplete" was null or undefined when calling completeCalendlyAuthorization().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/integrations/calendly/complete`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: CalendlyConnectCompleteToJSON(requestParameters["calendlyConnectComplete"])
+    };
+  }
+  /**
+   * After the browser callback, fresh bearer authentication and explicit confirmation complete the same clinician/clinic attempt exactly once. Provider exchange uses server-held encrypted code/verifier; none is accepted from client fields.
+   */
+  async completeCalendlyAuthorizationRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.completeCalendlyAuthorizationRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => CalendlyConnectionFromJSON(jsonValue));
+  }
+  /**
+   * After the browser callback, fresh bearer authentication and explicit confirmation complete the same clinician/clinic attempt exactly once. Provider exchange uses server-held encrypted code/verifier; none is accepted from client fields.
+   */
+  async completeCalendlyAuthorization(requestParameters, initOverrides) {
+    const response = await this.completeCalendlyAuthorizationRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for disconnectCalendly without sending the request
+   */
+  async disconnectCalendlyRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling disconnectCalendly().'
+      );
+    }
+    if (requestParameters["calendlyDisconnect"] == null) {
+      throw new RequiredError(
+        "calendlyDisconnect",
+        'Required parameter "calendlyDisconnect" was null or undefined when calling disconnectCalendly().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/integrations/calendly`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "DELETE",
+      headers: headerParameters,
+      query: queryParameters,
+      body: CalendlyDisconnectToJSON(requestParameters["calendlyDisconnect"])
+    };
+  }
+  /**
+   * Explicitly disable this clinician connection locally before provider revocation. A pending upstream revocation must never permit new sync work.
+   */
+  async disconnectCalendlyRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.disconnectCalendlyRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => CalendlyConnectionFromJSON(jsonValue));
+  }
+  /**
+   * Explicitly disable this clinician connection locally before provider revocation. A pending upstream revocation must never permit new sync work.
+   */
+  async disconnectCalendly(requestParameters, initOverrides) {
+    const response = await this.disconnectCalendlyRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for getCalendlyConnection without sending the request
+   */
+  async getCalendlyConnectionRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling getCalendlyConnection().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/integrations/calendly`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Current practitioner only; ownership or reception rights do not grant another clinician connection access. Provider tokens, state and codes never appear in this projection.
+   */
+  async getCalendlyConnectionRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.getCalendlyConnectionRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => CalendlyConnectionFromJSON(jsonValue));
+  }
+  /**
+   * Current practitioner only; ownership or reception rights do not grant another clinician connection access. Provider tokens, state and codes never appear in this projection.
+   */
+  async getCalendlyConnection(requestParameters, initOverrides) {
+    const response = await this.getCalendlyConnectionRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for receiveCalendlyBrowserCallback without sending the request
+   */
+  async receiveCalendlyBrowserCallbackRequestOpts(requestParameters) {
+    if (requestParameters["state"] == null) {
+      throw new RequiredError(
+        "state",
+        'Required parameter "state" was null or undefined when calling receiveCalendlyBrowserCallback().'
+      );
+    }
+    const queryParameters = {};
+    if (requestParameters["state"] != null) {
+      queryParameters["state"] = requestParameters["state"];
+    }
+    if (requestParameters["code"] != null) {
+      queryParameters["code"] = requestParameters["code"];
+    }
+    if (requestParameters["error"] != null) {
+      queryParameters["error"] = requestParameters["error"];
+    }
+    const headerParameters = {};
+    let urlPath = `/integrations/calendly/callback`;
+    return {
+      path: urlPath,
+      method: "GET",
+      headers: headerParameters,
+      query: queryParameters
+    };
+  }
+  /**
+   * Provider browser navigation only, never a client SDK login operation. State and HttpOnly browser binding must both match; stage the code encrypted and redirect to the fixed app without codes/state/identifiers. State alone never grants Firebase identity or a connected account. The freshly bearer-authenticated completion endpoint remains required.
+   */
+  async receiveCalendlyBrowserCallbackRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.receiveCalendlyBrowserCallbackRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => ApiErrorFromJSON(jsonValue));
+  }
+  /**
+   * Provider browser navigation only, never a client SDK login operation. State and HttpOnly browser binding must both match; stage the code encrypted and redirect to the fixed app without codes/state/identifiers. State alone never grants Firebase identity or a connected account. The freshly bearer-authenticated completion endpoint remains required.
+   */
+  async receiveCalendlyBrowserCallback(requestParameters, initOverrides) {
+    const response = await this.receiveCalendlyBrowserCallbackRaw(requestParameters, initOverrides);
     return await response.value();
   }
 };
@@ -5388,37 +5848,6 @@ var VideoApi = class extends BaseAPI {
     return await response.value();
   }
 };
-
-// clients/typescript/src/models/ApiError.ts
-function instanceOfApiError(value) {
-  if (!("code" in value) || value["code"] === void 0) return false;
-  if (!("requestId" in value) || value["requestId"] === void 0) return false;
-  return true;
-}
-function ApiErrorFromJSON(json) {
-  return ApiErrorFromJSONTyped(json, false);
-}
-function ApiErrorFromJSONTyped(json, ignoreDiscriminator) {
-  if (json == null) {
-    return json;
-  }
-  return {
-    "code": json["code"],
-    "requestId": json["requestId"]
-  };
-}
-function ApiErrorToJSON(json) {
-  return ApiErrorToJSONTyped(json, false);
-}
-function ApiErrorToJSONTyped(value, ignoreDiscriminator = false) {
-  if (value == null) {
-    return value;
-  }
-  return {
-    "code": value["code"],
-    "requestId": value["requestId"]
-  };
-}
 export {
   AccountApi,
   AccountFromJSON,
@@ -5460,6 +5889,28 @@ export {
   BaseAPI,
   BlobApiResponse,
   COLLECTION_FORMATS,
+  CalendlyApi,
+  CalendlyAuthorizationFromJSON,
+  CalendlyAuthorizationFromJSONTyped,
+  CalendlyAuthorizationToJSON,
+  CalendlyAuthorizationToJSONTyped,
+  CalendlyConnectCompleteFromJSON,
+  CalendlyConnectCompleteFromJSONTyped,
+  CalendlyConnectCompleteToJSON,
+  CalendlyConnectCompleteToJSONTyped,
+  CalendlyConnectStartFromJSON,
+  CalendlyConnectStartFromJSONTyped,
+  CalendlyConnectStartToJSON,
+  CalendlyConnectStartToJSONTyped,
+  CalendlyConnectionFromJSON,
+  CalendlyConnectionFromJSONTyped,
+  CalendlyConnectionStatusEnum,
+  CalendlyConnectionToJSON,
+  CalendlyConnectionToJSONTyped,
+  CalendlyDisconnectFromJSON,
+  CalendlyDisconnectFromJSONTyped,
+  CalendlyDisconnectToJSON,
+  CalendlyDisconnectToJSONTyped,
   CheckInConfirmationFromJSON,
   CheckInConfirmationFromJSONTyped,
   CheckInConfirmationToJSON,
@@ -5757,6 +6208,11 @@ export {
   instanceOfAppointmentPatientContact,
   instanceOfAppointmentPractitioner,
   instanceOfArrivalRequest,
+  instanceOfCalendlyAuthorization,
+  instanceOfCalendlyConnectComplete,
+  instanceOfCalendlyConnectStart,
+  instanceOfCalendlyConnection,
+  instanceOfCalendlyDisconnect,
   instanceOfCheckInConfirmation,
   instanceOfClinicCreate,
   instanceOfClinicMembership,
