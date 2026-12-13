@@ -1,6 +1,6 @@
 # Bookwell API contract and clients
 
-Versioned OpenAPI is the shared source for the independent Node-compatible backend, React and native Flutter clients. Current scope includes accounts, private clinic workspaces, staff invitations, public clinic listings and appointment availability; booking, queue and consultation workflows remain incomplete.
+Versioned OpenAPI is the shared source for the independent Node-compatible backend, React and native Flutter clients. The contract covers accounts, private clinic workspaces, staff invitations, public clinic listings, availability, booking, reception, queue, notifications and scheduled video. Consumer implementation and deployed launch acceptance remain separate gates.
 
 `npm ci && npm run validate` validates the YAML and authenticated operation identities. TypeScript Fetch and Dart Dio clients are generated with OpenAPI Generator7.28.0. Run `npm run generate`; CI builds both clients and rejects generated-source drift. Generated clients are published as reviewed Git source. Consumers pin a reviewed tag/commit; never follow an unpinned default branch during release builds.
 
@@ -61,3 +61,9 @@ Staff response compatibility0.10.1 adds optional `canManageConsultation`, comput
 Live staff projection0.10.2 adds authenticated getStaffClinicQueue: bounded current-day arrival requests/confirmed waiting and all ongoing physical consultations, including overnight sessions. Owners/receptionists see clinic contacts; other practitioners see only their assigned patients. The separate arrivalRequests count is private and never inflates public confirmed waiting. Per-page totals and contact rows share one database snapshot. In-consultation, checked-in and unconfirmed requests form stable cursor groups. No contact/identifier/cursor data belongs in analytics or browser navigation.
 
 Notification inbox0.11 adds live-recipient `/me/notifications` and explicit idempotent read acknowledgement, with bounded private projections and generated TypeScript/Dart clients. Categories are translated by clients; no free-form messages, patient contacts, external URLs or clinical notes. `NOTIFICATIONS-ACCEPTANCE.md` defines transactional event generation, current-access guards and client/analytics/runtime gates. This contract alone does not implement email/push delivery or activate production accounts.
+
+## Video inbox events (0.13)
+
+`video_requested` is a private update for the currently assigned clinician; `video_admitted` tells the patient they may join. Neither event starts devices or grants media access. They reuse the bounded inbox/read-acknowledgement and reauthorized appointment navigation contract. No session IDs, join URLs, SDP, ICE, contact details or free-form message fields are added. Each accepted session may produce its own event; mutation retries must not duplicate it, and migration must not invent historical events.
+
+Deploy compatible React/native consumers before the backend begins producing the new enum values. This contract does not implement push delivery or on-demand calls. Both remain separate required work, and account activation stays gated.

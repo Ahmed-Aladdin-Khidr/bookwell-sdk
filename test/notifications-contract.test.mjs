@@ -23,3 +23,10 @@ test('generated notification operations authenticate recipient inbox and send on
  const url=new URL(calls[0].url);assert.equal(url.pathname,'/v1/me/notifications');assert.equal(url.searchParams.get('unreadOnly'),'true');assert.equal(url.searchParams.get('limit'),'20');
  assert.equal(calls[1].url,'https://api.example.invalid/v1/me/notifications/7/read');assert.deepEqual(JSON.parse(calls[1].options.body),{confirmRead:true});
 });
+
+for(const kind of ['video_requested','video_admitted'])test(`typed video notification ${kind} carries only existing private navigation context`,async()=>{
+ const notification={...item,kind};assert.equal(validateItem(notification),true);assert.equal(validatePage({...page,notifications:[notification]}),true);
+ for(const extra of [{sessionId:'private-room'},{joinUrl:'https://untrusted.example.invalid'},{patientEmail:'private@example.invalid'},{sdp:'PRIVATE'},{ice:'PRIVATE'}])assert.equal(validateItem({...notification,...extra}),false);
+ const api=new NotificationsApi(new Configuration({basePath:'https://api.example.invalid/v1',accessToken:'synthetic-token',fetchApi:async()=>Response.json({...page,notifications:[notification]})}));
+ const result=await api.getMyNotifications();assert.equal(result.notifications[0].kind,kind);assert.equal(result.notifications[0].appointmentId,item.appointmentId);
+});

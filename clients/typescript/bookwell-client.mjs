@@ -2664,7 +2664,9 @@ var InboxNotificationKindEnum = {
   PatientCheckedIn: "patient_checked_in",
   ConsultationStarted: "consultation_started",
   ConsultationCompleted: "consultation_completed",
-  AppointmentCancelled: "appointment_cancelled"
+  AppointmentCancelled: "appointment_cancelled",
+  VideoRequested: "video_requested",
+  VideoAdmitted: "video_admitted"
 };
 function instanceOfInboxNotification(value) {
   if (!("id" in value) || value["id"] === void 0) return false;

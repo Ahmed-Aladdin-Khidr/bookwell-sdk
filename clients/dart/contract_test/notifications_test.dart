@@ -85,4 +85,13 @@ void main() {
       expect(transport.calls.last.uri.path, '/v1/me/notifications/7/read');
     },
   );
+  for (final kind in ['video_requested', 'video_admitted']) {
+    test('native typed video notification $kind retains the existing private context', () {
+      final notification = InboxNotification.fromJson({...item, 'kind': kind});
+      expect(notification.toJson()['kind'], kind);
+      expect(notification.appointmentId, item['appointmentId']);
+      expect(notification.readAt, isNull);
+    });
+  }
+
 }

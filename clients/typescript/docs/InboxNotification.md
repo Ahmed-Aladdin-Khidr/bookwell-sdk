@@ -1,6 +1,7 @@
 
 # InboxNotification
 
+Recipient-private current-care update. Video requests notify only the currently assigned clinician; video admission notifies only the patient. Delivery and navigation must reauthorize current access. Each accepted video session may create its own request/admission event; retries never duplicate it. Notifications do not grant media consent, start devices or expose signaling, join links or recordings.
 
 ## Properties
 
