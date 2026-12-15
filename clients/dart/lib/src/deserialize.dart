@@ -1,5 +1,14 @@
 import 'package:bookwell_sdk/src/model/account.dart';
 import 'package:bookwell_sdk/src/model/action_result.dart';
+import 'package:bookwell_sdk/src/model/ai_bridge_request.dart';
+import 'package:bookwell_sdk/src/model/ai_bridge_request_choices_inner.dart';
+import 'package:bookwell_sdk/src/model/ai_clarify_arguments.dart';
+import 'package:bookwell_sdk/src/model/ai_find_slots_arguments.dart';
+import 'package:bookwell_sdk/src/model/ai_plan.dart';
+import 'package:bookwell_sdk/src/model/ai_prepare_booking_arguments.dart';
+import 'package:bookwell_sdk/src/model/ai_provider_disclosure.dart';
+import 'package:bookwell_sdk/src/model/ai_read_schedule_arguments.dart';
+import 'package:bookwell_sdk/src/model/ai_tool_arguments.dart';
 import 'package:bookwell_sdk/src/model/android_push_registration.dart';
 import 'package:bookwell_sdk/src/model/api_error.dart';
 import 'package:bookwell_sdk/src/model/appointment_clinic.dart';
@@ -98,6 +107,24 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return Account.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ActionResult':
           return ActionResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiBridgeRequest':
+          return AiBridgeRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiBridgeRequestChoicesInner':
+          return AiBridgeRequestChoicesInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiClarifyArguments':
+          return AiClarifyArguments.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiFindSlotsArguments':
+          return AiFindSlotsArguments.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiPlan':
+          return AiPlan.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiPrepareBookingArguments':
+          return AiPrepareBookingArguments.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiProviderDisclosure':
+          return AiProviderDisclosure.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiReadScheduleArguments':
+          return AiReadScheduleArguments.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiToolArguments':
+          return AiToolArguments.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AndroidPushRegistration':
           return AndroidPushRegistration.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ApiError':

@@ -6413,6 +6413,377 @@ var VideoApi = class extends BaseAPI {
     return await response.value();
   }
 };
+
+// clients/typescript/src/models/AiBridgeRequestChoicesInner.ts
+var AiBridgeRequestChoicesInnerKindEnum = {
+  Clinic: "clinic",
+  Slot: "slot"
+};
+function instanceOfAiBridgeRequestChoicesInner(value) {
+  if (!("ref" in value) || value["ref"] === void 0) return false;
+  if (!("kind" in value) || value["kind"] === void 0) return false;
+  return true;
+}
+function AiBridgeRequestChoicesInnerFromJSON(json) {
+  return AiBridgeRequestChoicesInnerFromJSONTyped(json, false);
+}
+function AiBridgeRequestChoicesInnerFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "ref": json["ref"],
+    "kind": json["kind"]
+  };
+}
+function AiBridgeRequestChoicesInnerToJSON(json) {
+  return AiBridgeRequestChoicesInnerToJSONTyped(json, false);
+}
+function AiBridgeRequestChoicesInnerToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "ref": value["ref"],
+    "kind": value["kind"]
+  };
+}
+
+// clients/typescript/src/models/AiBridgeRequest.ts
+var AiBridgeRequestVersionEnum = {
+  NUMBER_1: 1
+};
+var AiBridgeRequestLanguageEnum = {
+  En: "en",
+  Ar: "ar"
+};
+var AiBridgeRequestAllowedToolsEnum = {
+  Clarify: "clarify",
+  FindClinics: "find_clinics",
+  FindSlots: "find_slots",
+  PrepareBooking: "prepare_booking",
+  ReadSchedule: "read_schedule"
+};
+function instanceOfAiBridgeRequest(value) {
+  if (!("version" in value) || value["version"] === void 0) return false;
+  if (value["version"] !== 1) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  if (!("contextDigest" in value) || value["contextDigest"] === void 0) return false;
+  if (!("disclosureId" in value) || value["disclosureId"] === void 0) return false;
+  if (!("language" in value) || value["language"] === void 0) return false;
+  if (!("message" in value) || value["message"] === void 0) return false;
+  if (!("allowedTools" in value) || value["allowedTools"] === void 0) return false;
+  if (!("choices" in value) || value["choices"] === void 0) return false;
+  if (!("disclosureDigest" in value) || value["disclosureDigest"] === void 0) return false;
+  return true;
+}
+function AiBridgeRequestFromJSON(json) {
+  return AiBridgeRequestFromJSONTyped(json, false);
+}
+function AiBridgeRequestFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "version": json["version"],
+    "requestId": json["requestId"],
+    "contextDigest": json["contextDigest"],
+    "disclosureId": json["disclosureId"],
+    "language": json["language"],
+    "message": json["message"],
+    "allowedTools": new Set(json["allowedTools"]),
+    "choices": json["choices"].map(AiBridgeRequestChoicesInnerFromJSON),
+    "disclosureDigest": json["disclosureDigest"]
+  };
+}
+function AiBridgeRequestToJSON(json) {
+  return AiBridgeRequestToJSONTyped(json, false);
+}
+function AiBridgeRequestToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "version": value["version"],
+    "requestId": value["requestId"],
+    "contextDigest": value["contextDigest"],
+    "disclosureId": value["disclosureId"],
+    "language": value["language"],
+    "message": value["message"],
+    "allowedTools": Array.from(value["allowedTools"]),
+    "choices": value["choices"].map(AiBridgeRequestChoicesInnerToJSON),
+    "disclosureDigest": value["disclosureDigest"]
+  };
+}
+
+// clients/typescript/src/models/AiClarifyArguments.ts
+var AiClarifyArgumentsFieldEnum = {
+  Clinic: "clinic",
+  Service: "service",
+  Time: "time"
+};
+function instanceOfAiClarifyArguments(value) {
+  if (!("field" in value) || value["field"] === void 0) return false;
+  return true;
+}
+function AiClarifyArgumentsFromJSON(json) {
+  return AiClarifyArgumentsFromJSONTyped(json, false);
+}
+function AiClarifyArgumentsFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "field": json["field"]
+  };
+}
+function AiClarifyArgumentsToJSON(json) {
+  return AiClarifyArgumentsToJSONTyped(json, false);
+}
+function AiClarifyArgumentsToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "field": value["field"]
+  };
+}
+
+// clients/typescript/src/models/AiFindSlotsArguments.ts
+function instanceOfAiFindSlotsArguments(value) {
+  if (!("clinicRef" in value) || value["clinicRef"] === void 0) return false;
+  return true;
+}
+function AiFindSlotsArgumentsFromJSON(json) {
+  return AiFindSlotsArgumentsFromJSONTyped(json, false);
+}
+function AiFindSlotsArgumentsFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicRef": json["clinicRef"]
+  };
+}
+function AiFindSlotsArgumentsToJSON(json) {
+  return AiFindSlotsArgumentsToJSONTyped(json, false);
+}
+function AiFindSlotsArgumentsToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicRef": value["clinicRef"]
+  };
+}
+
+// clients/typescript/src/models/AiToolArguments.ts
+var AiToolArgumentsFieldEnum = {
+  Clinic: "clinic",
+  Service: "service",
+  Time: "time"
+};
+function instanceOfAiToolArguments(value) {
+  return true;
+}
+function AiToolArgumentsFromJSON(json) {
+  return AiToolArgumentsFromJSONTyped(json, false);
+}
+function AiToolArgumentsFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "field": json["field"] == null ? void 0 : json["field"],
+    "clinicRef": json["clinicRef"] == null ? void 0 : json["clinicRef"],
+    "slotRef": json["slotRef"] == null ? void 0 : json["slotRef"],
+    "day": json["day"] == null ? void 0 : json["day"]
+  };
+}
+function AiToolArgumentsToJSON(json) {
+  return AiToolArgumentsToJSONTyped(json, false);
+}
+function AiToolArgumentsToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "field": value["field"],
+    "clinicRef": value["clinicRef"],
+    "slotRef": value["slotRef"],
+    "day": value["day"]
+  };
+}
+
+// clients/typescript/src/models/AiPlan.ts
+var AiPlanVersionEnum = {
+  NUMBER_1: 1
+};
+var AiPlanToolEnum = {
+  Clarify: "clarify",
+  FindClinics: "find_clinics",
+  FindSlots: "find_slots",
+  PrepareBooking: "prepare_booking",
+  ReadSchedule: "read_schedule"
+};
+function instanceOfAiPlan(value) {
+  if (!("version" in value) || value["version"] === void 0) return false;
+  if (value["version"] !== 1) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  if (!("contextDigest" in value) || value["contextDigest"] === void 0) return false;
+  if (!("tool" in value) || value["tool"] === void 0) return false;
+  if (!("arguments" in value) || value["arguments"] === void 0) return false;
+  return true;
+}
+function AiPlanFromJSON(json) {
+  return AiPlanFromJSONTyped(json, false);
+}
+function AiPlanFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "version": json["version"],
+    "requestId": json["requestId"],
+    "contextDigest": json["contextDigest"],
+    "tool": json["tool"],
+    "arguments": AiToolArgumentsFromJSON(json["arguments"])
+  };
+}
+function AiPlanToJSON(json) {
+  return AiPlanToJSONTyped(json, false);
+}
+function AiPlanToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "version": value["version"],
+    "requestId": value["requestId"],
+    "contextDigest": value["contextDigest"],
+    "tool": value["tool"],
+    "arguments": AiToolArgumentsToJSON(value["arguments"])
+  };
+}
+
+// clients/typescript/src/models/AiPrepareBookingArguments.ts
+function instanceOfAiPrepareBookingArguments(value) {
+  if (!("slotRef" in value) || value["slotRef"] === void 0) return false;
+  return true;
+}
+function AiPrepareBookingArgumentsFromJSON(json) {
+  return AiPrepareBookingArgumentsFromJSONTyped(json, false);
+}
+function AiPrepareBookingArgumentsFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "slotRef": json["slotRef"]
+  };
+}
+function AiPrepareBookingArgumentsToJSON(json) {
+  return AiPrepareBookingArgumentsToJSONTyped(json, false);
+}
+function AiPrepareBookingArgumentsToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "slotRef": value["slotRef"]
+  };
+}
+
+// clients/typescript/src/models/AiProviderDisclosure.ts
+var AiProviderDisclosureModeEnum = {
+  SessionBridge: "session_bridge",
+  HostedApi: "hosted_api",
+  SelfHosted: "self_hosted"
+};
+function instanceOfAiProviderDisclosure(value) {
+  if (!("id" in value) || value["id"] === void 0) return false;
+  if (!("providerName" in value) || value["providerName"] === void 0) return false;
+  if (!("modelName" in value) || value["modelName"] === void 0) return false;
+  if (!("mode" in value) || value["mode"] === void 0) return false;
+  if (!("dataSummary" in value) || value["dataSummary"] === void 0) return false;
+  if (!("retentionSummary" in value) || value["retentionSummary"] === void 0) return false;
+  if (!("trainingSummary" in value) || value["trainingSummary"] === void 0) return false;
+  if (!("processingSummary" in value) || value["processingSummary"] === void 0) return false;
+  if (!("policyUrls" in value) || value["policyUrls"] === void 0) return false;
+  if (!("checkedAt" in value) || value["checkedAt"] === void 0) return false;
+  return true;
+}
+function AiProviderDisclosureFromJSON(json) {
+  return AiProviderDisclosureFromJSONTyped(json, false);
+}
+function AiProviderDisclosureFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "id": json["id"],
+    "providerName": json["providerName"],
+    "modelName": json["modelName"],
+    "mode": json["mode"],
+    "dataSummary": json["dataSummary"],
+    "retentionSummary": json["retentionSummary"],
+    "trainingSummary": json["trainingSummary"],
+    "processingSummary": json["processingSummary"],
+    "policyUrls": new Set(json["policyUrls"]),
+    "checkedAt": json["checkedAt"]
+  };
+}
+function AiProviderDisclosureToJSON(json) {
+  return AiProviderDisclosureToJSONTyped(json, false);
+}
+function AiProviderDisclosureToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "id": value["id"],
+    "providerName": value["providerName"],
+    "modelName": value["modelName"],
+    "mode": value["mode"],
+    "dataSummary": value["dataSummary"],
+    "retentionSummary": value["retentionSummary"],
+    "trainingSummary": value["trainingSummary"],
+    "processingSummary": value["processingSummary"],
+    "policyUrls": Array.from(value["policyUrls"]),
+    "checkedAt": value["checkedAt"]
+  };
+}
+
+// clients/typescript/src/models/AiReadScheduleArguments.ts
+function instanceOfAiReadScheduleArguments(value) {
+  if (!("clinicRef" in value) || value["clinicRef"] === void 0) return false;
+  if (!("day" in value) || value["day"] === void 0) return false;
+  return true;
+}
+function AiReadScheduleArgumentsFromJSON(json) {
+  return AiReadScheduleArgumentsFromJSONTyped(json, false);
+}
+function AiReadScheduleArgumentsFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "clinicRef": json["clinicRef"],
+    "day": json["day"]
+  };
+}
+function AiReadScheduleArgumentsToJSON(json) {
+  return AiReadScheduleArgumentsToJSONTyped(json, false);
+}
+function AiReadScheduleArgumentsToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "clinicRef": value["clinicRef"],
+    "day": value["day"]
+  };
+}
 export {
   AccountApi,
   AccountFromJSON,
@@ -6423,6 +6794,51 @@ export {
   ActionResultFromJSONTyped,
   ActionResultToJSON,
   ActionResultToJSONTyped,
+  AiBridgeRequestAllowedToolsEnum,
+  AiBridgeRequestChoicesInnerFromJSON,
+  AiBridgeRequestChoicesInnerFromJSONTyped,
+  AiBridgeRequestChoicesInnerKindEnum,
+  AiBridgeRequestChoicesInnerToJSON,
+  AiBridgeRequestChoicesInnerToJSONTyped,
+  AiBridgeRequestFromJSON,
+  AiBridgeRequestFromJSONTyped,
+  AiBridgeRequestLanguageEnum,
+  AiBridgeRequestToJSON,
+  AiBridgeRequestToJSONTyped,
+  AiBridgeRequestVersionEnum,
+  AiClarifyArgumentsFieldEnum,
+  AiClarifyArgumentsFromJSON,
+  AiClarifyArgumentsFromJSONTyped,
+  AiClarifyArgumentsToJSON,
+  AiClarifyArgumentsToJSONTyped,
+  AiFindSlotsArgumentsFromJSON,
+  AiFindSlotsArgumentsFromJSONTyped,
+  AiFindSlotsArgumentsToJSON,
+  AiFindSlotsArgumentsToJSONTyped,
+  AiPlanFromJSON,
+  AiPlanFromJSONTyped,
+  AiPlanToJSON,
+  AiPlanToJSONTyped,
+  AiPlanToolEnum,
+  AiPlanVersionEnum,
+  AiPrepareBookingArgumentsFromJSON,
+  AiPrepareBookingArgumentsFromJSONTyped,
+  AiPrepareBookingArgumentsToJSON,
+  AiPrepareBookingArgumentsToJSONTyped,
+  AiProviderDisclosureFromJSON,
+  AiProviderDisclosureFromJSONTyped,
+  AiProviderDisclosureModeEnum,
+  AiProviderDisclosureToJSON,
+  AiProviderDisclosureToJSONTyped,
+  AiReadScheduleArgumentsFromJSON,
+  AiReadScheduleArgumentsFromJSONTyped,
+  AiReadScheduleArgumentsToJSON,
+  AiReadScheduleArgumentsToJSONTyped,
+  AiToolArgumentsFieldEnum,
+  AiToolArgumentsFromJSON,
+  AiToolArgumentsFromJSONTyped,
+  AiToolArgumentsToJSON,
+  AiToolArgumentsToJSONTyped,
   AnalyticsApi,
   AndroidPushRegistrationFromJSON,
   AndroidPushRegistrationFromJSONTyped,
@@ -6801,6 +7217,15 @@ export {
   exists,
   instanceOfAccount,
   instanceOfActionResult,
+  instanceOfAiBridgeRequest,
+  instanceOfAiBridgeRequestChoicesInner,
+  instanceOfAiClarifyArguments,
+  instanceOfAiFindSlotsArguments,
+  instanceOfAiPlan,
+  instanceOfAiPrepareBookingArguments,
+  instanceOfAiProviderDisclosure,
+  instanceOfAiReadScheduleArguments,
+  instanceOfAiToolArguments,
   instanceOfAndroidPushRegistration,
   instanceOfApiError,
   instanceOfAppointmentClinic,

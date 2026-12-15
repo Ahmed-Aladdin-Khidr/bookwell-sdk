@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -279,6 +279,21 @@
       "types": "./validators/push-test-receipt.d.mts",
       "default": "./validators/push-test-receipt.mjs"
     },
-    "./schemas/push-test-receipt.json": "./schemas/push-test-receipt.json"
+    "./schemas/push-test-receipt.json": "./schemas/push-test-receipt.json",
+    "./validators/ai-plan": {
+      "types": "./validators/ai-plan.d.mts",
+      "default": "./validators/ai-plan.mjs"
+    },
+    "./schemas/ai-plan.json": "./schemas/ai-plan.json",
+    "./validators/ai-bridge-request": {
+      "types": "./validators/ai-bridge-request.d.mts",
+      "default": "./validators/ai-bridge-request.mjs"
+    },
+    "./schemas/ai-bridge-request.json": "./schemas/ai-bridge-request.json",
+    "./validators/ai-provider-disclosure": {
+      "types": "./validators/ai-provider-disclosure.d.mts",
+      "default": "./validators/ai-provider-disclosure.mjs"
+    },
+    "./schemas/ai-provider-disclosure.json": "./schemas/ai-provider-disclosure.json"
   }
 }

@@ -28,6 +28,15 @@ export 'package:bookwell_sdk/src/api/video_api.dart';
 
 export 'package:bookwell_sdk/src/model/account.dart';
 export 'package:bookwell_sdk/src/model/action_result.dart';
+export 'package:bookwell_sdk/src/model/ai_bridge_request.dart';
+export 'package:bookwell_sdk/src/model/ai_bridge_request_choices_inner.dart';
+export 'package:bookwell_sdk/src/model/ai_clarify_arguments.dart';
+export 'package:bookwell_sdk/src/model/ai_find_slots_arguments.dart';
+export 'package:bookwell_sdk/src/model/ai_plan.dart';
+export 'package:bookwell_sdk/src/model/ai_prepare_booking_arguments.dart';
+export 'package:bookwell_sdk/src/model/ai_provider_disclosure.dart';
+export 'package:bookwell_sdk/src/model/ai_read_schedule_arguments.dart';
+export 'package:bookwell_sdk/src/model/ai_tool_arguments.dart';
 export 'package:bookwell_sdk/src/model/android_push_registration.dart';
 export 'package:bookwell_sdk/src/model/api_error.dart';
 export 'package:bookwell_sdk/src/model/appointment_clinic.dart';
