@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "providerName",
+    "modelName",
+    "mode",
+    "dataSummary",
+    "retentionSummary",
+    "trainingSummary",
+    "processingSummary",
+    "policyUrls",
+    "checkedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "providerName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "modelName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "session_bridge",
+        "hosted_api",
+        "self_hosted"
+      ]
+    },
+    "dataSummary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    },
+    "retentionSummary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    },
+    "trainingSummary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    },
+    "processingSummary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    },
+    "policyUrls": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 300,
+        "pattern": "^https://[^\\s]+$"
+      }
+    },
+    "checkedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+  }
+}

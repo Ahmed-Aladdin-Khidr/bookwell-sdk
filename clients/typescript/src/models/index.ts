@@ -2,6 +2,15 @@
 /* eslint-disable */
 export * from './Account';
 export * from './ActionResult';
+export * from './AiBridgeRequest';
+export * from './AiBridgeRequestChoicesInner';
+export * from './AiClarifyArguments';
+export * from './AiFindSlotsArguments';
+export * from './AiPlan';
+export * from './AiPrepareBookingArguments';
+export * from './AiProviderDisclosure';
+export * from './AiReadScheduleArguments';
+export * from './AiToolArguments';
 export * from './AndroidPushRegistration';
 export * from './ApiError';
 export * from './AppointmentClinic';
