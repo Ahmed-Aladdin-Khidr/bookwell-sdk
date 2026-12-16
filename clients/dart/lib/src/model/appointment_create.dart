@@ -25,6 +25,10 @@ class AppointmentCreate {
     required  this.confirmClinicAccess,
 
     required  this.requestId,
+
+    required  this.patientName,
+
+    required  this.patientPhone,
   });
 
   @JsonKey(
@@ -63,19 +67,48 @@ class AppointmentCreate {
 
 
 
+  @JsonKey(
+
+    name: r'patientName',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final String patientName;
+
+
+
+      /// Private clinic contact, never AI context or analytics. No SMS ownership verification in early access.
+  @JsonKey(
+
+    name: r'patientPhone',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final String patientPhone;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AppointmentCreate &&
       other.slotId == slotId &&
       other.confirmClinicAccess == confirmClinicAccess &&
-      other.requestId == requestId;
+      other.requestId == requestId &&
+      other.patientName == patientName &&
+      other.patientPhone == patientPhone;
 
     @override
     int get hashCode =>
         slotId.hashCode +
         confirmClinicAccess.hashCode +
-        requestId.hashCode;
+        requestId.hashCode +
+        patientName.hashCode +
+        patientPhone.hashCode;
 
   factory AppointmentCreate.fromJson(Map<String, dynamic> json) => _$AppointmentCreateFromJson(json);
 

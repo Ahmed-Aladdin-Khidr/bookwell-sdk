@@ -9,6 +9,10 @@ part of 'check_in_confirmation.dart';
 abstract class _$CheckInConfirmationCWProxy {
   CheckInConfirmation confirmPresent(bool confirmPresent);
 
+  CheckInConfirmation patientPhone(String patientPhone);
+
+  CheckInConfirmation patientName(String? patientName);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CheckInConfirmation(...).copyWith.fieldName(value)`.
@@ -17,7 +21,11 @@ abstract class _$CheckInConfirmationCWProxy {
   /// ```dart
   /// CheckInConfirmation(...).copyWith(id: 12, name: "My name")
   /// ```
-  CheckInConfirmation call({bool confirmPresent});
+  CheckInConfirmation call({
+    bool confirmPresent,
+    String patientPhone,
+    String? patientName,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -31,6 +39,14 @@ class _$CheckInConfirmationCWProxyImpl implements _$CheckInConfirmationCWProxy {
   CheckInConfirmation confirmPresent(bool confirmPresent) =>
       call(confirmPresent: confirmPresent);
 
+  @override
+  CheckInConfirmation patientPhone(String patientPhone) =>
+      call(patientPhone: patientPhone);
+
+  @override
+  CheckInConfirmation patientName(String? patientName) =>
+      call(patientName: patientName);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CheckInConfirmation(...).copyWith.fieldName(value)`.
@@ -42,6 +58,8 @@ class _$CheckInConfirmationCWProxyImpl implements _$CheckInConfirmationCWProxy {
   @override
   CheckInConfirmation call({
     Object? confirmPresent = const $CopyWithPlaceholder(),
+    Object? patientPhone = const $CopyWithPlaceholder(),
+    Object? patientName = const $CopyWithPlaceholder(),
   }) {
     return CheckInConfirmation(
       confirmPresent:
@@ -50,6 +68,15 @@ class _$CheckInConfirmationCWProxyImpl implements _$CheckInConfirmationCWProxy {
           ? _value.confirmPresent
           // ignore: cast_nullable_to_non_nullable
           : confirmPresent as bool,
+      patientPhone:
+          patientPhone == const $CopyWithPlaceholder() || patientPhone == null
+          ? _value.patientPhone
+          // ignore: cast_nullable_to_non_nullable
+          : patientPhone as String,
+      patientName: patientName == const $CopyWithPlaceholder()
+          ? _value.patientName
+          // ignore: cast_nullable_to_non_nullable
+          : patientName as String?,
     );
   }
 }
@@ -68,13 +95,19 @@ extension $CheckInConfirmationCopyWith on CheckInConfirmation {
 
 CheckInConfirmation _$CheckInConfirmationFromJson(Map<String, dynamic> json) =>
     $checkedCreate('CheckInConfirmation', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['confirmPresent']);
+      $checkKeys(json, requiredKeys: const ['confirmPresent', 'patientPhone']);
       final val = CheckInConfirmation(
         confirmPresent: $checkedConvert('confirmPresent', (v) => v as bool),
+        patientPhone: $checkedConvert('patientPhone', (v) => v as String),
+        patientName: $checkedConvert('patientName', (v) => v as String?),
       );
       return val;
     });
 
 Map<String, dynamic> _$CheckInConfirmationToJson(
   CheckInConfirmation instance,
-) => <String, dynamic>{'confirmPresent': instance.confirmPresent};
+) => <String, dynamic>{
+  'confirmPresent': instance.confirmPresent,
+  'patientPhone': instance.patientPhone,
+  'patientName': ?instance.patientName,
+};

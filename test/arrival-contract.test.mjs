@@ -11,7 +11,8 @@ const appointment={id,slotId:id,clinic:{clinicId:7,slug:'clinic-'+id,name:'Synth
 const staff={appointment,patient:{name:'Synthetic patient',email:'patient@example.invalid',phone:''}};
 test('patient arrival and staff check-in need explicit presence, never client identities or status',()=>{
  for(const validate of [validateArrival,validateCheckIn]){
-  assert.equal(validate({confirmPresent:true}),true);
+  const valid=validate===validateCheckIn?{confirmPresent:true,patientPhone:'+12025550100'}:{confirmPresent:true};assert.equal(validate(valid),true);
+  if(validate===validateCheckIn)assert.equal(validate({confirmPresent:true}),false);
   for(const value of [{},{confirmPresent:false},{confirmPresent:true,patientId:1},{confirmPresent:true,status:'checked_in'},{confirmPresent:true,checkedInAt:1800000000000},{confirmPresent:true,staffId:2}])assert.equal(validate(value),false);
  }
 });
@@ -31,10 +32,10 @@ test('generated arrival, staff schedule and check-in are separate authenticated 
  const arrived=await new AppointmentsApi(configuration).requestAppointmentArrival({appointmentId:id,arrivalRequest:{confirmPresent:true}});
  const api=new ReceptionApi(configuration);
  const page=await api.getClinicAppointments({clinicId:7,from:1800000000000,until:1800086400000,limit:20});
- const checked=await api.confirmAppointmentCheckIn({clinicId:7,appointmentId:id,checkInConfirmation:{confirmPresent:true}});
+ const checked=await api.confirmAppointmentCheckIn({clinicId:7,appointmentId:id,checkInConfirmation:{confirmPresent:true,patientPhone:'+12025550100'}});
  assert.equal(arrived.status,'scheduled');assert.equal(arrived.checkedInAt,null);assert.equal(page.appointments[0].patient.name,'Synthetic patient');assert.equal(checked.appointment.status,'checked_in');
  assert.equal(tokenReads,3);assert.ok(calls.every(call=>call.options.headers.Authorization==='Bearer synthetic-token'));
  assert.equal(calls[0].url,'https://api.example.invalid/v1/me/appointments/'+id+'/arrival');assert.deepEqual(JSON.parse(calls[0].options.body),{confirmPresent:true});
  assert.equal(new URL(calls[1].url).pathname,'/v1/clinics/7/appointments');assert.equal(new URL(calls[1].url).searchParams.get('from'),'1800000000000');assert.equal(new URL(calls[1].url).searchParams.get('until'),'1800086400000');
- assert.equal(calls[2].url,'https://api.example.invalid/v1/clinics/7/appointments/'+id+'/check-in');assert.deepEqual(JSON.parse(calls[2].options.body),{confirmPresent:true});
+ assert.equal(calls[2].url,'https://api.example.invalid/v1/clinics/7/appointments/'+id+'/check-in');assert.deepEqual(JSON.parse(calls[2].options.body),{confirmPresent:true,patientPhone:'+12025550100'});
 });

@@ -15,6 +15,8 @@ abstract class _$PublicClinicCWProxy {
 
   PublicClinic profile(DirectoryProfile profile);
 
+  PublicClinic queuePolicy(PublicClinicQueuePolicyEnum? queuePolicy);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicClinic(...).copyWith.fieldName(value)`.
@@ -28,6 +30,7 @@ abstract class _$PublicClinicCWProxy {
     String slug,
     String timezone,
     DirectoryProfile profile,
+    PublicClinicQueuePolicyEnum? queuePolicy,
   });
 }
 
@@ -50,6 +53,10 @@ class _$PublicClinicCWProxyImpl implements _$PublicClinicCWProxy {
   @override
   PublicClinic profile(DirectoryProfile profile) => call(profile: profile);
 
+  @override
+  PublicClinic queuePolicy(PublicClinicQueuePolicyEnum? queuePolicy) =>
+      call(queuePolicy: queuePolicy);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicClinic(...).copyWith.fieldName(value)`.
@@ -64,6 +71,7 @@ class _$PublicClinicCWProxyImpl implements _$PublicClinicCWProxy {
     Object? slug = const $CopyWithPlaceholder(),
     Object? timezone = const $CopyWithPlaceholder(),
     Object? profile = const $CopyWithPlaceholder(),
+    Object? queuePolicy = const $CopyWithPlaceholder(),
   }) {
     return PublicClinic(
       clinicId: clinicId == const $CopyWithPlaceholder() || clinicId == null
@@ -82,6 +90,10 @@ class _$PublicClinicCWProxyImpl implements _$PublicClinicCWProxy {
           ? _value.profile
           // ignore: cast_nullable_to_non_nullable
           : profile as DirectoryProfile,
+      queuePolicy: queuePolicy == const $CopyWithPlaceholder()
+          ? _value.queuePolicy
+          // ignore: cast_nullable_to_non_nullable
+          : queuePolicy as PublicClinicQueuePolicyEnum?,
     );
   }
 }
@@ -111,14 +123,25 @@ PublicClinic _$PublicClinicFromJson(Map<String, dynamic> json) =>
           'profile',
           (v) => DirectoryProfile.fromJson(v as Map<String, dynamic>),
         ),
+        queuePolicy: $checkedConvert(
+          'queuePolicy',
+          (v) => $enumDecodeNullable(_$PublicClinicQueuePolicyEnumEnumMap, v),
+        ),
       );
       return val;
     });
 
-Map<String, dynamic> _$PublicClinicToJson(PublicClinic instance) =>
-    <String, dynamic>{
-      'clinicId': instance.clinicId,
-      'slug': instance.slug,
-      'timezone': instance.timezone,
-      'profile': instance.profile.toJson(),
-    };
+Map<String, dynamic> _$PublicClinicToJson(
+  PublicClinic instance,
+) => <String, dynamic>{
+  'clinicId': instance.clinicId,
+  'slug': instance.slug,
+  'timezone': instance.timezone,
+  'profile': instance.profile.toJson(),
+  'queuePolicy': ?_$PublicClinicQueuePolicyEnumEnumMap[instance.queuePolicy],
+};
+
+const _$PublicClinicQueuePolicyEnumEnumMap = {
+  PublicClinicQueuePolicyEnum.arrival: 'arrival',
+  PublicClinicQueuePolicyEnum.managed: 'managed',
+};

@@ -16,6 +16,7 @@ import 'package:bookwell_sdk/src/api/clinics_api.dart';
 import 'package:bookwell_sdk/src/api/consultations_api.dart';
 import 'package:bookwell_sdk/src/api/directory_api.dart';
 import 'package:bookwell_sdk/src/api/notifications_api.dart';
+import 'package:bookwell_sdk/src/api/office_appointments_api.dart';
 import 'package:bookwell_sdk/src/api/platform_api.dart';
 import 'package:bookwell_sdk/src/api/push_api.dart';
 import 'package:bookwell_sdk/src/api/queue_api.dart';
@@ -167,6 +168,12 @@ class BookwellSdk {
   /// by doing that all interceptors will not be executed
   NotificationsApi getNotificationsApi() {
     return NotificationsApi(dio);
+  }
+
+  /// Get OfficeAppointmentsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  OfficeAppointmentsApi getOfficeAppointmentsApi() {
+    return OfficeAppointmentsApi(dio);
   }
 
   /// Get PlatformApi instance, base route and serializer can be overridden by a given but be careful,

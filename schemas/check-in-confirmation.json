@@ -2,7 +2,8 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "confirmPresent"
+    "confirmPresent",
+    "patientPhone"
   ],
   "properties": {
     "confirmPresent": {
@@ -11,6 +12,21 @@
         true
       ],
       "description": "Receptionist or owner has verified physical patient presence."
+    },
+    "patientPhone": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 16,
+      "pattern": "^\\+[1-9][0-9]{6,14}$",
+      "description": "Private clinic contact, never AI context or analytics. No SMS ownership verification in early access."
+    },
+    "patientName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "\\S",
+      "description": "Only needed for an older booking without a saved contact name."
     }
-  }
+  },
+  "description": "Current owner/office assistant matches the phone supplied at reception and asserts physical presence. Also confirms the booking if not already confirmed; no pre-visit confirmation or phone OTP prerequisite."
 }

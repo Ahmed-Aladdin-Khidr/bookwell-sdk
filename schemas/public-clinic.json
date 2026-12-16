@@ -84,6 +84,13 @@
           "pattern": "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$"
         }
       }
+    },
+    "queuePolicy": {
+      "type": "string",
+      "enum": [
+        "arrival",
+        "managed"
+      ]
     }
   }
 }

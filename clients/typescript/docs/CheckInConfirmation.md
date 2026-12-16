@@ -1,12 +1,15 @@
 
 # CheckInConfirmation
 
+Current owner/office assistant matches the phone supplied at reception and asserts physical presence. Also confirms the booking if not already confirmed; no pre-visit confirmation or phone OTP prerequisite.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
 `confirmPresent` | boolean
+`patientPhone` | string
+`patientName` | string
 
 ## Example
 
@@ -16,6 +19,8 @@ import type { CheckInConfirmation } from '@aladdin/bookwell-client'
 // TODO: Update the object below with actual values
 const example = {
   "confirmPresent": null,
+  "patientPhone": null,
+  "patientName": null,
 } satisfies CheckInConfirmation
 
 console.log(example)

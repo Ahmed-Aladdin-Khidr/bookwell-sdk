@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "appointmentId",
+    "confirmReplacement",
+    "confirmPhoneFollowUp"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "patient",
+        "office"
+      ]
+    },
+    "appointmentId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "confirmReplacement": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "confirmPhoneFollowUp": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    }
+  },
+  "description": "Explicitly replace one unarrived reservation in the same clinic and slot. Never replace a checked-in/in-consultation patient or silently delete the old record."
+}

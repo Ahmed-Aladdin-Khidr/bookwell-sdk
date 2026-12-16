@@ -11,6 +11,7 @@ Name | Type
 `inConsultation` | number
 `generatedAt` | number
 `refreshAfterSeconds` | number
+`policy` | string
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "inConsultation": null,
   "generatedAt": null,
   "refreshAfterSeconds": null,
+  "policy": null,
 } satisfies ClinicQueue
 
 console.log(example)

@@ -133,7 +133,7 @@
           },
           "status": {
             "type": "string",
-            "description": "Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.",
+            "description": "Patient booking reserves immediately as scheduled. Office confirmation is optional in advance or combined with reception check-in. Existing clinical workflow states remain unchanged.",
             "enum": [
               "scheduled",
               "checked_in",
@@ -162,6 +162,41 @@
           "practitionerAvailable": {
             "type": "boolean",
             "description": "Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared."
+          },
+          "bookingConfirmedAt": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "First clinic booking confirmation, distinct from physical arrival. Missing/null means reserved without recorded clinic confirmation."
+          },
+          "cancellation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reason",
+              "at",
+              "phoneFollowUpRequired"
+            ],
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "clinic_rejected",
+                  "slot_reassigned"
+                ]
+              },
+              "at": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "phoneFollowUpRequired": {
+                "type": "boolean"
+              }
+            }
           }
         }
       }

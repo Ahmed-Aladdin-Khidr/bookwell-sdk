@@ -37,7 +37,7 @@ var require_ucs2length = __commonJS({
 // public-clinic.mjs
 var validate = validate10;
 var public_clinic_default = validate10;
-var schema11 = { "type": "object", "additionalProperties": false, "required": ["clinicId", "slug", "timezone", "profile"], "properties": { "clinicId": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991 }, "slug": { "type": "string", "maxLength": 43 }, "timezone": { "type": "string", "maxLength": 64 }, "profile": { "type": "object", "additionalProperties": false, "required": ["name", "nameAr", "specialty", "specialtyAr", "location", "locationAr", "description", "descriptionAr", "publicPhone", "publicEmail"], "properties": { "name": { "type": "string", "minLength": 2, "maxLength": 100 }, "nameAr": { "type": "string", "maxLength": 100 }, "specialty": { "type": "string", "minLength": 2, "maxLength": 80 }, "specialtyAr": { "type": "string", "maxLength": 80 }, "location": { "type": "string", "minLength": 2, "maxLength": 160 }, "locationAr": { "type": "string", "maxLength": 160 }, "description": { "type": "string", "maxLength": 1200 }, "descriptionAr": { "type": "string", "maxLength": 1200 }, "publicPhone": { "type": "string", "maxLength": 30, "pattern": "^[0-9+() .-]*$" }, "publicEmail": { "type": "string", "maxLength": 254, "pattern": "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$" } } } } };
+var schema11 = { "type": "object", "additionalProperties": false, "required": ["clinicId", "slug", "timezone", "profile"], "properties": { "clinicId": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991 }, "slug": { "type": "string", "maxLength": 43 }, "timezone": { "type": "string", "maxLength": 64 }, "profile": { "type": "object", "additionalProperties": false, "required": ["name", "nameAr", "specialty", "specialtyAr", "location", "locationAr", "description", "descriptionAr", "publicPhone", "publicEmail"], "properties": { "name": { "type": "string", "minLength": 2, "maxLength": 100 }, "nameAr": { "type": "string", "maxLength": 100 }, "specialty": { "type": "string", "minLength": 2, "maxLength": 80 }, "specialtyAr": { "type": "string", "maxLength": 80 }, "location": { "type": "string", "minLength": 2, "maxLength": 160 }, "locationAr": { "type": "string", "maxLength": 160 }, "description": { "type": "string", "maxLength": 1200 }, "descriptionAr": { "type": "string", "maxLength": 1200 }, "publicPhone": { "type": "string", "maxLength": 30, "pattern": "^[0-9+() .-]*$" }, "publicEmail": { "type": "string", "maxLength": 254, "pattern": "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$" } } }, "queuePolicy": { "type": "string", "enum": ["arrival", "managed"] } } };
 var func2 = require_ucs2length().default;
 var func4 = Object.prototype.hasOwnProperty;
 var pattern0 = new RegExp("^[0-9+() .-]*$", "u");
@@ -54,7 +54,7 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
       } else {
         const _errs1 = errors;
         for (const key0 in data) {
-          if (!(key0 === "clinicId" || key0 === "slug" || key0 === "timezone" || key0 === "profile")) {
+          if (!(key0 === "clinicId" || key0 === "slug" || key0 === "timezone" || key0 === "profile" || key0 === "queuePolicy")) {
             validate10.errors = [{ instancePath, schemaPath: "#/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" }];
             return false;
             break;
@@ -376,6 +376,23 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                   var valid0 = _errs8 === errors;
                 } else {
                   var valid0 = true;
+                }
+                if (valid0) {
+                  if (data.queuePolicy !== void 0) {
+                    let data14 = data.queuePolicy;
+                    const _errs31 = errors;
+                    if (typeof data14 !== "string") {
+                      validate10.errors = [{ instancePath: instancePath + "/queuePolicy", schemaPath: "#/properties/queuePolicy/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                      return false;
+                    }
+                    if (!(data14 === "arrival" || data14 === "managed")) {
+                      validate10.errors = [{ instancePath: instancePath + "/queuePolicy", schemaPath: "#/properties/queuePolicy/enum", keyword: "enum", params: { allowedValues: schema11.properties.queuePolicy.enum }, message: "must be equal to one of the allowed values" }];
+                      return false;
+                    }
+                    var valid0 = _errs31 === errors;
+                  } else {
+                    var valid0 = true;
+                  }
                 }
               }
             }

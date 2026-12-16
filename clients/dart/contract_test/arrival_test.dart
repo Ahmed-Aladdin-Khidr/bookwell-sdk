@@ -90,7 +90,7 @@ void main() {
       final checked = await sdk.getReceptionApi().confirmAppointmentCheckIn(
         clinicId: 7,
         appointmentId: arrivalId,
-        checkInConfirmation: CheckInConfirmation(confirmPresent: true),
+        checkInConfirmation: CheckInConfirmation(confirmPresent: true, patientPhone: "+12025550100"),
       );
       expect(arrived.data!.status, PatientAppointmentStatusEnum.scheduled);
       expect(arrived.data!.arrivalRequestedAt, 1800000000100);
@@ -123,7 +123,7 @@ void main() {
       for (final call in [transport.calls.first, transport.calls.last]) {
         expect(
           call.data is String ? jsonDecode(call.data as String) : call.data,
-          {'confirmPresent': true},
+          call == transport.calls.last ? {'confirmPresent': true, 'patientPhone': '+12025550100'} : {'confirmPresent': true},
         );
       }
     },

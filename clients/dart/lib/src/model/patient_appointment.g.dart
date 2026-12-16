@@ -29,6 +29,10 @@ abstract class _$PatientAppointmentCWProxy {
 
   PatientAppointment practitionerAvailable(bool practitionerAvailable);
 
+  PatientAppointment bookingConfirmedAt(int? bookingConfirmedAt);
+
+  PatientAppointment cancellation(ClinicCancellation? cancellation);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PatientAppointment(...).copyWith.fieldName(value)`.
@@ -49,6 +53,8 @@ abstract class _$PatientAppointmentCWProxy {
     int? arrivalRequestedAt,
     int? checkedInAt,
     bool practitionerAvailable,
+    int? bookingConfirmedAt,
+    ClinicCancellation? cancellation,
   });
 }
 
@@ -97,6 +103,14 @@ class _$PatientAppointmentCWProxyImpl implements _$PatientAppointmentCWProxy {
   PatientAppointment practitionerAvailable(bool practitionerAvailable) =>
       call(practitionerAvailable: practitionerAvailable);
 
+  @override
+  PatientAppointment bookingConfirmedAt(int? bookingConfirmedAt) =>
+      call(bookingConfirmedAt: bookingConfirmedAt);
+
+  @override
+  PatientAppointment cancellation(ClinicCancellation? cancellation) =>
+      call(cancellation: cancellation);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PatientAppointment(...).copyWith.fieldName(value)`.
@@ -118,6 +132,8 @@ class _$PatientAppointmentCWProxyImpl implements _$PatientAppointmentCWProxy {
     Object? arrivalRequestedAt = const $CopyWithPlaceholder(),
     Object? checkedInAt = const $CopyWithPlaceholder(),
     Object? practitionerAvailable = const $CopyWithPlaceholder(),
+    Object? bookingConfirmedAt = const $CopyWithPlaceholder(),
+    Object? cancellation = const $CopyWithPlaceholder(),
   }) {
     return PatientAppointment(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -167,6 +183,14 @@ class _$PatientAppointmentCWProxyImpl implements _$PatientAppointmentCWProxy {
           ? _value.practitionerAvailable
           // ignore: cast_nullable_to_non_nullable
           : practitionerAvailable as bool,
+      bookingConfirmedAt: bookingConfirmedAt == const $CopyWithPlaceholder()
+          ? _value.bookingConfirmedAt
+          // ignore: cast_nullable_to_non_nullable
+          : bookingConfirmedAt as int?,
+      cancellation: cancellation == const $CopyWithPlaceholder()
+          ? _value.cancellation
+          // ignore: cast_nullable_to_non_nullable
+          : cancellation as ClinicCancellation?,
     );
   }
 }
@@ -232,6 +256,16 @@ PatientAppointment _$PatientAppointmentFromJson(Map<String, dynamic> json) =>
           'practitionerAvailable',
           (v) => v as bool,
         ),
+        bookingConfirmedAt: $checkedConvert(
+          'bookingConfirmedAt',
+          (v) => (v as num?)?.toInt(),
+        ),
+        cancellation: $checkedConvert(
+          'cancellation',
+          (v) => v == null
+              ? null
+              : ClinicCancellation.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     });
@@ -249,6 +283,8 @@ Map<String, dynamic> _$PatientAppointmentToJson(PatientAppointment instance) =>
       'arrivalRequestedAt': ?instance.arrivalRequestedAt,
       'checkedInAt': ?instance.checkedInAt,
       'practitionerAvailable': instance.practitionerAvailable,
+      'bookingConfirmedAt': ?instance.bookingConfirmedAt,
+      'cancellation': ?instance.cancellation?.toJson(),
     };
 
 const _$PatientAppointmentKindEnumEnumMap = {

@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slotId",
+    "contact",
+    "confirmBooking",
+    "confirmPresent",
+    "requestId"
+  ],
+  "properties": {
+    "slotId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "phone"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 16,
+          "pattern": "^\\+[1-9][0-9]{6,14}$",
+          "description": "Private clinic contact, never AI context or analytics. No SMS ownership verification in early access."
+        }
+      }
+    },
+    "confirmBooking": {
+      "type": "boolean"
+    },
+    "confirmPresent": {
+      "type": "boolean"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "replacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "appointmentId",
+        "confirmReplacement",
+        "confirmPhoneFollowUp"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "patient",
+            "office"
+          ]
+        },
+        "appointmentId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "confirmReplacement": {
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        },
+        "confirmPhoneFollowUp": {
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        }
+      },
+      "description": "Explicitly replace one unarrived reservation in the same clinic and slot. Never replace a checked-in/in-consultation patient or silently delete the old record."
+    }
+  },
+  "description": "Owner/office-assistant intake only. A true presence assertion also confirms the appointment. No Firebase account is created for a walk-in; an unverified phone never links to a global account."
+}

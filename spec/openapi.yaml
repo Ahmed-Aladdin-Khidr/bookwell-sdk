@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.18.0
+  version: 0.19.0
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
     Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
@@ -1138,6 +1138,395 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/PublicSlot'}
         default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/appointments/{appointmentId}/confirmation:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+    post:
+      operationId: confirmClinicAppointmentBooking
+      tags:
+        - Reception
+      description: >-
+        Current owner or office assistant (receptionist role) confirms a reservation in advance. No physical arrival or
+        autonomous AI write.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingConfirmation'
+  /clinics/{clinicId}/appointments/{appointmentId}/rejection:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+    post:
+      operationId: rejectClinicAppointmentBooking
+      tags:
+        - Reception
+      description: >-
+        Current owner/office assistant rejects an unarrived booking, releases its slot and retains its record for phone
+        follow-up. No automatic call.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClinicBookingRejection'
+  /clinics/{clinicId}/appointments/lookup:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+    post:
+      operationId: lookupClinicBookingsByPhone
+      tags:
+        - Reception
+      description: Current owner/office assistant only, exact clinic-scoped contact. No cross-clinic or public phone lookup.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicBookingLookup'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingPhoneLookup'
+  /clinics/{clinicId}/office-appointments:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+    get:
+      operationId: listOfficeAppointments
+      tags:
+        - OfficeAppointments
+      description: Current owner/office staff or assigned practitioner only; current-day default, optional bounded seven-day range.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeAppointmentPage'
+        default:
+          $ref: '#/components/responses/ApiError'
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: until
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: after
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 128
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+    post:
+      operationId: createOfficeAppointment
+      tags:
+        - OfficeAppointments
+      description: >-
+        Current owner/office assistant reserves an existing clinic slot. Explicit same-clinic unarrived replacement is
+        atomic and retains the original cancelled record. Physical presence can be confirmed in this command; no fake
+        authentication account is created.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfficeAppointmentCreate'
+  /clinics/{clinicId}/office-appointments/{appointmentId}:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+    get:
+      operationId: getOfficeAppointment
+      tags:
+        - OfficeAppointments
+      description: Reauthorize current clinic access; owner/office staff or the assigned practitioner only.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+  /clinics/{clinicId}/office-appointments/{appointmentId}/confirmation:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+    post:
+      operationId: confirmOfficeAppointmentBooking
+      tags:
+        - OfficeAppointments
+      description: Owner/office assistant confirms a manual reservation without asserting arrival.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingConfirmation'
+  /clinics/{clinicId}/office-appointments/{appointmentId}/arrival:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+    post:
+      operationId: confirmOfficeAppointmentArrival
+      tags:
+        - OfficeAppointments
+      description: >-
+        Owner/office assistant matches the supplied phone and confirms physical presence. No patient login or phone OTP is
+        required at reception. Repeats retain the first timestamp.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckInConfirmation'
+  /clinics/{clinicId}/office-appointments/{appointmentId}/rejection:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+    post:
+      operationId: rejectOfficeAppointmentBooking
+      tags:
+        - OfficeAppointments
+      description: >-
+        Owner/office assistant cancels a manual reservation or waiting visit, retains its contact/history and releases the
+        slot. In-progress care cannot be reassigned.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClinicBookingRejection'
+  /clinics/{clinicId}/office-appointments/{appointmentId}/consultation/start:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+    post:
+      operationId: startOfficeConsultation
+      tags:
+        - OfficeAppointments
+      description: >-
+        Current assigned practitioner only, for a confirmed-present clinic visit. Ownership or receptionist role alone
+        does not grant clinical control. Enforce one consultation across registered and office patients.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultationStart'
+  /clinics/{clinicId}/office-appointments/{appointmentId}/consultation/complete:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+      - name: appointmentId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+    post:
+      operationId: completeOfficeConsultation
+      tags:
+        - OfficeAppointments
+      description: Current assigned practitioner only; retain the first completion record.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeAppointment'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultationComplete'
+  /clinics/{clinicId}/queue/settings:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+    get:
+      operationId: getClinicQueueSettings
+      tags:
+        - Reception
+      description: Current clinic staff may view policy. Only owner may change it.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicQueueSettings'
+        default:
+          $ref: '#/components/responses/ApiError'
+    patch:
+      operationId: updateClinicQueueSettings
+      tags:
+        - Reception
+      description: Owner-only policy update with stale-state protection; no other clinic or in-progress consultation changes.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicQueueSettings'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClinicQueueUpdate'
+  /clinics/{clinicId}/queue/next:
+    parameters:
+      - $ref: '#/components/parameters/ClinicId'
+    post:
+      operationId: moveClinicQueueNext
+      tags:
+        - Reception
+      description: >-
+        Current owner/office assistant chooses a confirmed-present waiting patient under managed policy. Never mark an
+        absent person present or interrupt a consultation.
+      responses:
+        '200':
+          description: Current authorized result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffClinicQueue'
+        default:
+          $ref: '#/components/responses/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClinicQueueMoveNext'
 components:
   parameters:
     PushInstallationId: {"name": "installationId", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"}}
@@ -1376,25 +1765,88 @@ components:
     StaffClinicQueue:
       type: object
       additionalProperties: false
-      required: [queue, arrivalRequests, appointments, nextAfter]
+      required:
+        - queue
+        - arrivalRequests
+        - appointments
+        - nextAfter
       properties:
-        queue: {$ref: '#/components/schemas/ClinicQueue'}
-        arrivalRequests: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991, description: 'Clinic-wide unconfirmed current-day physical arrival requests. These are not public waiting counts.'}
+        queue:
+          $ref: '#/components/schemas/ClinicQueue'
+        arrivalRequests:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 9007199254740991
+          description: Clinic-wide unconfirmed current-day physical arrival requests. These are not public waiting counts.
         appointments:
           type: array
           maxItems: 50
-          items: {$ref: '#/components/schemas/StaffAppointment'}
-        nextAfter: {type: string, nullable: true, maxLength: 128, pattern: '^[A-Za-z0-9_-]+$'}
+          items:
+            $ref: '#/components/schemas/StaffAppointment'
+        nextAfter:
+          type: string
+          nullable: true
+          maxLength: 128
+          pattern: ^[A-Za-z0-9_-]+$
+        officeAppointments:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/OfficeAppointment'
+        queuePolicy:
+          type: string
+          enum:
+            - arrival
+            - managed
+        queueRevision:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 9007199254740990
+      description: >-
+        Current staff-authorized merged page of registered/office visits; both arrays share queue ordering and nextAfter
+        pagination. Contacts never enter the public queue projection.
     ClinicQueue:
       type: object
       additionalProperties: false
-      required: [clinicDay, waiting, inConsultation, generatedAt, refreshAfterSeconds]
+      required:
+        - clinicDay
+        - waiting
+        - inConsultation
+        - generatedAt
+        - refreshAfterSeconds
       properties:
-        clinicDay: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'}
-        waiting: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991, description: 'Physically checked-in patients across the whole clinic, excluding video and completed/cancelled records.'}
-        inConsultation: {type: integer, format: int64, minimum: 0, maximum: 9007199254740991}
-        generatedAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
-        refreshAfterSeconds: {type: integer, enum: [15]}
+        clinicDay:
+          type: string
+          pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+        waiting:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 9007199254740991
+          description: >-
+            Confirmed-present clinic patients, including office/walk-in records; excludes absent reservations and private
+            identities.
+        inConsultation:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 9007199254740991
+        generatedAt:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        refreshAfterSeconds:
+          type: integer
+          enum:
+            - 15
+        policy:
+          type: string
+          enum:
+            - arrival
+            - managed
     MyAppointmentQueue:
       type: object
       additionalProperties: false
@@ -1493,11 +1945,39 @@ components:
     AppointmentCreate:
       type: object
       additionalProperties: false
-      required: [slotId, confirmClinicAccess, requestId]
+      required:
+        - slotId
+        - confirmClinicAccess
+        - requestId
+        - patientName
+        - patientPhone
       properties:
-        slotId: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
-        confirmClinicAccess: {type: boolean, enum: [true]}
-        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
+        slotId:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        confirmClinicAccess:
+          type: boolean
+          enum:
+            - true
+        requestId:
+          type: string
+          minLength: 16
+          maxLength: 64
+          pattern: ^[a-zA-Z0-9_-]+$
+        patientName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: \S
+        patientPhone:
+          type: string
+          minLength: 8
+          maxLength: 16
+          pattern: ^\+[1-9][0-9]{6,14}$
+          description: Private clinic contact, never AI context or analytics. No SMS ownership verification in early access.
+      description: >-
+        Reserves the time immediately for the authenticated patient with the exact reviewed clinic contact snapshot. Office
+        booking confirmation and physical arrival are separate; no contact field is sent to AI.
     AppointmentClinic:
       type: object
       additionalProperties: false
@@ -1523,24 +2003,84 @@ components:
     PatientAppointment:
       type: object
       additionalProperties: false
-      required: [id, slotId, clinic, practitioner, startsAt, endsAt, kind, status, practitionerAvailable]
+      required:
+        - id
+        - slotId
+        - clinic
+        - practitioner
+        - startsAt
+        - endsAt
+        - kind
+        - status
+        - practitionerAvailable
       properties:
-        id: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
-        slotId: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
-        clinic: {$ref: '#/components/schemas/AppointmentClinic'}
-        practitioner: {$ref: '#/components/schemas/AppointmentPractitioner'}
-        startsAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
-        endsAt: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
-        kind: {type: string, enum: [clinic, video]}
+        id:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        slotId:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        clinic:
+          $ref: '#/components/schemas/AppointmentClinic'
+        practitioner:
+          $ref: '#/components/schemas/AppointmentPractitioner'
+        startsAt:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        endsAt:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        kind:
+          type: string
+          enum:
+            - clinic
+            - video
         status:
           type: string
-          description: Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.
-          enum: [scheduled, checked_in, in_consultation, completed, cancelled, no_show]
-        arrivalRequestedAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991, description: First patient arrival request; optional for pre-arrival API compatibility.}
-        checkedInAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991, description: First staff-confirmed physical arrival; optional for pre-arrival API compatibility.}
+          description: >-
+            Patient booking reserves immediately as scheduled. Office confirmation is optional in advance or combined with
+            reception check-in. Existing clinical workflow states remain unchanged.
+          enum:
+            - scheduled
+            - checked_in
+            - in_consultation
+            - completed
+            - cancelled
+            - no_show
+        arrivalRequestedAt:
+          type: integer
+          format: int64
+          nullable: true
+          minimum: 1
+          maximum: 9007199254740991
+          description: First patient arrival request; optional for pre-arrival API compatibility.
+        checkedInAt:
+          type: integer
+          format: int64
+          nullable: true
+          minimum: 1
+          maximum: 9007199254740991
+          description: First staff-confirmed physical arrival; optional for pre-arrival API compatibility.
         practitionerAvailable:
           type: boolean
-          description: Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared.
+          description: >-
+            Current assigned-practitioner access is still valid; false means the patient should contact the clinic for
+            handover, not that the record has disappeared.
+        bookingConfirmedAt:
+          type: integer
+          format: int64
+          nullable: true
+          minimum: 1
+          maximum: 9007199254740991
+          description: >-
+            First clinic booking confirmation, distinct from physical arrival. Missing/null means reserved without recorded
+            clinic confirmation.
+        cancellation:
+          $ref: '#/components/schemas/ClinicCancellation'
     ArrivalRequest:
       type: object
       additionalProperties: false
@@ -1550,9 +2090,30 @@ components:
     CheckInConfirmation:
       type: object
       additionalProperties: false
-      required: [confirmPresent]
+      required:
+        - confirmPresent
+        - patientPhone
       properties:
-        confirmPresent: {type: boolean, enum: [true], description: Receptionist or owner has verified physical patient presence.}
+        confirmPresent:
+          type: boolean
+          enum:
+            - true
+          description: Receptionist or owner has verified physical patient presence.
+        patientPhone:
+          type: string
+          minLength: 8
+          maxLength: 16
+          pattern: ^\+[1-9][0-9]{6,14}$
+          description: Private clinic contact, never AI context or analytics. No SMS ownership verification in early access.
+        patientName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: \S
+          description: Only needed for an older booking without a saved contact name.
+      description: >-
+        Current owner/office assistant matches the phone supplied at reception and asserts physical presence. Also confirms
+        the booking if not already confirmed; no pre-visit confirmation or phone OTP prerequisite.
     AppointmentPatientContact:
       type: object
       additionalProperties: false
@@ -1564,13 +2125,30 @@ components:
     StaffAppointment:
       type: object
       additionalProperties: false
-      required: [appointment, patient]
+      required:
+        - appointment
+        - patient
       properties:
-        appointment: {$ref: '#/components/schemas/PatientAppointment'}
-        patient: {$ref: '#/components/schemas/AppointmentPatientContact'}
+        appointment:
+          $ref: '#/components/schemas/PatientAppointment'
+        patient:
+          $ref: '#/components/schemas/AppointmentPatientContact'
         canManageConsultation:
           type: boolean
-          description: Server-computed current assigned-practitioner access for this viewer. Missing means false. Clinic ownership alone does not grant access; this is a UI capability hint and the server always rechecks transitions.
+          description: >-
+            Server-computed current assigned-practitioner access for this viewer. Missing means false. Clinic ownership
+            alone does not grant access; this is a UI capability hint and the server always rechecks transitions.
+        canConfirmBooking:
+          type: boolean
+          description: Current owner/office-assistant capability hint; server rechecks all writes.
+        canRejectBooking:
+          type: boolean
+        queueRank:
+          type: integer
+          format: int64
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          nullable: true
     StaffAppointmentPage:
       type: object
       additionalProperties: false
@@ -1704,12 +2282,30 @@ components:
     PublicClinic:
       type: object
       additionalProperties: false
-      required: [clinicId, slug, timezone, profile]
+      required:
+        - clinicId
+        - slug
+        - timezone
+        - profile
       properties:
-        clinicId: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991}
-        slug: {type: string, maxLength: 43}
-        timezone: {type: string, maxLength: 64}
-        profile: {$ref: '#/components/schemas/DirectoryProfile'}
+        clinicId:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        slug:
+          type: string
+          maxLength: 43
+        timezone:
+          type: string
+          maxLength: 64
+        profile:
+          $ref: '#/components/schemas/DirectoryProfile'
+        queuePolicy:
+          type: string
+          enum:
+            - arrival
+            - managed
     Health:
       type: object
       additionalProperties: false
@@ -1914,3 +2510,347 @@ components:
     AiPrepareBookingArguments: {"type": "object", "additionalProperties": false, "properties": {"slotRef": {"type": "string", "minLength": 8, "maxLength": 80, "pattern": "^[A-Za-z0-9_-]+$"}}, "required": ["slotRef"]}
     AiReadScheduleArguments: {"type": "object", "additionalProperties": false, "properties": {"clinicRef": {"type": "string", "minLength": 8, "maxLength": 80, "pattern": "^[A-Za-z0-9_-]+$"}, "day": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}}, "required": ["clinicRef", "day"]}
     AiAnswerProductArguments: {"type": "object", "additionalProperties": false, "properties": {"sourceRef": {"type": "string", "minLength": 8, "maxLength": 80, "pattern": "^[A-Za-z0-9_-]+$"}}, "required": ["sourceRef"]}
+    ClinicPatientContact:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - phone
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: \S
+        phone:
+          type: string
+          minLength: 8
+          maxLength: 16
+          pattern: ^\+[1-9][0-9]{6,14}$
+          description: Private clinic contact, never AI context or analytics. No SMS ownership verification in early access.
+    BookingConfirmation:
+      type: object
+      additionalProperties: false
+      required:
+        - confirmBooking
+        - requestId
+      properties:
+        confirmBooking:
+          type: boolean
+          enum:
+            - true
+        requestId:
+          type: string
+          minLength: 16
+          maxLength: 64
+          pattern: ^[a-zA-Z0-9_-]+$
+      description: Office confirmation can happen in advance. It never asserts physical presence or automatically joins the live queue.
+    ClinicBookingRejection:
+      type: object
+      additionalProperties: false
+      required:
+        - confirmPhoneFollowUp
+        - requestId
+      properties:
+        confirmPhoneFollowUp:
+          type: boolean
+          enum:
+            - true
+        requestId:
+          type: string
+          minLength: 16
+          maxLength: 64
+          pattern: ^[a-zA-Z0-9_-]+$
+      description: >-
+        Explicit clinic rejection/cancellation with manual phone follow-up. No call or SMS is automatically sent; the
+        original booking history is retained.
+    ClinicSlotReplacement:
+      type: object
+      additionalProperties: false
+      required:
+        - source
+        - appointmentId
+        - confirmReplacement
+        - confirmPhoneFollowUp
+      properties:
+        source:
+          type: string
+          enum:
+            - patient
+            - office
+        appointmentId:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        confirmReplacement:
+          type: boolean
+          enum:
+            - true
+        confirmPhoneFollowUp:
+          type: boolean
+          enum:
+            - true
+      description: >-
+        Explicitly replace one unarrived reservation in the same clinic and slot. Never replace a checked-in/in-consultation
+        patient or silently delete the old record.
+    OfficeAppointmentCreate:
+      type: object
+      additionalProperties: false
+      required:
+        - slotId
+        - contact
+        - confirmBooking
+        - confirmPresent
+        - requestId
+      properties:
+        slotId:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        contact:
+          $ref: '#/components/schemas/ClinicPatientContact'
+        confirmBooking:
+          type: boolean
+        confirmPresent:
+          type: boolean
+        requestId:
+          type: string
+          minLength: 16
+          maxLength: 64
+          pattern: ^[a-zA-Z0-9_-]+$
+        replacement:
+          $ref: '#/components/schemas/ClinicSlotReplacement'
+      description: >-
+        Owner/office-assistant intake only. A true presence assertion also confirms the appointment. No Firebase account is
+        created for a walk-in; an unverified phone never links to a global account.
+    ClinicCancellation:
+      type: object
+      additionalProperties: false
+      required:
+        - reason
+        - at
+        - phoneFollowUpRequired
+      properties:
+        reason:
+          type: string
+          enum:
+            - clinic_rejected
+            - slot_reassigned
+        at:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        phoneFollowUpRequired:
+          type: boolean
+    OfficeAppointment:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - clinicId
+        - slotId
+        - source
+        - contact
+        - practitioner
+        - startsAt
+        - endsAt
+        - timezone
+        - status
+        - bookingConfirmedAt
+        - checkedInAt
+        - canManageConsultation
+      properties:
+        id:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        clinicId:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        slotId:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        source:
+          type: string
+          enum:
+            - office
+            - walk_in
+        contact:
+          $ref: '#/components/schemas/ClinicPatientContact'
+        practitioner:
+          $ref: '#/components/schemas/AppointmentPractitioner'
+        startsAt:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        endsAt:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+        timezone:
+          type: string
+          maxLength: 64
+        status:
+          type: string
+          enum:
+            - scheduled
+            - checked_in
+            - in_consultation
+            - completed
+            - cancelled
+            - no_show
+        bookingConfirmedAt:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+          nullable: true
+        checkedInAt:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 9007199254740991
+          nullable: true
+        queueRank:
+          type: integer
+          format: int64
+          minimum: -9007199254740991
+          maximum: 9007199254740991
+          nullable: true
+        canManageConsultation:
+          type: boolean
+        cancellation:
+          $ref: '#/components/schemas/ClinicCancellation'
+      description: >-
+        Private clinic-owned office/walk-in record. It is not a Firebase user, a patient-owned appointment or a public queue
+        entry.
+    OfficeAppointmentPage:
+      type: object
+      additionalProperties: false
+      required:
+        - appointments
+        - nextAfter
+      properties:
+        appointments:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/OfficeAppointment'
+        nextAfter:
+          type: string
+          nullable: true
+          maxLength: 128
+          pattern: ^[A-Za-z0-9_-]+$
+    BookingPhoneLookup:
+      type: object
+      additionalProperties: false
+      required:
+        - phone
+      properties:
+        phone:
+          type: string
+          minLength: 8
+          maxLength: 16
+          pattern: ^\+[1-9][0-9]{6,14}$
+          description: Private clinic contact, never AI context or analytics. No SMS ownership verification in early access.
+    ClinicBookingLookup:
+      type: object
+      additionalProperties: false
+      required:
+        - appointments
+        - officeAppointments
+        - truncated
+      properties:
+        appointments:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/StaffAppointment'
+        officeAppointments:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/OfficeAppointment'
+        truncated:
+          type: boolean
+      description: >-
+        Current-clinic, staff-authorized active bookings only. Exact contact lookup is in the POST body, never URLs or
+        analytics.
+    ClinicQueueSettings:
+      type: object
+      additionalProperties: false
+      required:
+        - policy
+        - revision
+        - canEdit
+      properties:
+        policy:
+          type: string
+          enum:
+            - arrival
+            - managed
+        revision:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 9007199254740990
+        canEdit:
+          type: boolean
+    ClinicQueueUpdate:
+      type: object
+      additionalProperties: false
+      required:
+        - policy
+        - expectedRevision
+        - requestId
+      properties:
+        policy:
+          type: string
+          enum:
+            - arrival
+            - managed
+        expectedRevision:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 9007199254740990
+        requestId:
+          type: string
+          minLength: 16
+          maxLength: 64
+          pattern: ^[a-zA-Z0-9_-]+$
+      description: >-
+        Current owner only. Arrival policy follows physical check-in; managed policy permits office staff to choose the next
+        confirmed-present patient. Existing consultations are never interrupted.
+    ClinicQueueMoveNext:
+      type: object
+      additionalProperties: false
+      required:
+        - source
+        - appointmentId
+        - expectedRevision
+        - requestId
+      properties:
+        source:
+          type: string
+          enum:
+            - patient
+            - office
+        appointmentId:
+          type: string
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        expectedRevision:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 9007199254740990
+        requestId:
+          type: string
+          minLength: 16
+          maxLength: 64
+          pattern: ^[a-zA-Z0-9_-]+$
+      description: >-
+        Owner/office-assistant action for a confirmed-present waiting patient only, under managed policy. Stale revisions
+        fail for fresh review.

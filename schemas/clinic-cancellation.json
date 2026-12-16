@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reason",
+    "at",
+    "phoneFollowUpRequired"
+  ],
+  "properties": {
+    "reason": {
+      "type": "string",
+      "enum": [
+        "clinic_rejected",
+        "slot_reassigned"
+      ]
+    },
+    "at": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "phoneFollowUpRequired": {
+      "type": "boolean"
+    }
+  }
+}

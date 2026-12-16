@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "phone"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "\\S"
+    },
+    "phone": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 16,
+      "pattern": "^\\+[1-9][0-9]{6,14}$",
+      "description": "Private clinic contact, never AI context or analytics. No SMS ownership verification in early access."
+    }
+  }
+}

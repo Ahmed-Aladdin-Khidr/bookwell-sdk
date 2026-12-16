@@ -10,6 +10,7 @@ Name | Type
 `slug` | string
 `timezone` | string
 `profile` | [DirectoryProfile](DirectoryProfile.md)
+`queuePolicy` | string
 
 ## Example
 
@@ -22,6 +23,7 @@ const example = {
   "slug": null,
   "timezone": null,
   "profile": null,
+  "queuePolicy": null,
 } satisfies PublicClinic
 
 console.log(example)
