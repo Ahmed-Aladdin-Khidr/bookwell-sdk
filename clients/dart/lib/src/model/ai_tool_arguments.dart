@@ -27,6 +27,8 @@ class AiToolArguments {
      this.slotRef,
 
      this.day,
+
+     this.sourceRef,
   });
 
   @JsonKey(
@@ -77,6 +79,18 @@ class AiToolArguments {
 
 
 
+  @JsonKey(
+
+    name: r'sourceRef',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? sourceRef;
+
+
+
 
 
     @override
@@ -84,14 +98,16 @@ class AiToolArguments {
       other.field == field &&
       other.clinicRef == clinicRef &&
       other.slotRef == slotRef &&
-      other.day == day;
+      other.day == day &&
+      other.sourceRef == sourceRef;
 
     @override
     int get hashCode =>
         field.hashCode +
         clinicRef.hashCode +
         slotRef.hashCode +
-        day.hashCode;
+        day.hashCode +
+        sourceRef.hashCode;
 
   factory AiToolArguments.fromJson(Map<String, dynamic> json) => _$AiToolArgumentsFromJson(json);
 
