@@ -78,6 +78,8 @@ void main() {
       };
       expect(PatientAppointmentPage.fromJson(page).toJson(), page);
       for (final status in [
+        'pending_approval',
+        'rejected',
         'scheduled',
         'checked_in',
         'in_consultation',
@@ -109,6 +111,8 @@ void main() {
       final input = {
         'slotId': appointmentId,
         'confirmClinicAccess': true,
+        'confirmClinicApproval': true,
+        'patientPhone': '+12025550100',
         'requestId': 'synthetic-booking-request-01',
       };
       await api.bookAppointment(

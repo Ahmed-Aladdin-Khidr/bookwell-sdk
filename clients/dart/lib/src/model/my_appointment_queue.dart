@@ -142,8 +142,12 @@ class MyAppointmentQueue {
 }
 
 enum MyAppointmentQueueStatusEnum {
+@JsonValue(r'pending_approval')
+pendingApproval(r'pending_approval'),
 @JsonValue(r'scheduled')
 scheduled(r'scheduled'),
+@JsonValue(r'rejected')
+rejected(r'rejected'),
 @JsonValue(r'checked_in')
 checkedIn(r'checked_in'),
 @JsonValue(r'in_consultation')

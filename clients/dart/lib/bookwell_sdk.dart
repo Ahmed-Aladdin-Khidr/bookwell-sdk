@@ -45,6 +45,7 @@ export 'package:bookwell_sdk/src/model/appointment_create.dart';
 export 'package:bookwell_sdk/src/model/appointment_patient_contact.dart';
 export 'package:bookwell_sdk/src/model/appointment_practitioner.dart';
 export 'package:bookwell_sdk/src/model/arrival_request.dart';
+export 'package:bookwell_sdk/src/model/booking_approval_decision.dart';
 export 'package:bookwell_sdk/src/model/calendly_authorization.dart';
 export 'package:bookwell_sdk/src/model/calendly_connect_complete.dart';
 export 'package:bookwell_sdk/src/model/calendly_connect_start.dart';

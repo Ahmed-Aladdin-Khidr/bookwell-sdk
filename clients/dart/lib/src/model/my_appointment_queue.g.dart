@@ -180,7 +180,9 @@ Map<String, dynamic> _$MyAppointmentQueueToJson(MyAppointmentQueue instance) =>
     };
 
 const _$MyAppointmentQueueStatusEnumEnumMap = {
+  MyAppointmentQueueStatusEnum.pendingApproval: 'pending_approval',
   MyAppointmentQueueStatusEnum.scheduled: 'scheduled',
+  MyAppointmentQueueStatusEnum.rejected: 'rejected',
   MyAppointmentQueueStatusEnum.checkedIn: 'checked_in',
   MyAppointmentQueueStatusEnum.inConsultation: 'in_consultation',
   MyAppointmentQueueStatusEnum.completed: 'completed',

@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
   title: Bookwell clinic API
-  version: 0.18.0
+  version: 0.19.0
   description: >-
     Account, clinic workspace, availability and patient booking contract for the independent backend.
-    Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
+    Patient requests require a private contact phone and clinic owner/office-assistant approval. Arrival, check-in and physical consultation transitions are explicit separate operations. Queue projections exclude patient identities; video consultations follow separately.
     The recipient notification inbox uses private typed events and explicit read acknowledgement.
     Firebase authenticates users; server membership grants clinic permissions.
 servers:
@@ -819,6 +819,34 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/StaffAppointmentPage'}
         default: {$ref: '#/components/responses/ApiError'}
+  /clinics/{clinicId}/appointments/{appointmentId}/approval:
+    parameters:
+      - {$ref: '#/components/parameters/ClinicId'}
+      - name: appointmentId
+        in: path
+        required: true
+        schema: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
+    post:
+      operationId: decideAppointmentBooking
+      tags: [Reception]
+      description: >-
+        Current clinic owner or office assistant (the receptionist permission role) approves or rejects
+        a pending patient booking request. Patient, another clinic and practitioner-only access cannot decide.
+        Approval creates scheduled; rejection releases the slot. The first decision is retained and conflicting
+        or stale decisions fail. Current identity, membership, clinic and appointment state are rechecked atomically.
+        This is distinct from physical check-in and is never an AI tool or autonomous proposal action.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/BookingApprovalDecision'}
+      responses:
+        '200':
+          description: Current staff-authorized appointment after the first retained decision or safe replay.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StaffAppointment'}
+        default: {$ref: '#/components/responses/ApiError'}
   /clinics/{clinicId}/appointments/{appointmentId}/check-in:
     parameters:
       - {$ref: '#/components/parameters/ClinicId'}
@@ -1401,7 +1429,7 @@ components:
       required: [queue, status, position, practitionerAvailable, clinicianInConsultation, isCurrentClinicDay]
       properties:
         queue: {$ref: '#/components/schemas/ClinicQueue'}
-        status: {type: string, enum: [scheduled, checked_in, in_consultation, completed, cancelled, no_show]}
+        status: {type: string, enum: [pending_approval, scheduled, rejected, checked_in, in_consultation, completed, cancelled, no_show]}
         position: {type: integer, format: int64, minimum: 1, maximum: 9007199254740991, nullable: true, description: 'Own one-based position in the assigned clinician queue only; null before check-in, outside the appointment day, on handover, after start or in any terminal state.'}
         practitionerAvailable: {type: boolean}
         clinicianInConsultation: {type: boolean, description: 'Whether the assigned clinician is currently with a patient; never an identity or consultation record.'}
@@ -1493,10 +1521,24 @@ components:
     AppointmentCreate:
       type: object
       additionalProperties: false
-      required: [slotId, confirmClinicAccess, requestId]
+      required: [slotId, confirmClinicAccess, confirmClinicApproval, patientPhone, requestId]
       properties:
         slotId: {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'}
         confirmClinicAccess: {type: boolean, enum: [true]}
+        confirmClinicApproval:
+          type: boolean
+          enum: [true]
+          description: Client shows that submission is a request requiring clinic approval, not a confirmed booking. Older clients must upgrade before creating requests.
+        patientPhone:
+          type: string
+          minLength: 8
+          maxLength: 16
+          pattern: '^\+[1-9][0-9]{6,14}$'
+          description: Required appointment contact number in international format. Private clinic contact data, never AI context or analytics. Ownership is not SMS-verified.
+        patientName:
+          type: string
+          maxLength: 100
+          description: Optional patient-provided contact name for this request; missing or empty is allowed. Never AI context or analytics.
         requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
     AppointmentClinic:
       type: object
@@ -1534,13 +1576,20 @@ components:
         kind: {type: string, enum: [clinic, video]}
         status:
           type: string
-          description: Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.
-          enum: [scheduled, checked_in, in_consultation, completed, cancelled, no_show]
+          description: New booking requests create pending_approval and reserve their slot. Owner or office-assistant approval creates scheduled; rejection creates rejected and releases the slot. Historical scheduled appointments remain approved. Physical arrival and consultation transitions require approval.
+          enum: [pending_approval, scheduled, rejected, checked_in, in_consultation, completed, cancelled, no_show]
         arrivalRequestedAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991, description: First patient arrival request; optional for pre-arrival API compatibility.}
         checkedInAt: {type: integer, format: int64, nullable: true, minimum: 1, maximum: 9007199254740991, description: First staff-confirmed physical arrival; optional for pre-arrival API compatibility.}
         practitionerAvailable:
           type: boolean
           description: Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared.
+    BookingApprovalDecision:
+      type: object
+      additionalProperties: false
+      required: [decision, requestId]
+      properties:
+        decision: {type: string, enum: [approve, reject]}
+        requestId: {type: string, minLength: 16, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
     ArrivalRequest:
       type: object
       additionalProperties: false
@@ -1568,6 +1617,9 @@ components:
       properties:
         appointment: {$ref: '#/components/schemas/PatientAppointment'}
         patient: {$ref: '#/components/schemas/AppointmentPatientContact'}
+        canApproveBooking:
+          type: boolean
+          description: Current owner or office-assistant permission for a pending request. Missing means false; the server always rechecks before deciding.
         canManageConsultation:
           type: boolean
           description: Server-computed current assigned-practitioner access for this viewer. Missing means false. Clinic ownership alone does not grant access; this is a UI capability hint and the server always rechecks transitions.

@@ -257,7 +257,9 @@ const _$PatientAppointmentKindEnumEnumMap = {
 };
 
 const _$PatientAppointmentStatusEnumEnumMap = {
+  PatientAppointmentStatusEnum.pendingApproval: 'pending_approval',
   PatientAppointmentStatusEnum.scheduled: 'scheduled',
+  PatientAppointmentStatusEnum.rejected: 'rejected',
   PatientAppointmentStatusEnum.checkedIn: 'checked_in',
   PatientAppointmentStatusEnum.inConsultation: 'in_consultation',
   PatientAppointmentStatusEnum.completed: 'completed',

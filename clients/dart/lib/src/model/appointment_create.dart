@@ -24,6 +24,12 @@ class AppointmentCreate {
 
     required  this.confirmClinicAccess,
 
+    required  this.confirmClinicApproval,
+
+    required  this.patientPhone,
+
+     this.patientName,
+
     required  this.requestId,
   });
 
@@ -51,6 +57,45 @@ class AppointmentCreate {
 
 
 
+      /// Client shows that submission is a request requiring clinic approval, not a confirmed booking. Older clients must upgrade before creating requests.
+  @JsonKey(
+
+    name: r'confirmClinicApproval',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final bool confirmClinicApproval;
+
+
+
+      /// Required appointment contact number in international format. Private clinic contact data, never AI context or analytics. Ownership is not SMS-verified.
+  @JsonKey(
+
+    name: r'patientPhone',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final String patientPhone;
+
+
+
+      /// Optional patient-provided contact name for this request; missing or empty is allowed. Never AI context or analytics.
+  @JsonKey(
+
+    name: r'patientName',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? patientName;
+
+
+
   @JsonKey(
 
     name: r'requestId',
@@ -69,12 +114,18 @@ class AppointmentCreate {
     bool operator ==(Object other) => identical(this, other) || other is AppointmentCreate &&
       other.slotId == slotId &&
       other.confirmClinicAccess == confirmClinicAccess &&
+      other.confirmClinicApproval == confirmClinicApproval &&
+      other.patientPhone == patientPhone &&
+      other.patientName == patientName &&
       other.requestId == requestId;
 
     @override
     int get hashCode =>
         slotId.hashCode +
         confirmClinicAccess.hashCode +
+        confirmClinicApproval.hashCode +
+        patientPhone.hashCode +
+        patientName.hashCode +
         requestId.hashCode;
 
   factory AppointmentCreate.fromJson(Map<String, dynamic> json) => _$AppointmentCreateFromJson(json);

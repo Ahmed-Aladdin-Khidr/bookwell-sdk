@@ -133,9 +133,11 @@
           },
           "status": {
             "type": "string",
-            "description": "Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.",
+            "description": "New booking requests create pending_approval and reserve their slot. Owner or office-assistant approval creates scheduled; rejection creates rejected and releases the slot. Historical scheduled appointments remain approved. Physical arrival and consultation transitions require approval.",
             "enum": [
+              "pending_approval",
               "scheduled",
+              "rejected",
               "checked_in",
               "in_consultation",
               "completed",

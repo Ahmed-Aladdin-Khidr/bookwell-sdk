@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **startsAt** | **int** |  |
 **endsAt** | **int** |  |
 **kind** | **String** |  |
-**status** | **String** | Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions. |
+**status** | **String** | New booking requests create pending_approval and reserve their slot. Owner or office-assistant approval creates scheduled; rejection creates rejected and releases the slot. Historical scheduled appointments remain approved. Physical arrival and consultation transitions require approval. |
 **arrivalRequestedAt** | **int** | First patient arrival request; optional for pre-arrival API compatibility. | [optional]
 **checkedInAt** | **int** | First staff-confirmed physical arrival; optional for pre-arrival API compatibility. | [optional]
 **practitionerAvailable** | **bool** | Current assigned-practitioner access is still valid; false means the patient should contact the clinic for handover, not that the record has disappeared. |

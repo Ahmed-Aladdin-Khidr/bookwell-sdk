@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -294,6 +294,11 @@
       "types": "./validators/ai-provider-disclosure.d.mts",
       "default": "./validators/ai-provider-disclosure.mjs"
     },
-    "./schemas/ai-provider-disclosure.json": "./schemas/ai-provider-disclosure.json"
+    "./schemas/ai-provider-disclosure.json": "./schemas/ai-provider-disclosure.json",
+    "./validators/booking-approval-decision": {
+      "types": "./validators/booking-approval-decision.d.mts",
+      "default": "./validators/booking-approval-decision.mjs"
+    },
+    "./schemas/booking-approval-decision.json": "./schemas/booking-approval-decision.json"
   }
 }

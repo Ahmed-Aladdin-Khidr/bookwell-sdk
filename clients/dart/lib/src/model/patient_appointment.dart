@@ -133,7 +133,7 @@ class PatientAppointment {
 
 
 
-      /// Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.
+      /// New booking requests create pending_approval and reserve their slot. Owner or office-assistant approval creates scheduled; rejection creates rejected and releases the slot. Historical scheduled appointments remain approved. Physical arrival and consultation transitions require approval.
   @JsonKey(
 
     name: r'status',
@@ -245,10 +245,14 @@ String toString() => value;
 }
 
 
-/// Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.
+/// New booking requests create pending_approval and reserve their slot. Owner or office-assistant approval creates scheduled; rejection creates rejected and releases the slot. Historical scheduled appointments remain approved. Physical arrival and consultation transitions require approval.
 enum PatientAppointmentStatusEnum {
+@JsonValue(r'pending_approval')
+pendingApproval(r'pending_approval'),
 @JsonValue(r'scheduled')
 scheduled(r'scheduled'),
+@JsonValue(r'rejected')
+rejected(r'rejected'),
 @JsonValue(r'checked_in')
 checkedIn(r'checked_in'),
 @JsonValue(r'in_consultation')

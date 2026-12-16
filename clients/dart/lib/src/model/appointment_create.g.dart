@@ -11,6 +11,12 @@ abstract class _$AppointmentCreateCWProxy {
 
   AppointmentCreate confirmClinicAccess(bool confirmClinicAccess);
 
+  AppointmentCreate confirmClinicApproval(bool confirmClinicApproval);
+
+  AppointmentCreate patientPhone(String patientPhone);
+
+  AppointmentCreate patientName(String? patientName);
+
   AppointmentCreate requestId(String requestId);
 
   /// Creates a new instance with the provided field values.
@@ -24,6 +30,9 @@ abstract class _$AppointmentCreateCWProxy {
   AppointmentCreate call({
     String slotId,
     bool confirmClinicAccess,
+    bool confirmClinicApproval,
+    String patientPhone,
+    String? patientName,
     String requestId,
   });
 }
@@ -43,6 +52,18 @@ class _$AppointmentCreateCWProxyImpl implements _$AppointmentCreateCWProxy {
       call(confirmClinicAccess: confirmClinicAccess);
 
   @override
+  AppointmentCreate confirmClinicApproval(bool confirmClinicApproval) =>
+      call(confirmClinicApproval: confirmClinicApproval);
+
+  @override
+  AppointmentCreate patientPhone(String patientPhone) =>
+      call(patientPhone: patientPhone);
+
+  @override
+  AppointmentCreate patientName(String? patientName) =>
+      call(patientName: patientName);
+
+  @override
   AppointmentCreate requestId(String requestId) => call(requestId: requestId);
 
   /// Creates a new instance with the provided field values.
@@ -57,6 +78,9 @@ class _$AppointmentCreateCWProxyImpl implements _$AppointmentCreateCWProxy {
   AppointmentCreate call({
     Object? slotId = const $CopyWithPlaceholder(),
     Object? confirmClinicAccess = const $CopyWithPlaceholder(),
+    Object? confirmClinicApproval = const $CopyWithPlaceholder(),
+    Object? patientPhone = const $CopyWithPlaceholder(),
+    Object? patientName = const $CopyWithPlaceholder(),
     Object? requestId = const $CopyWithPlaceholder(),
   }) {
     return AppointmentCreate(
@@ -70,6 +94,21 @@ class _$AppointmentCreateCWProxyImpl implements _$AppointmentCreateCWProxy {
           ? _value.confirmClinicAccess
           // ignore: cast_nullable_to_non_nullable
           : confirmClinicAccess as bool,
+      confirmClinicApproval:
+          confirmClinicApproval == const $CopyWithPlaceholder() ||
+              confirmClinicApproval == null
+          ? _value.confirmClinicApproval
+          // ignore: cast_nullable_to_non_nullable
+          : confirmClinicApproval as bool,
+      patientPhone:
+          patientPhone == const $CopyWithPlaceholder() || patientPhone == null
+          ? _value.patientPhone
+          // ignore: cast_nullable_to_non_nullable
+          : patientPhone as String,
+      patientName: patientName == const $CopyWithPlaceholder()
+          ? _value.patientName
+          // ignore: cast_nullable_to_non_nullable
+          : patientName as String?,
       requestId: requestId == const $CopyWithPlaceholder() || requestId == null
           ? _value.requestId
           // ignore: cast_nullable_to_non_nullable
@@ -94,7 +133,13 @@ AppointmentCreate _$AppointmentCreateFromJson(Map<String, dynamic> json) =>
     $checkedCreate('AppointmentCreate', json, ($checkedConvert) {
       $checkKeys(
         json,
-        requiredKeys: const ['slotId', 'confirmClinicAccess', 'requestId'],
+        requiredKeys: const [
+          'slotId',
+          'confirmClinicAccess',
+          'confirmClinicApproval',
+          'patientPhone',
+          'requestId',
+        ],
       );
       final val = AppointmentCreate(
         slotId: $checkedConvert('slotId', (v) => v as String),
@@ -102,6 +147,12 @@ AppointmentCreate _$AppointmentCreateFromJson(Map<String, dynamic> json) =>
           'confirmClinicAccess',
           (v) => v as bool,
         ),
+        confirmClinicApproval: $checkedConvert(
+          'confirmClinicApproval',
+          (v) => v as bool,
+        ),
+        patientPhone: $checkedConvert('patientPhone', (v) => v as String),
+        patientName: $checkedConvert('patientName', (v) => v as String?),
         requestId: $checkedConvert('requestId', (v) => v as String),
       );
       return val;
@@ -111,5 +162,8 @@ Map<String, dynamic> _$AppointmentCreateToJson(AppointmentCreate instance) =>
     <String, dynamic>{
       'slotId': instance.slotId,
       'confirmClinicAccess': instance.confirmClinicAccess,
+      'confirmClinicApproval': instance.confirmClinicApproval,
+      'patientPhone': instance.patientPhone,
+      'patientName': ?instance.patientName,
       'requestId': instance.requestId,
     };

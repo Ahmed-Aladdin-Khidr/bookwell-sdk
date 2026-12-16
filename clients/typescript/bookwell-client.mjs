@@ -978,6 +978,8 @@ var AnalyticsApi = class extends BaseAPI {
 function instanceOfAppointmentCreate(value) {
   if (!("slotId" in value) || value["slotId"] === void 0) return false;
   if (!("confirmClinicAccess" in value) || value["confirmClinicAccess"] === void 0) return false;
+  if (!("confirmClinicApproval" in value) || value["confirmClinicApproval"] === void 0) return false;
+  if (!("patientPhone" in value) || value["patientPhone"] === void 0) return false;
   if (!("requestId" in value) || value["requestId"] === void 0) return false;
   return true;
 }
@@ -991,6 +993,9 @@ function AppointmentCreateFromJSONTyped(json, ignoreDiscriminator) {
   return {
     "slotId": json["slotId"],
     "confirmClinicAccess": json["confirmClinicAccess"],
+    "confirmClinicApproval": json["confirmClinicApproval"],
+    "patientPhone": json["patientPhone"],
+    "patientName": json["patientName"] == null ? void 0 : json["patientName"],
     "requestId": json["requestId"]
   };
 }
@@ -1004,6 +1009,9 @@ function AppointmentCreateToJSONTyped(value, ignoreDiscriminator = false) {
   return {
     "slotId": value["slotId"],
     "confirmClinicAccess": value["confirmClinicAccess"],
+    "confirmClinicApproval": value["confirmClinicApproval"],
+    "patientPhone": value["patientPhone"],
+    "patientName": value["patientName"],
     "requestId": value["requestId"]
   };
 }
@@ -1125,7 +1133,9 @@ var PatientAppointmentKindEnum = {
   Video: "video"
 };
 var PatientAppointmentStatusEnum = {
+  PendingApproval: "pending_approval",
   Scheduled: "scheduled",
+  Rejected: "rejected",
   CheckedIn: "checked_in",
   InConsultation: "in_consultation",
   Completed: "completed",
@@ -2551,6 +2561,7 @@ function StaffAppointmentFromJSONTyped(json, ignoreDiscriminator) {
   return {
     "appointment": PatientAppointmentFromJSON(json["appointment"]),
     "patient": AppointmentPatientContactFromJSON(json["patient"]),
+    "canApproveBooking": json["canApproveBooking"] == null ? void 0 : json["canApproveBooking"],
     "canManageConsultation": json["canManageConsultation"] == null ? void 0 : json["canManageConsultation"]
   };
 }
@@ -2564,6 +2575,7 @@ function StaffAppointmentToJSONTyped(value, ignoreDiscriminator = false) {
   return {
     "appointment": PatientAppointmentToJSON(value["appointment"]),
     "patient": AppointmentPatientContactToJSON(value["patient"]),
+    "canApproveBooking": value["canApproveBooking"],
     "canManageConsultation": value["canManageConsultation"]
   };
 }
@@ -4458,7 +4470,9 @@ function ClinicQueueToJSONTyped(value, ignoreDiscriminator = false) {
 
 // clients/typescript/src/models/MyAppointmentQueue.ts
 var MyAppointmentQueueStatusEnum = {
+  PendingApproval: "pending_approval",
   Scheduled: "scheduled",
+  Rejected: "rejected",
   CheckedIn: "checked_in",
   InConsultation: "in_consultation",
   Completed: "completed",
@@ -4676,6 +4690,41 @@ var QueueApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/BookingApprovalDecision.ts
+var BookingApprovalDecisionDecisionEnum = {
+  Approve: "approve",
+  Reject: "reject"
+};
+function instanceOfBookingApprovalDecision(value) {
+  if (!("decision" in value) || value["decision"] === void 0) return false;
+  if (!("requestId" in value) || value["requestId"] === void 0) return false;
+  return true;
+}
+function BookingApprovalDecisionFromJSON(json) {
+  return BookingApprovalDecisionFromJSONTyped(json, false);
+}
+function BookingApprovalDecisionFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "decision": json["decision"],
+    "requestId": json["requestId"]
+  };
+}
+function BookingApprovalDecisionToJSON(json) {
+  return BookingApprovalDecisionToJSONTyped(json, false);
+}
+function BookingApprovalDecisionToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "decision": value["decision"],
+    "requestId": value["requestId"]
+  };
+}
+
 // clients/typescript/src/models/CheckInConfirmation.ts
 function instanceOfCheckInConfirmation(value) {
   if (!("confirmPresent" in value) || value["confirmPresent"] === void 0) return false;
@@ -4793,6 +4842,64 @@ var ReceptionApi = class extends BaseAPI {
    */
   async confirmAppointmentCheckIn(requestParameters, initOverrides) {
     const response = await this.confirmAppointmentCheckInRaw(requestParameters, initOverrides);
+    return await response.value();
+  }
+  /**
+   * Creates request options for decideAppointmentBooking without sending the request
+   */
+  async decideAppointmentBookingRequestOpts(requestParameters) {
+    if (requestParameters["clinicId"] == null) {
+      throw new RequiredError(
+        "clinicId",
+        'Required parameter "clinicId" was null or undefined when calling decideAppointmentBooking().'
+      );
+    }
+    if (requestParameters["appointmentId"] == null) {
+      throw new RequiredError(
+        "appointmentId",
+        'Required parameter "appointmentId" was null or undefined when calling decideAppointmentBooking().'
+      );
+    }
+    if (requestParameters["bookingApprovalDecision"] == null) {
+      throw new RequiredError(
+        "bookingApprovalDecision",
+        'Required parameter "bookingApprovalDecision" was null or undefined when calling decideAppointmentBooking().'
+      );
+    }
+    const queryParameters = {};
+    const headerParameters = {};
+    headerParameters["Content-Type"] = "application/json";
+    if (this.configuration && this.configuration.accessToken) {
+      const token = this.configuration.accessToken;
+      const tokenString = await token("FirebaseBearer", []);
+      if (tokenString) {
+        headerParameters["Authorization"] = `Bearer ${tokenString}`;
+      }
+    }
+    let urlPath = `/clinics/{clinicId}/appointments/{appointmentId}/approval`;
+    urlPath = urlPath.replace("{clinicId}", encodeURIComponent(String(requestParameters["clinicId"])));
+    urlPath = urlPath.replace("{appointmentId}", encodeURIComponent(String(requestParameters["appointmentId"])));
+    return {
+      path: urlPath,
+      method: "POST",
+      headers: headerParameters,
+      query: queryParameters,
+      body: BookingApprovalDecisionToJSON(requestParameters["bookingApprovalDecision"])
+    };
+  }
+  /**
+   * Current clinic owner or office assistant (the receptionist permission role) approves or rejects a pending patient booking request. Patient, another clinic and practitioner-only access cannot decide. Approval creates scheduled; rejection releases the slot. The first decision is retained and conflicting or stale decisions fail. Current identity, membership, clinic and appointment state are rechecked atomically. This is distinct from physical check-in and is never an AI tool or autonomous proposal action.
+   */
+  async decideAppointmentBookingRaw(requestParameters, initOverrides) {
+    const requestOptions = await this.decideAppointmentBookingRequestOpts(requestParameters);
+    const response = await this.request(requestOptions, initOverrides);
+    return new JSONApiResponse(response, (jsonValue) => StaffAppointmentFromJSON(jsonValue));
+  }
+  /**
+   * Current clinic owner or office assistant (the receptionist permission role) approves or rejects a pending patient booking request. Patient, another clinic and practitioner-only access cannot decide. Approval creates scheduled; rejection releases the slot. The first decision is retained and conflicting or stale decisions fail. Current identity, membership, clinic and appointment state are rechecked atomically. This is distinct from physical check-in and is never an AI tool or autonomous proposal action.
+   */
+  async decideAppointmentBooking(requestParameters, initOverrides) {
+    const response = await this.decideAppointmentBookingRaw(requestParameters, initOverrides);
     return await response.value();
   }
   /**
@@ -6911,6 +7018,11 @@ export {
   BASE_PATH,
   BaseAPI,
   BlobApiResponse,
+  BookingApprovalDecisionDecisionEnum,
+  BookingApprovalDecisionFromJSON,
+  BookingApprovalDecisionFromJSONTyped,
+  BookingApprovalDecisionToJSON,
+  BookingApprovalDecisionToJSONTyped,
   COLLECTION_FORMATS,
   CalendlyApi,
   CalendlyAuthorizationFromJSON,
@@ -7271,6 +7383,7 @@ export {
   instanceOfAppointmentPatientContact,
   instanceOfAppointmentPractitioner,
   instanceOfArrivalRequest,
+  instanceOfBookingApprovalDecision,
   instanceOfCalendlyAuthorization,
   instanceOfCalendlyConnectComplete,
   instanceOfCalendlyConnectStart,

@@ -10,6 +10,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**confirmAppointmentCheckIn**](ReceptionApi.md#confirmappointmentcheckin) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/check-in |
+[**decideAppointmentBooking**](ReceptionApi.md#decideappointmentbooking) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/approval |
 [**getClinicAppointment**](ReceptionApi.md#getclinicappointment) | **GET** /clinics/{clinicId}/appointments/{appointmentId} |
 [**getClinicAppointments**](ReceptionApi.md#getclinicappointments) | **GET** /clinics/{clinicId}/appointments |
 
@@ -45,6 +46,53 @@ Name | Type | Description  | Notes
  **clinicId** | **int**|  |
  **appointmentId** | **String**|  |
  **checkInConfirmation** | [**CheckInConfirmation**](CheckInConfirmation.md)|  |
+
+### Return type
+
+[**StaffAppointment**](StaffAppointment.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **decideAppointmentBooking**
+> StaffAppointment decideAppointmentBooking(clinicId, appointmentId, bookingApprovalDecision)
+
+
+
+Current clinic owner or office assistant (the receptionist permission role) approves or rejects a pending patient booking request. Patient, another clinic and practitioner-only access cannot decide. Approval creates scheduled; rejection releases the slot. The first decision is retained and conflicting or stale decisions fail. Current identity, membership, clinic and appointment state are rechecked atomically. This is distinct from physical check-in and is never an AI tool or autonomous proposal action.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getReceptionApi();
+final int clinicId = 789; // int |
+final String appointmentId = appointmentId_example; // String |
+final BookingApprovalDecision bookingApprovalDecision = ; // BookingApprovalDecision |
+
+try {
+    final response = api.decideAppointmentBooking(clinicId, appointmentId, bookingApprovalDecision);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ReceptionApi->decideAppointmentBooking: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clinicId** | **int**|  |
+ **appointmentId** | **String**|  |
+ **bookingApprovalDecision** | [**BookingApprovalDecision**](BookingApprovalDecision.md)|  |
 
 ### Return type
 

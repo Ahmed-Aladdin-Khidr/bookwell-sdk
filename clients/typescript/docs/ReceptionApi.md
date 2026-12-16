@@ -5,6 +5,7 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**confirmAppointmentCheckIn**](ReceptionApi.md#confirmappointmentcheckin) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/check-in |  |
+| [**decideAppointmentBooking**](ReceptionApi.md#decideappointmentbooking) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/approval |  |
 | [**getClinicAppointment**](ReceptionApi.md#getclinicappointment) | **GET** /clinics/{clinicId}/appointments/{appointmentId} |  |
 | [**getClinicAppointments**](ReceptionApi.md#getclinicappointments) | **GET** /clinics/{clinicId}/appointments |  |
 
@@ -83,6 +84,84 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Staff-authorized appointment with confirmed arrival and retained history. |  -  |
+| **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## decideAppointmentBooking
+
+> StaffAppointment decideAppointmentBooking(clinicId, appointmentId, bookingApprovalDecision)
+
+
+
+Current clinic owner or office assistant (the receptionist permission role) approves or rejects a pending patient booking request. Patient, another clinic and practitioner-only access cannot decide. Approval creates scheduled; rejection releases the slot. The first decision is retained and conflicting or stale decisions fail. Current identity, membership, clinic and appointment state are rechecked atomically. This is distinct from physical check-in and is never an AI tool or autonomous proposal action.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ReceptionApi,
+} from '@aladdin/bookwell-client';
+import type { DecideAppointmentBookingRequest } from '@aladdin/bookwell-client';
+
+async function example() {
+  console.log("🚀 Testing @aladdin/bookwell-client SDK...");
+  const config = new Configuration({
+    // Configure HTTP bearer authorization: FirebaseBearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ReceptionApi(config);
+
+  const body = {
+    // number
+    clinicId: 789,
+    // string
+    appointmentId: appointmentId_example,
+    // BookingApprovalDecision
+    bookingApprovalDecision: ...,
+  } satisfies DecideAppointmentBookingRequest;
+
+  try {
+    const data = await api.decideAppointmentBooking(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clinicId** | `number` |  | [Defaults to `undefined`] |
+| **appointmentId** | `string` |  | [Defaults to `undefined`] |
+| **bookingApprovalDecision** | [BookingApprovalDecision](BookingApprovalDecision.md) |  | |
+
+### Return type
+
+[**StaffAppointment**](StaffAppointment.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Current staff-authorized appointment after the first retained decision or safe replay. |  -  |
 | **0** | Safe categorical error without SQL, tokens, credentials or patient details. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

@@ -19,6 +19,7 @@ export * from './AppointmentCreate';
 export * from './AppointmentPatientContact';
 export * from './AppointmentPractitioner';
 export * from './ArrivalRequest';
+export * from './BookingApprovalDecision';
 export * from './CalendlyAuthorization';
 export * from './CalendlyConnectComplete';
 export * from './CalendlyConnectStart';

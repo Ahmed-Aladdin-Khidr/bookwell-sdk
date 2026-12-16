@@ -9,6 +9,7 @@ import 'package:bookwell_sdk/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:bookwell_sdk/src/model/api_error.dart';
+import 'package:bookwell_sdk/src/model/booking_approval_decision.dart';
 import 'package:bookwell_sdk/src/model/check_in_confirmation.dart';
 import 'package:bookwell_sdk/src/model/staff_appointment.dart';
 import 'package:bookwell_sdk/src/model/staff_appointment_page.dart';
@@ -70,6 +71,107 @@ class ReceptionApi {
 
     try {
       _bodyData = jsonEncode(checkInConfirmation);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    StaffAppointment? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<StaffAppointment, StaffAppointment>(rawData, 'StaffAppointment', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StaffAppointment>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// decideAppointmentBooking
+  /// Current clinic owner or office assistant (the receptionist permission role) approves or rejects a pending patient booking request. Patient, another clinic and practitioner-only access cannot decide. Approval creates scheduled; rejection releases the slot. The first decision is retained and conflicting or stale decisions fail. Current identity, membership, clinic and appointment state are rechecked atomically. This is distinct from physical check-in and is never an AI tool or autonomous proposal action.
+  ///
+  /// Parameters:
+  /// * [clinicId]
+  /// * [appointmentId]
+  /// * [bookingApprovalDecision]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [StaffAppointment] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<StaffAppointment>> decideAppointmentBooking({
+    required int clinicId,
+    required String appointmentId,
+    required BookingApprovalDecision bookingApprovalDecision,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/clinics/{clinicId}/appointments/{appointmentId}/approval'.replaceAll('{' r'clinicId' '}', Uri.encodeComponent(clinicId.toString()),).replaceAll('{' r'appointmentId' '}', Uri.encodeComponent(appointmentId.toString()),);
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'FirebaseBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(bookingApprovalDecision);
 
     } catch(error, stackTrace) {
       throw DioException(

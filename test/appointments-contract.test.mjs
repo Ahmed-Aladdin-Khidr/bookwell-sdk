@@ -5,7 +5,7 @@ import validateAppointment from '../validators/patient-appointment.mjs';
 import validatePage from '../validators/patient-appointment-page.mjs';
 import {AppointmentsApi, Configuration} from '@aladdin/bookwell-contract/client';
 const id='11111111-1111-4111-8111-111111111111';
-const create={slotId:id,confirmClinicAccess:true,requestId:'synthetic-booking-request-01'};
+const create={slotId:id,confirmClinicAccess:true,confirmClinicApproval:true,patientPhone:'+12025550100',requestId:'synthetic-booking-request-01'};
 const appointment={id,slotId:id,clinic:{clinicId:7,slug:'clinic-'+id,name:'Synthetic public clinic',nameAr:'عيادة تجريبية',location:'Synthetic city',locationAr:'مدينة تجريبية',publicPhone:'',publicEmail:'desk@example.invalid',timezone:'Africa/Cairo'},practitioner:{publicName:'Synthetic clinician',publicNameAr:'ممارس تجريبي'},startsAt:1800000000000,endsAt:1800001800000,kind:'clinic',status:'scheduled',practitionerAvailable:true};
 test('booking needs explicit clinic-access consent and a stable bounded intent, never a client identity or role',()=>{
  assert.equal(validateCreate(create),true);
@@ -22,7 +22,7 @@ test('patient projections keep public clinic contact snapshots separate from int
  assert.equal(validateAppointment({...appointment,status:'unrecognised'}),false);
  assert.equal(validatePage({appointments:Array(51).fill(appointment),nextAfter:null}),false);
  assert.equal(validatePage({appointments:[],nextAfter:'https://private.invalid/'}),false);
- for(const status of ['scheduled','checked_in','in_consultation','completed','cancelled','no_show'])assert.equal(validateAppointment({...appointment,status}),true);
+ for(const status of ['pending_approval','rejected','scheduled','checked_in','in_consultation','completed','cancelled','no_show'])assert.equal(validateAppointment({...appointment,status}),true);
 });
 test('generated booking, owned listing/detail and cancellation consistently use the bearer boundary and fixed route',async()=>{
  const calls=[];let tokenReads=0;

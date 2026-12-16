@@ -11,6 +11,8 @@ abstract class _$StaffAppointmentCWProxy {
 
   StaffAppointment patient(AppointmentPatientContact patient);
 
+  StaffAppointment canApproveBooking(bool? canApproveBooking);
+
   StaffAppointment canManageConsultation(bool? canManageConsultation);
 
   /// Creates a new instance with the provided field values.
@@ -24,6 +26,7 @@ abstract class _$StaffAppointmentCWProxy {
   StaffAppointment call({
     PatientAppointment appointment,
     AppointmentPatientContact patient,
+    bool? canApproveBooking,
     bool? canManageConsultation,
   });
 }
@@ -44,6 +47,10 @@ class _$StaffAppointmentCWProxyImpl implements _$StaffAppointmentCWProxy {
       call(patient: patient);
 
   @override
+  StaffAppointment canApproveBooking(bool? canApproveBooking) =>
+      call(canApproveBooking: canApproveBooking);
+
+  @override
   StaffAppointment canManageConsultation(bool? canManageConsultation) =>
       call(canManageConsultation: canManageConsultation);
 
@@ -59,6 +66,7 @@ class _$StaffAppointmentCWProxyImpl implements _$StaffAppointmentCWProxy {
   StaffAppointment call({
     Object? appointment = const $CopyWithPlaceholder(),
     Object? patient = const $CopyWithPlaceholder(),
+    Object? canApproveBooking = const $CopyWithPlaceholder(),
     Object? canManageConsultation = const $CopyWithPlaceholder(),
   }) {
     return StaffAppointment(
@@ -71,6 +79,10 @@ class _$StaffAppointmentCWProxyImpl implements _$StaffAppointmentCWProxy {
           ? _value.patient
           // ignore: cast_nullable_to_non_nullable
           : patient as AppointmentPatientContact,
+      canApproveBooking: canApproveBooking == const $CopyWithPlaceholder()
+          ? _value.canApproveBooking
+          // ignore: cast_nullable_to_non_nullable
+          : canApproveBooking as bool?,
       canManageConsultation:
           canManageConsultation == const $CopyWithPlaceholder()
           ? _value.canManageConsultation
@@ -103,6 +115,10 @@ StaffAppointment _$StaffAppointmentFromJson(Map<String, dynamic> json) =>
           'patient',
           (v) => AppointmentPatientContact.fromJson(v as Map<String, dynamic>),
         ),
+        canApproveBooking: $checkedConvert(
+          'canApproveBooking',
+          (v) => v as bool?,
+        ),
         canManageConsultation: $checkedConvert(
           'canManageConsultation',
           (v) => v as bool?,
@@ -115,5 +131,6 @@ Map<String, dynamic> _$StaffAppointmentToJson(StaffAppointment instance) =>
     <String, dynamic>{
       'appointment': instance.appointment.toJson(),
       'patient': instance.patient.toJson(),
+      'canApproveBooking': ?instance.canApproveBooking,
       'canManageConsultation': ?instance.canManageConsultation,
     };

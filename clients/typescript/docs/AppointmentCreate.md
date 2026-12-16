@@ -8,6 +8,9 @@ Name | Type
 ------------ | -------------
 `slotId` | string
 `confirmClinicAccess` | boolean
+`confirmClinicApproval` | boolean
+`patientPhone` | string
+`patientName` | string
 `requestId` | string
 
 ## Example
@@ -19,6 +22,9 @@ import type { AppointmentCreate } from '@aladdin/bookwell-client'
 const example = {
   "slotId": null,
   "confirmClinicAccess": null,
+  "confirmClinicApproval": null,
+  "patientPhone": null,
+  "patientName": null,
   "requestId": null,
 } satisfies AppointmentCreate
 
