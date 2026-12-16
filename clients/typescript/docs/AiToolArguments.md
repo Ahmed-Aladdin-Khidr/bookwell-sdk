@@ -10,6 +10,7 @@ Name | Type
 `clinicRef` | string
 `slotRef` | string
 `day` | string
+`sourceRef` | string
 
 ## Example
 
@@ -22,6 +23,7 @@ const example = {
   "clinicRef": null,
   "slotRef": null,
   "day": null,
+  "sourceRef": null,
 } satisfies AiToolArguments
 
 console.log(example)

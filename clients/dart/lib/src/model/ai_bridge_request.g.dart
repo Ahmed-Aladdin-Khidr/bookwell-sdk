@@ -247,4 +247,6 @@ const _$AiBridgeRequestAllowedToolsEnumEnumMap = {
   AiBridgeRequestAllowedToolsEnum.findSlots: 'find_slots',
   AiBridgeRequestAllowedToolsEnum.prepareBooking: 'prepare_booking',
   AiBridgeRequestAllowedToolsEnum.readSchedule: 'read_schedule',
+  AiBridgeRequestAllowedToolsEnum.answerProductQuestion:
+      'answer_product_question',
 };

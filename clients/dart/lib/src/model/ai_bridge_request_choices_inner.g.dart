@@ -102,4 +102,5 @@ Map<String, dynamic> _$AiBridgeRequestChoicesInnerToJson(
 const _$AiBridgeRequestChoicesInnerKindEnumEnumMap = {
   AiBridgeRequestChoicesInnerKindEnum.clinic: 'clinic',
   AiBridgeRequestChoicesInnerKindEnum.slot: 'slot',
+  AiBridgeRequestChoicesInnerKindEnum.source_: 'source',
 };

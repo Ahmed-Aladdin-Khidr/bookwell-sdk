@@ -223,7 +223,9 @@ findSlots(r'find_slots'),
 @JsonValue(r'prepare_booking')
 prepareBooking(r'prepare_booking'),
 @JsonValue(r'read_schedule')
-readSchedule(r'read_schedule');
+readSchedule(r'read_schedule'),
+@JsonValue(r'answer_product_question')
+answerProductQuestion(r'answer_product_question');
 
 const AiBridgeRequestAllowedToolsEnum(this.value);
 

@@ -37,7 +37,7 @@ var require_ucs2length = __commonJS({
 // ai-bridge-request.mjs
 var validate = validate10;
 var ai_bridge_request_default = validate10;
-var schema11 = { "type": "object", "additionalProperties": false, "required": ["version", "requestId", "contextDigest", "disclosureId", "language", "message", "allowedTools", "choices", "disclosureDigest"], "properties": { "version": { "type": "integer", "enum": [1] }, "requestId": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" }, "contextDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }, "disclosureId": { "type": "string", "minLength": 8, "maxLength": 80, "pattern": "^[A-Za-z0-9_-]+$" }, "language": { "type": "string", "enum": ["en", "ar"] }, "message": { "type": "string", "minLength": 1, "maxLength": 1600 }, "allowedTools": { "type": "array", "minItems": 1, "maxItems": 5, "uniqueItems": true, "items": { "type": "string", "enum": ["clarify", "find_clinics", "find_slots", "prepare_booking", "read_schedule"] } }, "choices": { "type": "array", "maxItems": 20, "items": { "type": "object", "additionalProperties": false, "required": ["ref", "kind"], "properties": { "ref": { "type": "string", "minLength": 8, "maxLength": 80, "pattern": "^[A-Za-z0-9_-]+$" }, "kind": { "type": "string", "enum": ["clinic", "slot"] } } } }, "disclosureDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } };
+var schema11 = { "type": "object", "additionalProperties": false, "required": ["version", "requestId", "contextDigest", "disclosureId", "language", "message", "allowedTools", "choices", "disclosureDigest"], "properties": { "version": { "type": "integer", "enum": [1] }, "requestId": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" }, "contextDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }, "disclosureId": { "type": "string", "minLength": 8, "maxLength": 80, "pattern": "^[A-Za-z0-9_-]+$" }, "language": { "type": "string", "enum": ["en", "ar"] }, "message": { "type": "string", "minLength": 1, "maxLength": 1600 }, "allowedTools": { "type": "array", "minItems": 1, "maxItems": 6, "uniqueItems": true, "items": { "type": "string", "enum": ["clarify", "find_clinics", "find_slots", "prepare_booking", "read_schedule", "answer_product_question"] } }, "choices": { "type": "array", "maxItems": 20, "items": { "type": "object", "additionalProperties": false, "required": ["ref", "kind"], "properties": { "ref": { "type": "string", "minLength": 8, "maxLength": 80, "pattern": "^[A-Za-z0-9_-]+$" }, "kind": { "type": "string", "enum": ["clinic", "slot", "source"] } } } }, "disclosureDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } };
 var func2 = Object.prototype.hasOwnProperty;
 var func3 = require_ucs2length().default;
 var pattern0 = new RegExp("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", "u");
@@ -190,8 +190,8 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                         const _errs14 = errors;
                         if (errors === _errs14) {
                           if (Array.isArray(data6)) {
-                            if (data6.length > 5) {
-                              validate10.errors = [{ instancePath: instancePath + "/allowedTools", schemaPath: "#/properties/allowedTools/maxItems", keyword: "maxItems", params: { limit: 5 }, message: "must NOT have more than 5 items" }];
+                            if (data6.length > 6) {
+                              validate10.errors = [{ instancePath: instancePath + "/allowedTools", schemaPath: "#/properties/allowedTools/maxItems", keyword: "maxItems", params: { limit: 6 }, message: "must NOT have more than 6 items" }];
                               return false;
                             } else {
                               if (data6.length < 1) {
@@ -207,7 +207,7 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                                     validate10.errors = [{ instancePath: instancePath + "/allowedTools/" + i0, schemaPath: "#/properties/allowedTools/items/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
                                     return false;
                                   }
-                                  if (!(data7 === "clarify" || data7 === "find_clinics" || data7 === "find_slots" || data7 === "prepare_booking" || data7 === "read_schedule")) {
+                                  if (!(data7 === "clarify" || data7 === "find_clinics" || data7 === "find_slots" || data7 === "prepare_booking" || data7 === "read_schedule" || data7 === "answer_product_question")) {
                                     validate10.errors = [{ instancePath: instancePath + "/allowedTools/" + i0, schemaPath: "#/properties/allowedTools/items/enum", keyword: "enum", params: { allowedValues: schema11.properties.allowedTools.items.enum }, message: "must be equal to one of the allowed values" }];
                                     return false;
                                   }
@@ -314,7 +314,7 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                                                 validate10.errors = [{ instancePath: instancePath + "/choices/" + i2 + "/kind", schemaPath: "#/properties/choices/items/properties/kind/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
                                                 return false;
                                               }
-                                              if (!(data11 === "clinic" || data11 === "slot")) {
+                                              if (!(data11 === "clinic" || data11 === "slot" || data11 === "source")) {
                                                 validate10.errors = [{ instancePath: instancePath + "/choices/" + i2 + "/kind", schemaPath: "#/properties/choices/items/properties/kind/enum", keyword: "enum", params: { allowedValues: schema11.properties.choices.items.properties.kind.enum }, message: "must be equal to one of the allowed values" }];
                                                 return false;
                                               }

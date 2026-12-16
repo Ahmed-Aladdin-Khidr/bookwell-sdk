@@ -28,6 +28,7 @@ export 'package:bookwell_sdk/src/api/video_api.dart';
 
 export 'package:bookwell_sdk/src/model/account.dart';
 export 'package:bookwell_sdk/src/model/action_result.dart';
+export 'package:bookwell_sdk/src/model/ai_answer_product_arguments.dart';
 export 'package:bookwell_sdk/src/model/ai_bridge_request.dart';
 export 'package:bookwell_sdk/src/model/ai_bridge_request_choices_inner.dart';
 export 'package:bookwell_sdk/src/model/ai_clarify_arguments.dart';

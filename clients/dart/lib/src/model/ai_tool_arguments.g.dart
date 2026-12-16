@@ -15,6 +15,8 @@ abstract class _$AiToolArgumentsCWProxy {
 
   AiToolArguments day(String? day);
 
+  AiToolArguments sourceRef(String? sourceRef);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AiToolArguments(...).copyWith.fieldName(value)`.
@@ -28,6 +30,7 @@ abstract class _$AiToolArgumentsCWProxy {
     String? clinicRef,
     String? slotRef,
     String? day,
+    String? sourceRef,
   });
 }
 
@@ -50,6 +53,9 @@ class _$AiToolArgumentsCWProxyImpl implements _$AiToolArgumentsCWProxy {
   @override
   AiToolArguments day(String? day) => call(day: day);
 
+  @override
+  AiToolArguments sourceRef(String? sourceRef) => call(sourceRef: sourceRef);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AiToolArguments(...).copyWith.fieldName(value)`.
@@ -64,6 +70,7 @@ class _$AiToolArgumentsCWProxyImpl implements _$AiToolArgumentsCWProxy {
     Object? clinicRef = const $CopyWithPlaceholder(),
     Object? slotRef = const $CopyWithPlaceholder(),
     Object? day = const $CopyWithPlaceholder(),
+    Object? sourceRef = const $CopyWithPlaceholder(),
   }) {
     return AiToolArguments(
       field: field == const $CopyWithPlaceholder()
@@ -82,6 +89,10 @@ class _$AiToolArgumentsCWProxyImpl implements _$AiToolArgumentsCWProxy {
           ? _value.day
           // ignore: cast_nullable_to_non_nullable
           : day as String?,
+      sourceRef: sourceRef == const $CopyWithPlaceholder()
+          ? _value.sourceRef
+          // ignore: cast_nullable_to_non_nullable
+          : sourceRef as String?,
     );
   }
 }
@@ -107,6 +118,7 @@ AiToolArguments _$AiToolArgumentsFromJson(Map<String, dynamic> json) =>
         clinicRef: $checkedConvert('clinicRef', (v) => v as String?),
         slotRef: $checkedConvert('slotRef', (v) => v as String?),
         day: $checkedConvert('day', (v) => v as String?),
+        sourceRef: $checkedConvert('sourceRef', (v) => v as String?),
       );
       return val;
     });
@@ -117,6 +129,7 @@ Map<String, dynamic> _$AiToolArgumentsToJson(AiToolArguments instance) =>
       'clinicRef': ?instance.clinicRef,
       'slotRef': ?instance.slotRef,
       'day': ?instance.day,
+      'sourceRef': ?instance.sourceRef,
     };
 
 const _$AiToolArgumentsFieldEnumEnumMap = {

@@ -76,7 +76,9 @@ enum AiBridgeRequestChoicesInnerKindEnum {
 @JsonValue(r'clinic')
 clinic(r'clinic'),
 @JsonValue(r'slot')
-slot(r'slot');
+slot(r'slot'),
+@JsonValue(r'source')
+source_(r'source');
 
 const AiBridgeRequestChoicesInnerKindEnum(this.value);
 

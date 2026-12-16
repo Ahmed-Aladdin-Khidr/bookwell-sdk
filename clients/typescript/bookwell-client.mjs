@@ -6414,10 +6414,39 @@ var VideoApi = class extends BaseAPI {
   }
 };
 
+// clients/typescript/src/models/AiAnswerProductArguments.ts
+function instanceOfAiAnswerProductArguments(value) {
+  if (!("sourceRef" in value) || value["sourceRef"] === void 0) return false;
+  return true;
+}
+function AiAnswerProductArgumentsFromJSON(json) {
+  return AiAnswerProductArgumentsFromJSONTyped(json, false);
+}
+function AiAnswerProductArgumentsFromJSONTyped(json, ignoreDiscriminator) {
+  if (json == null) {
+    return json;
+  }
+  return {
+    "sourceRef": json["sourceRef"]
+  };
+}
+function AiAnswerProductArgumentsToJSON(json) {
+  return AiAnswerProductArgumentsToJSONTyped(json, false);
+}
+function AiAnswerProductArgumentsToJSONTyped(value, ignoreDiscriminator = false) {
+  if (value == null) {
+    return value;
+  }
+  return {
+    "sourceRef": value["sourceRef"]
+  };
+}
+
 // clients/typescript/src/models/AiBridgeRequestChoicesInner.ts
 var AiBridgeRequestChoicesInnerKindEnum = {
   Clinic: "clinic",
-  Slot: "slot"
+  Slot: "slot",
+  Source: "source"
 };
 function instanceOfAiBridgeRequestChoicesInner(value) {
   if (!("ref" in value) || value["ref"] === void 0) return false;
@@ -6462,7 +6491,8 @@ var AiBridgeRequestAllowedToolsEnum = {
   FindClinics: "find_clinics",
   FindSlots: "find_slots",
   PrepareBooking: "prepare_booking",
-  ReadSchedule: "read_schedule"
+  ReadSchedule: "read_schedule",
+  AnswerProductQuestion: "answer_product_question"
 };
 function instanceOfAiBridgeRequest(value) {
   if (!("version" in value) || value["version"] === void 0) return false;
@@ -6597,7 +6627,8 @@ function AiToolArgumentsFromJSONTyped(json, ignoreDiscriminator) {
     "field": json["field"] == null ? void 0 : json["field"],
     "clinicRef": json["clinicRef"] == null ? void 0 : json["clinicRef"],
     "slotRef": json["slotRef"] == null ? void 0 : json["slotRef"],
-    "day": json["day"] == null ? void 0 : json["day"]
+    "day": json["day"] == null ? void 0 : json["day"],
+    "sourceRef": json["sourceRef"] == null ? void 0 : json["sourceRef"]
   };
 }
 function AiToolArgumentsToJSON(json) {
@@ -6611,7 +6642,8 @@ function AiToolArgumentsToJSONTyped(value, ignoreDiscriminator = false) {
     "field": value["field"],
     "clinicRef": value["clinicRef"],
     "slotRef": value["slotRef"],
-    "day": value["day"]
+    "day": value["day"],
+    "sourceRef": value["sourceRef"]
   };
 }
 
@@ -6624,7 +6656,8 @@ var AiPlanToolEnum = {
   FindClinics: "find_clinics",
   FindSlots: "find_slots",
   PrepareBooking: "prepare_booking",
-  ReadSchedule: "read_schedule"
+  ReadSchedule: "read_schedule",
+  AnswerProductQuestion: "answer_product_question"
 };
 function instanceOfAiPlan(value) {
   if (!("version" in value) || value["version"] === void 0) return false;
@@ -6794,6 +6827,10 @@ export {
   ActionResultFromJSONTyped,
   ActionResultToJSON,
   ActionResultToJSONTyped,
+  AiAnswerProductArgumentsFromJSON,
+  AiAnswerProductArgumentsFromJSONTyped,
+  AiAnswerProductArgumentsToJSON,
+  AiAnswerProductArgumentsToJSONTyped,
   AiBridgeRequestAllowedToolsEnum,
   AiBridgeRequestChoicesInnerFromJSON,
   AiBridgeRequestChoicesInnerFromJSONTyped,
@@ -7217,6 +7254,7 @@ export {
   exists,
   instanceOfAccount,
   instanceOfActionResult,
+  instanceOfAiAnswerProductArguments,
   instanceOfAiBridgeRequest,
   instanceOfAiBridgeRequestChoicesInner,
   instanceOfAiClarifyArguments,

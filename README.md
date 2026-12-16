@@ -45,3 +45,9 @@ npm run generate
 CI validates the schema, operation identity and generated-client drift. Consumers pin reviewed commits and own feature behavior, navigation and Riverpod state. A generated endpoint alone is not evidence of a released feature. The on-demand contract draft remains on its deferred branch and is not part of the validated MVP contract.
 
 [Earlier implementation notes](docs/history/README-pre-mvp-20261214.md) are retained as a dated historical snapshot; their old disabled/prototype status and domain references are superseded by this release overview.
+
+AI contract0.18 adds `answer_product_question` with a single opaque `sourceRef`.
+The host resolves that reference against its current approved retrieval evidence
+and renders the exact source text with a citation. The proposal cannot supply
+answer text, URLs, CTA labels or execution authority. Source revocation, expiry
+and actor scope remain backend checks; this package does not activate a provider.

@@ -16,3 +16,8 @@ test('AI envelope permits only bounded typed tool proposals',()=>{
   {...base,tool:'find_slots',arguments:{clinicRef:'clinic_ref_01'},provider:'other-provider'},
  ])assert.equal(validate(bad),false);
 });
+
+test('grounded product answers select a supplied source, never generated facts or URLs',()=>{
+ assert.equal(validate({...base,tool:'answer_product_question',arguments:{sourceRef:'source_choice_01'}}),true);
+ for(const args of [{},{sourceRef:'https://attacker.invalid'},{sourceRef:'source_choice_01',text:'Invented answer'},{clinicRef:'source_choice_01'}])assert.equal(validate({...base,tool:'answer_product_question',arguments:args}),false);
+});

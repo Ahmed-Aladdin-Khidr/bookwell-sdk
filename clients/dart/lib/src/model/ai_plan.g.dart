@@ -157,4 +157,5 @@ const _$AiPlanToolEnumEnumMap = {
   AiPlanToolEnum.findSlots: 'find_slots',
   AiPlanToolEnum.prepareBooking: 'prepare_booking',
   AiPlanToolEnum.readSchedule: 'read_schedule',
+  AiPlanToolEnum.answerProductQuestion: 'answer_product_question',
 };

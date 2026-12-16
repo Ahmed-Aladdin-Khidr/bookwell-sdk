@@ -1,5 +1,6 @@
 import 'package:bookwell_sdk/src/model/account.dart';
 import 'package:bookwell_sdk/src/model/action_result.dart';
+import 'package:bookwell_sdk/src/model/ai_answer_product_arguments.dart';
 import 'package:bookwell_sdk/src/model/ai_bridge_request.dart';
 import 'package:bookwell_sdk/src/model/ai_bridge_request_choices_inner.dart';
 import 'package:bookwell_sdk/src/model/ai_clarify_arguments.dart';
@@ -107,6 +108,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return Account.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ActionResult':
           return ActionResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AiAnswerProductArguments':
+          return AiAnswerProductArguments.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AiBridgeRequest':
           return AiBridgeRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AiBridgeRequestChoicesInner':

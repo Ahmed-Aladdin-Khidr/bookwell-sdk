@@ -1,5 +1,6 @@
 export * from './Account';
 export * from './ActionResult';
+export * from './AiAnswerProductArguments';
 export * from './AiBridgeRequest';
 export * from './AiBridgeRequestChoicesInner';
 export * from './AiClarifyArguments';
