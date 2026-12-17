@@ -1,6 +1,6 @@
 {
   "name": "@aladdin/bookwell-contract",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -294,6 +294,71 @@
       "types": "./validators/ai-provider-disclosure.d.mts",
       "default": "./validators/ai-provider-disclosure.mjs"
     },
-    "./schemas/ai-provider-disclosure.json": "./schemas/ai-provider-disclosure.json"
+    "./schemas/ai-provider-disclosure.json": "./schemas/ai-provider-disclosure.json",
+    "./validators/clinic-patient-contact": {
+      "types": "./validators/clinic-patient-contact.d.mts",
+      "default": "./validators/clinic-patient-contact.mjs"
+    },
+    "./schemas/clinic-patient-contact.json": "./schemas/clinic-patient-contact.json",
+    "./validators/booking-confirmation": {
+      "types": "./validators/booking-confirmation.d.mts",
+      "default": "./validators/booking-confirmation.mjs"
+    },
+    "./schemas/booking-confirmation.json": "./schemas/booking-confirmation.json",
+    "./validators/clinic-booking-rejection": {
+      "types": "./validators/clinic-booking-rejection.d.mts",
+      "default": "./validators/clinic-booking-rejection.mjs"
+    },
+    "./schemas/clinic-booking-rejection.json": "./schemas/clinic-booking-rejection.json",
+    "./validators/clinic-slot-replacement": {
+      "types": "./validators/clinic-slot-replacement.d.mts",
+      "default": "./validators/clinic-slot-replacement.mjs"
+    },
+    "./schemas/clinic-slot-replacement.json": "./schemas/clinic-slot-replacement.json",
+    "./validators/office-appointment-create": {
+      "types": "./validators/office-appointment-create.d.mts",
+      "default": "./validators/office-appointment-create.mjs"
+    },
+    "./schemas/office-appointment-create.json": "./schemas/office-appointment-create.json",
+    "./validators/clinic-cancellation": {
+      "types": "./validators/clinic-cancellation.d.mts",
+      "default": "./validators/clinic-cancellation.mjs"
+    },
+    "./schemas/clinic-cancellation.json": "./schemas/clinic-cancellation.json",
+    "./validators/office-appointment": {
+      "types": "./validators/office-appointment.d.mts",
+      "default": "./validators/office-appointment.mjs"
+    },
+    "./schemas/office-appointment.json": "./schemas/office-appointment.json",
+    "./validators/office-appointment-page": {
+      "types": "./validators/office-appointment-page.d.mts",
+      "default": "./validators/office-appointment-page.mjs"
+    },
+    "./schemas/office-appointment-page.json": "./schemas/office-appointment-page.json",
+    "./validators/booking-phone-lookup": {
+      "types": "./validators/booking-phone-lookup.d.mts",
+      "default": "./validators/booking-phone-lookup.mjs"
+    },
+    "./schemas/booking-phone-lookup.json": "./schemas/booking-phone-lookup.json",
+    "./validators/clinic-booking-lookup": {
+      "types": "./validators/clinic-booking-lookup.d.mts",
+      "default": "./validators/clinic-booking-lookup.mjs"
+    },
+    "./schemas/clinic-booking-lookup.json": "./schemas/clinic-booking-lookup.json",
+    "./validators/clinic-queue-settings": {
+      "types": "./validators/clinic-queue-settings.d.mts",
+      "default": "./validators/clinic-queue-settings.mjs"
+    },
+    "./schemas/clinic-queue-settings.json": "./schemas/clinic-queue-settings.json",
+    "./validators/clinic-queue-update": {
+      "types": "./validators/clinic-queue-update.d.mts",
+      "default": "./validators/clinic-queue-update.mjs"
+    },
+    "./schemas/clinic-queue-update.json": "./schemas/clinic-queue-update.json",
+    "./validators/clinic-queue-move-next": {
+      "types": "./validators/clinic-queue-move-next.d.mts",
+      "default": "./validators/clinic-queue-move-next.mjs"
+    },
+    "./schemas/clinic-queue-move-next.json": "./schemas/clinic-queue-move-next.json"
   }
 }

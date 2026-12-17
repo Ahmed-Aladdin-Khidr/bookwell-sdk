@@ -9,6 +9,9 @@ Name | Type
 `appointment` | [PatientAppointment](PatientAppointment.md)
 `patient` | [AppointmentPatientContact](AppointmentPatientContact.md)
 `canManageConsultation` | boolean
+`canConfirmBooking` | boolean
+`canRejectBooking` | boolean
+`queueRank` | number
 
 ## Example
 
@@ -20,6 +23,9 @@ const example = {
   "appointment": null,
   "patient": null,
   "canManageConsultation": null,
+  "canConfirmBooking": null,
+  "canRejectBooking": null,
+  "queueRank": null,
 } satisfies StaffAppointment
 
 console.log(example)

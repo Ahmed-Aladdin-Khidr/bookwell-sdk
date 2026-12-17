@@ -17,15 +17,25 @@ import 'package:bookwell_sdk/src/model/appointment_create.dart';
 import 'package:bookwell_sdk/src/model/appointment_patient_contact.dart';
 import 'package:bookwell_sdk/src/model/appointment_practitioner.dart';
 import 'package:bookwell_sdk/src/model/arrival_request.dart';
+import 'package:bookwell_sdk/src/model/booking_confirmation.dart';
+import 'package:bookwell_sdk/src/model/booking_phone_lookup.dart';
 import 'package:bookwell_sdk/src/model/calendly_authorization.dart';
 import 'package:bookwell_sdk/src/model/calendly_connect_complete.dart';
 import 'package:bookwell_sdk/src/model/calendly_connect_start.dart';
 import 'package:bookwell_sdk/src/model/calendly_connection.dart';
 import 'package:bookwell_sdk/src/model/calendly_disconnect.dart';
 import 'package:bookwell_sdk/src/model/check_in_confirmation.dart';
+import 'package:bookwell_sdk/src/model/clinic_booking_lookup.dart';
+import 'package:bookwell_sdk/src/model/clinic_booking_rejection.dart';
+import 'package:bookwell_sdk/src/model/clinic_cancellation.dart';
 import 'package:bookwell_sdk/src/model/clinic_create.dart';
 import 'package:bookwell_sdk/src/model/clinic_membership.dart';
+import 'package:bookwell_sdk/src/model/clinic_patient_contact.dart';
 import 'package:bookwell_sdk/src/model/clinic_queue.dart';
+import 'package:bookwell_sdk/src/model/clinic_queue_move_next.dart';
+import 'package:bookwell_sdk/src/model/clinic_queue_settings.dart';
+import 'package:bookwell_sdk/src/model/clinic_queue_update.dart';
+import 'package:bookwell_sdk/src/model/clinic_slot_replacement.dart';
 import 'package:bookwell_sdk/src/model/consultation_complete.dart';
 import 'package:bookwell_sdk/src/model/consultation_start.dart';
 import 'package:bookwell_sdk/src/model/directory_page.dart';
@@ -46,6 +56,9 @@ import 'package:bookwell_sdk/src/model/my_appointment_queue.dart';
 import 'package:bookwell_sdk/src/model/notification_clinic.dart';
 import 'package:bookwell_sdk/src/model/notification_page.dart';
 import 'package:bookwell_sdk/src/model/notification_read.dart';
+import 'package:bookwell_sdk/src/model/office_appointment.dart';
+import 'package:bookwell_sdk/src/model/office_appointment_create.dart';
+import 'package:bookwell_sdk/src/model/office_appointment_page.dart';
 import 'package:bookwell_sdk/src/model/patient_appointment.dart';
 import 'package:bookwell_sdk/src/model/patient_appointment_page.dart';
 import 'package:bookwell_sdk/src/model/platform_access.dart';
@@ -142,6 +155,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AppointmentPractitioner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ArrivalRequest':
           return ArrivalRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BookingConfirmation':
+          return BookingConfirmation.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BookingPhoneLookup':
+          return BookingPhoneLookup.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CalendlyAuthorization':
           return CalendlyAuthorization.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CalendlyConnectComplete':
@@ -154,12 +171,28 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return CalendlyDisconnect.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CheckInConfirmation':
           return CheckInConfirmation.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ClinicBookingLookup':
+          return ClinicBookingLookup.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ClinicBookingRejection':
+          return ClinicBookingRejection.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ClinicCancellation':
+          return ClinicCancellation.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicCreate':
           return ClinicCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicMembership':
           return ClinicMembership.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ClinicPatientContact':
+          return ClinicPatientContact.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ClinicQueue':
           return ClinicQueue.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ClinicQueueMoveNext':
+          return ClinicQueueMoveNext.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ClinicQueueSettings':
+          return ClinicQueueSettings.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ClinicQueueUpdate':
+          return ClinicQueueUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ClinicSlotReplacement':
+          return ClinicSlotReplacement.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConsultationComplete':
           return ConsultationComplete.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ConsultationStart':
@@ -200,6 +233,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return NotificationPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'NotificationRead':
           return NotificationRead.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'OfficeAppointment':
+          return OfficeAppointment.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'OfficeAppointmentCreate':
+          return OfficeAppointmentCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'OfficeAppointmentPage':
+          return OfficeAppointmentPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PatientAppointment':
           return PatientAppointment.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PatientAppointmentPage':

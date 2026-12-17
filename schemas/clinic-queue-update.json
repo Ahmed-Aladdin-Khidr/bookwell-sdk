@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy",
+    "expectedRevision",
+    "requestId"
+  ],
+  "properties": {
+    "policy": {
+      "type": "string",
+      "enum": [
+        "arrival",
+        "managed"
+      ]
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 0,
+      "maximum": 9007199254740990
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    }
+  },
+  "description": "Current owner only. Arrival policy follows physical check-in; managed policy permits office staff to choose the next confirmed-present patient. Existing consultations are never interrupted."
+}

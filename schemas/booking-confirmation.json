@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirmBooking",
+    "requestId"
+  ],
+  "properties": {
+    "confirmBooking": {
+      "type": "boolean",
+      "enum": [
+        true
+      ]
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    }
+  },
+  "description": "Office confirmation can happen in advance. It never asserts physical presence or automatically joins the live queue."
+}

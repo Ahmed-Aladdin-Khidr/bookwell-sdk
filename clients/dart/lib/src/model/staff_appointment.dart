@@ -27,6 +27,12 @@ class StaffAppointment {
     required  this.patient,
 
      this.canManageConsultation,
+
+     this.canConfirmBooking,
+
+     this.canRejectBooking,
+
+     this.queueRank,
   });
 
   @JsonKey(
@@ -66,19 +72,64 @@ class StaffAppointment {
 
 
 
+      /// Current owner/office-assistant capability hint; server rechecks all writes.
+  @JsonKey(
+
+    name: r'canConfirmBooking',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? canConfirmBooking;
+
+
+
+  @JsonKey(
+
+    name: r'canRejectBooking',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? canRejectBooking;
+
+
+
+          // minimum: -9007199254740991
+          // maximum: 9007199254740991
+  @JsonKey(
+
+    name: r'queueRank',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? queueRank;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is StaffAppointment &&
       other.appointment == appointment &&
       other.patient == patient &&
-      other.canManageConsultation == canManageConsultation;
+      other.canManageConsultation == canManageConsultation &&
+      other.canConfirmBooking == canConfirmBooking &&
+      other.canRejectBooking == canRejectBooking &&
+      other.queueRank == queueRank;
 
     @override
     int get hashCode =>
         appointment.hashCode +
         patient.hashCode +
-        canManageConsultation.hashCode;
+        canManageConsultation.hashCode +
+        canConfirmBooking.hashCode +
+        canRejectBooking.hashCode +
+        (queueRank == null ? 0 : queueRank.hashCode);
 
   factory StaffAppointment.fromJson(Map<String, dynamic> json) => _$StaffAppointmentFromJson(json);
 

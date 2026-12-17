@@ -19,6 +19,8 @@ abstract class _$ClinicQueueCWProxy {
     ClinicQueueRefreshAfterSecondsEnum refreshAfterSeconds,
   );
 
+  ClinicQueue policy(ClinicQueuePolicyEnum? policy);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ClinicQueue(...).copyWith.fieldName(value)`.
@@ -33,6 +35,7 @@ abstract class _$ClinicQueueCWProxy {
     int inConsultation,
     int generatedAt,
     ClinicQueueRefreshAfterSecondsEnum refreshAfterSeconds,
+    ClinicQueuePolicyEnum? policy,
   });
 }
 
@@ -61,6 +64,9 @@ class _$ClinicQueueCWProxyImpl implements _$ClinicQueueCWProxy {
     ClinicQueueRefreshAfterSecondsEnum refreshAfterSeconds,
   ) => call(refreshAfterSeconds: refreshAfterSeconds);
 
+  @override
+  ClinicQueue policy(ClinicQueuePolicyEnum? policy) => call(policy: policy);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ClinicQueue(...).copyWith.fieldName(value)`.
@@ -76,6 +82,7 @@ class _$ClinicQueueCWProxyImpl implements _$ClinicQueueCWProxy {
     Object? inConsultation = const $CopyWithPlaceholder(),
     Object? generatedAt = const $CopyWithPlaceholder(),
     Object? refreshAfterSeconds = const $CopyWithPlaceholder(),
+    Object? policy = const $CopyWithPlaceholder(),
   }) {
     return ClinicQueue(
       clinicDay: clinicDay == const $CopyWithPlaceholder() || clinicDay == null
@@ -103,6 +110,10 @@ class _$ClinicQueueCWProxyImpl implements _$ClinicQueueCWProxy {
           ? _value.refreshAfterSeconds
           // ignore: cast_nullable_to_non_nullable
           : refreshAfterSeconds as ClinicQueueRefreshAfterSecondsEnum,
+      policy: policy == const $CopyWithPlaceholder()
+          ? _value.policy
+          // ignore: cast_nullable_to_non_nullable
+          : policy as ClinicQueuePolicyEnum?,
     );
   }
 }
@@ -142,6 +153,10 @@ ClinicQueue _$ClinicQueueFromJson(Map<String, dynamic> json) =>
           'refreshAfterSeconds',
           (v) => $enumDecode(_$ClinicQueueRefreshAfterSecondsEnumEnumMap, v),
         ),
+        policy: $checkedConvert(
+          'policy',
+          (v) => $enumDecodeNullable(_$ClinicQueuePolicyEnumEnumMap, v),
+        ),
       );
       return val;
     });
@@ -155,8 +170,14 @@ Map<String, dynamic> _$ClinicQueueToJson(ClinicQueue instance) =>
       'refreshAfterSeconds':
           _$ClinicQueueRefreshAfterSecondsEnumEnumMap[instance
               .refreshAfterSeconds]!,
+      'policy': ?_$ClinicQueuePolicyEnumEnumMap[instance.policy],
     };
 
 const _$ClinicQueueRefreshAfterSecondsEnumEnumMap = {
   ClinicQueueRefreshAfterSecondsEnum.number15: 15,
+};
+
+const _$ClinicQueuePolicyEnumEnumMap = {
+  ClinicQueuePolicyEnum.arrival: 'arrival',
+  ClinicQueuePolicyEnum.managed: 'managed',
 };

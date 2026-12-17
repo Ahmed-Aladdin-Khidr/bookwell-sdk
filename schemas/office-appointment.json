@@ -1,0 +1,163 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "clinicId",
+    "slotId",
+    "source",
+    "contact",
+    "practitioner",
+    "startsAt",
+    "endsAt",
+    "timezone",
+    "status",
+    "bookingConfirmedAt",
+    "checkedInAt",
+    "canManageConsultation"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "clinicId": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "slotId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "office",
+        "walk_in"
+      ]
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "phone"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 16,
+          "pattern": "^\\+[1-9][0-9]{6,14}$",
+          "description": "Private clinic contact, never AI context or analytics. No SMS ownership verification in early access."
+        }
+      }
+    },
+    "practitioner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publicName",
+        "publicNameAr"
+      ],
+      "properties": {
+        "publicName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "publicNameAr": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "startsAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "endsAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "timezone": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "checked_in",
+        "in_consultation",
+        "completed",
+        "cancelled",
+        "no_show"
+      ]
+    },
+    "bookingConfirmedAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "nullable": true
+    },
+    "checkedInAt": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "nullable": true
+    },
+    "queueRank": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991,
+      "nullable": true
+    },
+    "canManageConsultation": {
+      "type": "boolean"
+    },
+    "cancellation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "at",
+        "phoneFollowUpRequired"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "enum": [
+            "clinic_rejected",
+            "slot_reassigned"
+          ]
+        },
+        "at": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "phoneFollowUpRequired": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "description": "Private clinic-owned office/walk-in record. It is not a Firebase user, a patient-owned appointment or a public queue entry."
+}

@@ -1,4 +1,4 @@
-# @aladdin/bookwell-client@0.18.0
+# @aladdin/bookwell-client@0.19.0
 
 A TypeScript SDK client for the api.booking.aladdinpop.com API.
 
@@ -77,6 +77,14 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 *DirectoryApi* | [**updateClinicDirectorySettings**](docs/DirectoryApi.md#updateclinicdirectorysettings) | **PATCH** /clinics/{clinicId}/directory |
 *NotificationsApi* | [**getMyNotifications**](docs/NotificationsApi.md#getmynotifications) | **GET** /me/notifications |
 *NotificationsApi* | [**markMyNotificationRead**](docs/NotificationsApi.md#markmynotificationread) | **POST** /me/notifications/{notificationId}/read |
+*OfficeAppointmentsApi* | [**completeOfficeConsultation**](docs/OfficeAppointmentsApi.md#completeofficeconsultation) | **POST** /clinics/{clinicId}/office-appointments/{appointmentId}/consultation/complete |
+*OfficeAppointmentsApi* | [**confirmOfficeAppointmentArrival**](docs/OfficeAppointmentsApi.md#confirmofficeappointmentarrival) | **POST** /clinics/{clinicId}/office-appointments/{appointmentId}/arrival |
+*OfficeAppointmentsApi* | [**confirmOfficeAppointmentBooking**](docs/OfficeAppointmentsApi.md#confirmofficeappointmentbooking) | **POST** /clinics/{clinicId}/office-appointments/{appointmentId}/confirmation |
+*OfficeAppointmentsApi* | [**createOfficeAppointment**](docs/OfficeAppointmentsApi.md#createofficeappointment) | **POST** /clinics/{clinicId}/office-appointments |
+*OfficeAppointmentsApi* | [**getOfficeAppointment**](docs/OfficeAppointmentsApi.md#getofficeappointment) | **GET** /clinics/{clinicId}/office-appointments/{appointmentId} |
+*OfficeAppointmentsApi* | [**listOfficeAppointments**](docs/OfficeAppointmentsApi.md#listofficeappointments) | **GET** /clinics/{clinicId}/office-appointments |
+*OfficeAppointmentsApi* | [**rejectOfficeAppointmentBooking**](docs/OfficeAppointmentsApi.md#rejectofficeappointmentbooking) | **POST** /clinics/{clinicId}/office-appointments/{appointmentId}/rejection |
+*OfficeAppointmentsApi* | [**startOfficeConsultation**](docs/OfficeAppointmentsApi.md#startofficeconsultation) | **POST** /clinics/{clinicId}/office-appointments/{appointmentId}/consultation/start |
 *PlatformApi* | [**getPlatformAccess**](docs/PlatformApi.md#getplatformaccess) | **GET** /platform/access |
 *PlatformApi* | [**getPlatformAudit**](docs/PlatformApi.md#getplatformaudit) | **GET** /platform/audit |
 *PlatformApi* | [**getPlatformClinics**](docs/PlatformApi.md#getplatformclinics) | **GET** /platform/clinics |
@@ -92,8 +100,14 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 *QueueApi* | [**getPublicClinicQueue**](docs/QueueApi.md#getpublicclinicqueue) | **GET** /directory/{slug}/queue |
 *QueueApi* | [**getStaffClinicQueue**](docs/QueueApi.md#getstaffclinicqueue) | **GET** /clinics/{clinicId}/queue |
 *ReceptionApi* | [**confirmAppointmentCheckIn**](docs/ReceptionApi.md#confirmappointmentcheckin) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/check-in |
+*ReceptionApi* | [**confirmClinicAppointmentBooking**](docs/ReceptionApi.md#confirmclinicappointmentbooking) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/confirmation |
 *ReceptionApi* | [**getClinicAppointment**](docs/ReceptionApi.md#getclinicappointment) | **GET** /clinics/{clinicId}/appointments/{appointmentId} |
 *ReceptionApi* | [**getClinicAppointments**](docs/ReceptionApi.md#getclinicappointments) | **GET** /clinics/{clinicId}/appointments |
+*ReceptionApi* | [**getClinicQueueSettings**](docs/ReceptionApi.md#getclinicqueuesettings) | **GET** /clinics/{clinicId}/queue/settings |
+*ReceptionApi* | [**lookupClinicBookingsByPhone**](docs/ReceptionApi.md#lookupclinicbookingsbyphone) | **POST** /clinics/{clinicId}/appointments/lookup |
+*ReceptionApi* | [**moveClinicQueueNext**](docs/ReceptionApi.md#moveclinicqueuenext) | **POST** /clinics/{clinicId}/queue/next |
+*ReceptionApi* | [**rejectClinicAppointmentBooking**](docs/ReceptionApi.md#rejectclinicappointmentbooking) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/rejection |
+*ReceptionApi* | [**updateClinicQueueSettings**](docs/ReceptionApi.md#updateclinicqueuesettings) | **PATCH** /clinics/{clinicId}/queue/settings |
 *StaffApi* | [**acceptInvitation**](docs/StaffApi.md#acceptinvitation) | **POST** /invitations/accept |
 *StaffApi* | [**createInvitation**](docs/StaffApi.md#createinvitation) | **POST** /clinics/{clinicId}/invitations |
 *StaffApi* | [**getInvitations**](docs/StaffApi.md#getinvitations) | **GET** /clinics/{clinicId}/invitations |
@@ -133,15 +147,25 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 - [AppointmentPatientContact](docs/AppointmentPatientContact.md)
 - [AppointmentPractitioner](docs/AppointmentPractitioner.md)
 - [ArrivalRequest](docs/ArrivalRequest.md)
+- [BookingConfirmation](docs/BookingConfirmation.md)
+- [BookingPhoneLookup](docs/BookingPhoneLookup.md)
 - [CalendlyAuthorization](docs/CalendlyAuthorization.md)
 - [CalendlyConnectComplete](docs/CalendlyConnectComplete.md)
 - [CalendlyConnectStart](docs/CalendlyConnectStart.md)
 - [CalendlyConnection](docs/CalendlyConnection.md)
 - [CalendlyDisconnect](docs/CalendlyDisconnect.md)
 - [CheckInConfirmation](docs/CheckInConfirmation.md)
+- [ClinicBookingLookup](docs/ClinicBookingLookup.md)
+- [ClinicBookingRejection](docs/ClinicBookingRejection.md)
+- [ClinicCancellation](docs/ClinicCancellation.md)
 - [ClinicCreate](docs/ClinicCreate.md)
 - [ClinicMembership](docs/ClinicMembership.md)
+- [ClinicPatientContact](docs/ClinicPatientContact.md)
 - [ClinicQueue](docs/ClinicQueue.md)
+- [ClinicQueueMoveNext](docs/ClinicQueueMoveNext.md)
+- [ClinicQueueSettings](docs/ClinicQueueSettings.md)
+- [ClinicQueueUpdate](docs/ClinicQueueUpdate.md)
+- [ClinicSlotReplacement](docs/ClinicSlotReplacement.md)
 - [ConsultationComplete](docs/ConsultationComplete.md)
 - [ConsultationStart](docs/ConsultationStart.md)
 - [DirectoryPage](docs/DirectoryPage.md)
@@ -162,6 +186,9 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 - [NotificationClinic](docs/NotificationClinic.md)
 - [NotificationPage](docs/NotificationPage.md)
 - [NotificationRead](docs/NotificationRead.md)
+- [OfficeAppointment](docs/OfficeAppointment.md)
+- [OfficeAppointmentCreate](docs/OfficeAppointmentCreate.md)
+- [OfficeAppointmentPage](docs/OfficeAppointmentPage.md)
 - [PatientAppointment](docs/PatientAppointment.md)
 - [PatientAppointmentPage](docs/PatientAppointmentPage.md)
 - [PlatformAccess](docs/PlatformAccess.md)
@@ -225,8 +252,8 @@ This TypeScript SDK client supports the [Fetch API](https://fetch.spec.whatwg.or
 and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `0.18.0`
-- Package version: `0.18.0`
+- API version: `0.19.0`
+- Package version: `0.19.0`
 - Generator version: `7.28.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

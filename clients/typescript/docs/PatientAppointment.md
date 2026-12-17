@@ -17,6 +17,8 @@ Name | Type
 `arrivalRequestedAt` | number
 `checkedInAt` | number
 `practitionerAvailable` | boolean
+`bookingConfirmedAt` | number
+`cancellation` | [ClinicCancellation](ClinicCancellation.md)
 
 ## Example
 
@@ -36,6 +38,8 @@ const example = {
   "arrivalRequestedAt": null,
   "checkedInAt": null,
   "practitionerAvailable": null,
+  "bookingConfirmedAt": null,
+  "cancellation": null,
 } satisfies PatientAppointment
 
 console.log(example)

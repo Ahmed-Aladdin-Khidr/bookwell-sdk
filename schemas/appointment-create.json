@@ -4,7 +4,9 @@
   "required": [
     "slotId",
     "confirmClinicAccess",
-    "requestId"
+    "requestId",
+    "patientName",
+    "patientPhone"
   ],
   "properties": {
     "slotId": {
@@ -22,6 +24,20 @@
       "minLength": 16,
       "maxLength": 64,
       "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "patientName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "\\S"
+    },
+    "patientPhone": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 16,
+      "pattern": "^\\+[1-9][0-9]{6,14}$",
+      "description": "Private clinic contact, never AI context or analytics. No SMS ownership verification in early access."
     }
-  }
+  },
+  "description": "Reserves the time immediately for the authenticated patient with the exact reviewed clinic contact snapshot. Office booking confirmation and physical arrival are separate; no contact field is sent to AI."
 }

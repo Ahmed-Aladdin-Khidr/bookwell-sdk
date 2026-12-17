@@ -15,6 +15,14 @@ abstract class _$StaffClinicQueueCWProxy {
 
   StaffClinicQueue nextAfter(String? nextAfter);
 
+  StaffClinicQueue officeAppointments(
+    List<OfficeAppointment>? officeAppointments,
+  );
+
+  StaffClinicQueue queuePolicy(StaffClinicQueueQueuePolicyEnum? queuePolicy);
+
+  StaffClinicQueue queueRevision(int? queueRevision);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffClinicQueue(...).copyWith.fieldName(value)`.
@@ -28,6 +36,9 @@ abstract class _$StaffClinicQueueCWProxy {
     int arrivalRequests,
     List<StaffAppointment> appointments,
     String? nextAfter,
+    List<OfficeAppointment>? officeAppointments,
+    StaffClinicQueueQueuePolicyEnum? queuePolicy,
+    int? queueRevision,
   });
 }
 
@@ -52,6 +63,19 @@ class _$StaffClinicQueueCWProxyImpl implements _$StaffClinicQueueCWProxy {
   @override
   StaffClinicQueue nextAfter(String? nextAfter) => call(nextAfter: nextAfter);
 
+  @override
+  StaffClinicQueue officeAppointments(
+    List<OfficeAppointment>? officeAppointments,
+  ) => call(officeAppointments: officeAppointments);
+
+  @override
+  StaffClinicQueue queuePolicy(StaffClinicQueueQueuePolicyEnum? queuePolicy) =>
+      call(queuePolicy: queuePolicy);
+
+  @override
+  StaffClinicQueue queueRevision(int? queueRevision) =>
+      call(queueRevision: queueRevision);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffClinicQueue(...).copyWith.fieldName(value)`.
@@ -66,6 +90,9 @@ class _$StaffClinicQueueCWProxyImpl implements _$StaffClinicQueueCWProxy {
     Object? arrivalRequests = const $CopyWithPlaceholder(),
     Object? appointments = const $CopyWithPlaceholder(),
     Object? nextAfter = const $CopyWithPlaceholder(),
+    Object? officeAppointments = const $CopyWithPlaceholder(),
+    Object? queuePolicy = const $CopyWithPlaceholder(),
+    Object? queueRevision = const $CopyWithPlaceholder(),
   }) {
     return StaffClinicQueue(
       queue: queue == const $CopyWithPlaceholder() || queue == null
@@ -87,6 +114,18 @@ class _$StaffClinicQueueCWProxyImpl implements _$StaffClinicQueueCWProxy {
           ? _value.nextAfter
           // ignore: cast_nullable_to_non_nullable
           : nextAfter as String?,
+      officeAppointments: officeAppointments == const $CopyWithPlaceholder()
+          ? _value.officeAppointments
+          // ignore: cast_nullable_to_non_nullable
+          : officeAppointments as List<OfficeAppointment>?,
+      queuePolicy: queuePolicy == const $CopyWithPlaceholder()
+          ? _value.queuePolicy
+          // ignore: cast_nullable_to_non_nullable
+          : queuePolicy as StaffClinicQueueQueuePolicyEnum?,
+      queueRevision: queueRevision == const $CopyWithPlaceholder()
+          ? _value.queueRevision
+          // ignore: cast_nullable_to_non_nullable
+          : queueRevision as int?,
     );
   }
 }
@@ -129,6 +168,23 @@ StaffClinicQueue _$StaffClinicQueueFromJson(Map<String, dynamic> json) =>
               .toList(),
         ),
         nextAfter: $checkedConvert('nextAfter', (v) => v as String?),
+        officeAppointments: $checkedConvert(
+          'officeAppointments',
+          (v) => (v as List<dynamic>?)
+              ?.map(
+                (e) => OfficeAppointment.fromJson(e as Map<String, dynamic>),
+              )
+              .toList(),
+        ),
+        queuePolicy: $checkedConvert(
+          'queuePolicy',
+          (v) =>
+              $enumDecodeNullable(_$StaffClinicQueueQueuePolicyEnumEnumMap, v),
+        ),
+        queueRevision: $checkedConvert(
+          'queueRevision',
+          (v) => (v as num?)?.toInt(),
+        ),
       );
       return val;
     });
@@ -139,4 +195,15 @@ Map<String, dynamic> _$StaffClinicQueueToJson(StaffClinicQueue instance) =>
       'arrivalRequests': instance.arrivalRequests,
       'appointments': instance.appointments.map((e) => e.toJson()).toList(),
       'nextAfter': instance.nextAfter,
+      'officeAppointments': ?instance.officeAppointments
+          ?.map((e) => e.toJson())
+          .toList(),
+      'queuePolicy':
+          ?_$StaffClinicQueueQueuePolicyEnumEnumMap[instance.queuePolicy],
+      'queueRevision': ?instance.queueRevision,
     };
+
+const _$StaffClinicQueueQueuePolicyEnumEnumMap = {
+  StaffClinicQueueQueuePolicyEnum.arrival: 'arrival',
+  StaffClinicQueueQueuePolicyEnum.managed: 'managed',
+};

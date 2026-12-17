@@ -29,6 +29,8 @@ class ClinicQueue {
     required  this.generatedAt,
 
     required  this.refreshAfterSeconds,
+
+     this.policy,
   });
 
   @JsonKey(
@@ -43,7 +45,7 @@ class ClinicQueue {
 
 
 
-      /// Physically checked-in patients across the whole clinic, excluding video and completed/cancelled records.
+      /// Confirmed-present clinic patients, including office/walk-in records; excludes absent reservations and private identities.
           // minimum: 0
           // maximum: 9007199254740991
   @JsonKey(
@@ -98,6 +100,18 @@ class ClinicQueue {
 
 
 
+  @JsonKey(
+
+    name: r'policy',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final ClinicQueuePolicyEnum? policy;
+
+
+
 
 
     @override
@@ -106,7 +120,8 @@ class ClinicQueue {
       other.waiting == waiting &&
       other.inConsultation == inConsultation &&
       other.generatedAt == generatedAt &&
-      other.refreshAfterSeconds == refreshAfterSeconds;
+      other.refreshAfterSeconds == refreshAfterSeconds &&
+      other.policy == policy;
 
     @override
     int get hashCode =>
@@ -114,7 +129,8 @@ class ClinicQueue {
         waiting.hashCode +
         inConsultation.hashCode +
         generatedAt.hashCode +
-        refreshAfterSeconds.hashCode;
+        refreshAfterSeconds.hashCode +
+        policy.hashCode;
 
   factory ClinicQueue.fromJson(Map<String, dynamic> json) => _$ClinicQueueFromJson(json);
 
@@ -132,6 +148,21 @@ enum ClinicQueueRefreshAfterSecondsEnum {
 number15('15');
 
 const ClinicQueueRefreshAfterSecondsEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
+}
+
+
+enum ClinicQueuePolicyEnum {
+@JsonValue(r'arrival')
+arrival(r'arrival'),
+@JsonValue(r'managed')
+managed(r'managed');
+
+const ClinicQueuePolicyEnum(this.value);
 
 final String value;
 

@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:bookwell_sdk/src/model/appointment_practitioner.dart';
+import 'package:bookwell_sdk/src/model/clinic_cancellation.dart';
 import 'package:bookwell_sdk/src/model/appointment_clinic.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -43,6 +44,10 @@ class PatientAppointment {
      this.checkedInAt,
 
     required  this.practitionerAvailable,
+
+     this.bookingConfirmedAt,
+
+     this.cancellation,
   });
 
   @JsonKey(
@@ -133,7 +138,7 @@ class PatientAppointment {
 
 
 
-      /// Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.
+      /// Patient booking reserves immediately as scheduled. Office confirmation is optional in advance or combined with reception check-in. Existing clinical workflow states remain unchanged.
   @JsonKey(
 
     name: r'status',
@@ -189,6 +194,33 @@ class PatientAppointment {
 
 
 
+      /// First clinic booking confirmation, distinct from physical arrival. Missing/null means reserved without recorded clinic confirmation.
+          // minimum: 1
+          // maximum: 9007199254740991
+  @JsonKey(
+
+    name: r'bookingConfirmedAt',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? bookingConfirmedAt;
+
+
+
+  @JsonKey(
+
+    name: r'cancellation',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final ClinicCancellation? cancellation;
+
+
+
 
 
     @override
@@ -203,7 +235,9 @@ class PatientAppointment {
       other.status == status &&
       other.arrivalRequestedAt == arrivalRequestedAt &&
       other.checkedInAt == checkedInAt &&
-      other.practitionerAvailable == practitionerAvailable;
+      other.practitionerAvailable == practitionerAvailable &&
+      other.bookingConfirmedAt == bookingConfirmedAt &&
+      other.cancellation == cancellation;
 
     @override
     int get hashCode =>
@@ -217,7 +251,9 @@ class PatientAppointment {
         status.hashCode +
         (arrivalRequestedAt == null ? 0 : arrivalRequestedAt.hashCode) +
         (checkedInAt == null ? 0 : checkedInAt.hashCode) +
-        practitionerAvailable.hashCode;
+        practitionerAvailable.hashCode +
+        (bookingConfirmedAt == null ? 0 : bookingConfirmedAt.hashCode) +
+        cancellation.hashCode;
 
   factory PatientAppointment.fromJson(Map<String, dynamic> json) => _$PatientAppointmentFromJson(json);
 
@@ -245,7 +281,7 @@ String toString() => value;
 }
 
 
-/// Shared workflow vocabulary; booking creates scheduled and patient cancellation creates cancelled. Later clinic workflow operations own the other transitions.
+/// Patient booking reserves immediately as scheduled. Office confirmation is optional in advance or combined with reception check-in. Existing clinical workflow states remain unchanged.
 enum PatientAppointmentStatusEnum {
 @JsonValue(r'scheduled')
 scheduled(r'scheduled'),

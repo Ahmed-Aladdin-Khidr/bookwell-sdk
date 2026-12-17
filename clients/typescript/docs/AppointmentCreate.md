@@ -1,6 +1,7 @@
 
 # AppointmentCreate
 
+Reserves the time immediately for the authenticated patient with the exact reviewed clinic contact snapshot. Office booking confirmation and physical arrival are separate; no contact field is sent to AI.
 
 ## Properties
 
@@ -9,6 +10,8 @@ Name | Type
 `slotId` | string
 `confirmClinicAccess` | boolean
 `requestId` | string
+`patientName` | string
+`patientPhone` | string
 
 ## Example
 
@@ -20,6 +23,8 @@ const example = {
   "slotId": null,
   "confirmClinicAccess": null,
   "requestId": null,
+  "patientName": null,
+  "patientPhone": null,
 } satisfies AppointmentCreate
 
 console.log(example)

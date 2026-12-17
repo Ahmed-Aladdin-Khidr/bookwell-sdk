@@ -28,6 +28,8 @@ class PublicClinic {
     required  this.timezone,
 
     required  this.profile,
+
+     this.queuePolicy,
   });
 
           // minimum: 1
@@ -80,6 +82,18 @@ class PublicClinic {
 
 
 
+  @JsonKey(
+
+    name: r'queuePolicy',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final PublicClinicQueuePolicyEnum? queuePolicy;
+
+
+
 
 
     @override
@@ -87,14 +101,16 @@ class PublicClinic {
       other.clinicId == clinicId &&
       other.slug == slug &&
       other.timezone == timezone &&
-      other.profile == profile;
+      other.profile == profile &&
+      other.queuePolicy == queuePolicy;
 
     @override
     int get hashCode =>
         clinicId.hashCode +
         slug.hashCode +
         timezone.hashCode +
-        profile.hashCode;
+        profile.hashCode +
+        queuePolicy.hashCode;
 
   factory PublicClinic.fromJson(Map<String, dynamic> json) => _$PublicClinicFromJson(json);
 
@@ -105,4 +121,18 @@ class PublicClinic {
     return toJson().toString();
   }
 
+}
+
+enum PublicClinicQueuePolicyEnum {
+@JsonValue(r'arrival')
+arrival(r'arrival'),
+@JsonValue(r'managed')
+managed(r'managed');
+
+const PublicClinicQueuePolicyEnum(this.value);
+
+final String value;
+
+@override
+String toString() => value;
 }

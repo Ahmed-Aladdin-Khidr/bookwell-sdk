@@ -7,6 +7,7 @@ export * from './ClinicsApi';
 export * from './ConsultationsApi';
 export * from './DirectoryApi';
 export * from './NotificationsApi';
+export * from './OfficeAppointmentsApi';
 export * from './PlatformApi';
 export * from './PushApi';
 export * from './QueueApi';

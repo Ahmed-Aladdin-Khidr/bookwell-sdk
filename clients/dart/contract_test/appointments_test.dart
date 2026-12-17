@@ -108,6 +108,8 @@ void main() {
       final api = sdk.getAppointmentsApi();
       final input = {
         'slotId': appointmentId,
+        'patientName': 'Synthetic Patient',
+        'patientPhone': '+12025550100',
         'confirmClinicAccess': true,
         'requestId': 'synthetic-booking-request-01',
       };

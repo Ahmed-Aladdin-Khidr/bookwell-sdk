@@ -2,7 +2,7 @@
 // my-appointment-queue.mjs
 var validate = validate10;
 var my_appointment_queue_default = validate10;
-var schema11 = { "type": "object", "additionalProperties": false, "required": ["queue", "status", "position", "practitionerAvailable", "clinicianInConsultation", "isCurrentClinicDay"], "properties": { "queue": { "type": "object", "additionalProperties": false, "required": ["clinicDay", "waiting", "inConsultation", "generatedAt", "refreshAfterSeconds"], "properties": { "clinicDay": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }, "waiting": { "type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991, "description": "Physically checked-in patients across the whole clinic, excluding video and completed/cancelled records." }, "inConsultation": { "type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991 }, "generatedAt": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991 }, "refreshAfterSeconds": { "type": "integer", "enum": [15] } } }, "status": { "type": "string", "enum": ["scheduled", "checked_in", "in_consultation", "completed", "cancelled", "no_show"] }, "position": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991, "nullable": true, "description": "Own one-based position in the assigned clinician queue only; null before check-in, outside the appointment day, on handover, after start or in any terminal state." }, "practitionerAvailable": { "type": "boolean" }, "clinicianInConsultation": { "type": "boolean", "description": "Whether the assigned clinician is currently with a patient; never an identity or consultation record." }, "isCurrentClinicDay": { "type": "boolean" } } };
+var schema11 = { "type": "object", "additionalProperties": false, "required": ["queue", "status", "position", "practitionerAvailable", "clinicianInConsultation", "isCurrentClinicDay"], "properties": { "queue": { "type": "object", "additionalProperties": false, "required": ["clinicDay", "waiting", "inConsultation", "generatedAt", "refreshAfterSeconds"], "properties": { "clinicDay": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }, "waiting": { "type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991, "description": "Confirmed-present clinic patients, including office/walk-in records; excludes absent reservations and private identities." }, "inConsultation": { "type": "integer", "format": "int64", "minimum": 0, "maximum": 9007199254740991 }, "generatedAt": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991 }, "refreshAfterSeconds": { "type": "integer", "enum": [15] }, "policy": { "type": "string", "enum": ["arrival", "managed"] } } }, "status": { "type": "string", "enum": ["scheduled", "checked_in", "in_consultation", "completed", "cancelled", "no_show"] }, "position": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991, "nullable": true, "description": "Own one-based position in the assigned clinician queue only; null before check-in, outside the appointment day, on handover, after start or in any terminal state." }, "practitionerAvailable": { "type": "boolean" }, "clinicianInConsultation": { "type": "boolean", "description": "Whether the assigned clinician is currently with a patient; never an identity or consultation record." }, "isCurrentClinicDay": { "type": "boolean" } } };
 var pattern0 = new RegExp("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "u");
 function validate10(data, { instancePath = "", parentData, parentDataProperty, rootData = data } = {}) {
   let vErrors = null;
@@ -35,7 +35,7 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                 } else {
                   const _errs4 = errors;
                   for (const key1 in data0) {
-                    if (!(key1 === "clinicDay" || key1 === "waiting" || key1 === "inConsultation" || key1 === "generatedAt" || key1 === "refreshAfterSeconds")) {
+                    if (!(key1 === "clinicDay" || key1 === "waiting" || key1 === "inConsultation" || key1 === "generatedAt" || key1 === "refreshAfterSeconds" || key1 === "policy")) {
                       validate10.errors = [{ instancePath: instancePath + "/queue", schemaPath: "#/properties/queue/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key1 }, message: "must NOT have additional properties" }];
                       return false;
                       break;
@@ -151,6 +151,23 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                             } else {
                               var valid1 = true;
                             }
+                            if (valid1) {
+                              if (data0.policy !== void 0) {
+                                let data6 = data0.policy;
+                                const _errs15 = errors;
+                                if (typeof data6 !== "string") {
+                                  validate10.errors = [{ instancePath: instancePath + "/queue/policy", schemaPath: "#/properties/queue/properties/policy/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                  return false;
+                                }
+                                if (!(data6 === "arrival" || data6 === "managed")) {
+                                  validate10.errors = [{ instancePath: instancePath + "/queue/policy", schemaPath: "#/properties/queue/properties/policy/enum", keyword: "enum", params: { allowedValues: schema11.properties.queue.properties.policy.enum }, message: "must be equal to one of the allowed values" }];
+                                  return false;
+                                }
+                                var valid1 = _errs15 === errors;
+                              } else {
+                                var valid1 = true;
+                              }
+                            }
                           }
                         }
                       }
@@ -168,75 +185,75 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
           }
           if (valid0) {
             if (data.status !== void 0) {
-              let data6 = data.status;
-              const _errs15 = errors;
-              if (typeof data6 !== "string") {
+              let data7 = data.status;
+              const _errs17 = errors;
+              if (typeof data7 !== "string") {
                 validate10.errors = [{ instancePath: instancePath + "/status", schemaPath: "#/properties/status/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
                 return false;
               }
-              if (!(data6 === "scheduled" || data6 === "checked_in" || data6 === "in_consultation" || data6 === "completed" || data6 === "cancelled" || data6 === "no_show")) {
+              if (!(data7 === "scheduled" || data7 === "checked_in" || data7 === "in_consultation" || data7 === "completed" || data7 === "cancelled" || data7 === "no_show")) {
                 validate10.errors = [{ instancePath: instancePath + "/status", schemaPath: "#/properties/status/enum", keyword: "enum", params: { allowedValues: schema11.properties.status.enum }, message: "must be equal to one of the allowed values" }];
                 return false;
               }
-              var valid0 = _errs15 === errors;
+              var valid0 = _errs17 === errors;
             } else {
               var valid0 = true;
             }
             if (valid0) {
               if (data.position !== void 0) {
-                let data7 = data.position;
-                const _errs17 = errors;
-                if (!(typeof data7 == "number" && (!(data7 % 1) && !isNaN(data7)) && isFinite(data7)) && data7 !== null) {
+                let data8 = data.position;
+                const _errs19 = errors;
+                if (!(typeof data8 == "number" && (!(data8 % 1) && !isNaN(data8)) && isFinite(data8)) && data8 !== null) {
                   validate10.errors = [{ instancePath: instancePath + "/position", schemaPath: "#/properties/position/type", keyword: "type", params: { type: "integer" }, message: "must be integer" }];
                   return false;
                 }
-                if (errors === _errs17) {
-                  if (typeof data7 == "number" && isFinite(data7)) {
-                    if (data7 > 9007199254740991 || isNaN(data7)) {
+                if (errors === _errs19) {
+                  if (typeof data8 == "number" && isFinite(data8)) {
+                    if (data8 > 9007199254740991 || isNaN(data8)) {
                       validate10.errors = [{ instancePath: instancePath + "/position", schemaPath: "#/properties/position/maximum", keyword: "maximum", params: { comparison: "<=", limit: 9007199254740991 }, message: "must be <= 9007199254740991" }];
                       return false;
                     } else {
-                      if (data7 < 1 || isNaN(data7)) {
+                      if (data8 < 1 || isNaN(data8)) {
                         validate10.errors = [{ instancePath: instancePath + "/position", schemaPath: "#/properties/position/minimum", keyword: "minimum", params: { comparison: ">=", limit: 1 }, message: "must be >= 1" }];
                         return false;
                       }
                     }
                   }
                 }
-                var valid0 = _errs17 === errors;
+                var valid0 = _errs19 === errors;
               } else {
                 var valid0 = true;
               }
               if (valid0) {
                 if (data.practitionerAvailable !== void 0) {
-                  const _errs20 = errors;
+                  const _errs22 = errors;
                   if (typeof data.practitionerAvailable !== "boolean") {
                     validate10.errors = [{ instancePath: instancePath + "/practitionerAvailable", schemaPath: "#/properties/practitionerAvailable/type", keyword: "type", params: { type: "boolean" }, message: "must be boolean" }];
                     return false;
                   }
-                  var valid0 = _errs20 === errors;
+                  var valid0 = _errs22 === errors;
                 } else {
                   var valid0 = true;
                 }
                 if (valid0) {
                   if (data.clinicianInConsultation !== void 0) {
-                    const _errs22 = errors;
+                    const _errs24 = errors;
                     if (typeof data.clinicianInConsultation !== "boolean") {
                       validate10.errors = [{ instancePath: instancePath + "/clinicianInConsultation", schemaPath: "#/properties/clinicianInConsultation/type", keyword: "type", params: { type: "boolean" }, message: "must be boolean" }];
                       return false;
                     }
-                    var valid0 = _errs22 === errors;
+                    var valid0 = _errs24 === errors;
                   } else {
                     var valid0 = true;
                   }
                   if (valid0) {
                     if (data.isCurrentClinicDay !== void 0) {
-                      const _errs24 = errors;
+                      const _errs26 = errors;
                       if (typeof data.isCurrentClinicDay !== "boolean") {
                         validate10.errors = [{ instancePath: instancePath + "/isCurrentClinicDay", schemaPath: "#/properties/isCurrentClinicDay/type", keyword: "type", params: { type: "boolean" }, message: "must be boolean" }];
                         return false;
                       }
-                      var valid0 = _errs24 === errors;
+                      var valid0 = _errs26 === errors;
                     } else {
                       var valid0 = true;
                     }

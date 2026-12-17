@@ -10,8 +10,14 @@ All URIs are relative to *https://api.booking.aladdinpop.com/v1*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**confirmAppointmentCheckIn**](ReceptionApi.md#confirmappointmentcheckin) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/check-in |
+[**confirmClinicAppointmentBooking**](ReceptionApi.md#confirmclinicappointmentbooking) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/confirmation |
 [**getClinicAppointment**](ReceptionApi.md#getclinicappointment) | **GET** /clinics/{clinicId}/appointments/{appointmentId} |
 [**getClinicAppointments**](ReceptionApi.md#getclinicappointments) | **GET** /clinics/{clinicId}/appointments |
+[**getClinicQueueSettings**](ReceptionApi.md#getclinicqueuesettings) | **GET** /clinics/{clinicId}/queue/settings |
+[**lookupClinicBookingsByPhone**](ReceptionApi.md#lookupclinicbookingsbyphone) | **POST** /clinics/{clinicId}/appointments/lookup |
+[**moveClinicQueueNext**](ReceptionApi.md#moveclinicqueuenext) | **POST** /clinics/{clinicId}/queue/next |
+[**rejectClinicAppointmentBooking**](ReceptionApi.md#rejectclinicappointmentbooking) | **POST** /clinics/{clinicId}/appointments/{appointmentId}/rejection |
+[**updateClinicQueueSettings**](ReceptionApi.md#updateclinicqueuesettings) | **PATCH** /clinics/{clinicId}/queue/settings |
 
 
 # **confirmAppointmentCheckIn**
@@ -45,6 +51,53 @@ Name | Type | Description  | Notes
  **clinicId** | **int**|  |
  **appointmentId** | **String**|  |
  **checkInConfirmation** | [**CheckInConfirmation**](CheckInConfirmation.md)|  |
+
+### Return type
+
+[**StaffAppointment**](StaffAppointment.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **confirmClinicAppointmentBooking**
+> StaffAppointment confirmClinicAppointmentBooking(clinicId, appointmentId, bookingConfirmation)
+
+
+
+Current owner or office assistant (receptionist role) confirms a reservation in advance. No physical arrival or autonomous AI write.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getReceptionApi();
+final int clinicId = 789; // int |
+final String appointmentId = appointmentId_example; // String |
+final BookingConfirmation bookingConfirmation = ; // BookingConfirmation |
+
+try {
+    final response = api.confirmClinicAppointmentBooking(clinicId, appointmentId, bookingConfirmation);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ReceptionApi->confirmClinicAppointmentBooking: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clinicId** | **int**|  |
+ **appointmentId** | **String**|  |
+ **bookingConfirmation** | [**BookingConfirmation**](BookingConfirmation.md)|  |
 
 ### Return type
 
@@ -153,6 +206,231 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getClinicQueueSettings**
+> ClinicQueueSettings getClinicQueueSettings(clinicId)
+
+
+
+Current clinic staff may view policy. Only owner may change it.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getReceptionApi();
+final int clinicId = 789; // int |
+
+try {
+    final response = api.getClinicQueueSettings(clinicId);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ReceptionApi->getClinicQueueSettings: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clinicId** | **int**|  |
+
+### Return type
+
+[**ClinicQueueSettings**](ClinicQueueSettings.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **lookupClinicBookingsByPhone**
+> ClinicBookingLookup lookupClinicBookingsByPhone(clinicId, bookingPhoneLookup)
+
+
+
+Current owner/office assistant only, exact clinic-scoped contact. No cross-clinic or public phone lookup.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getReceptionApi();
+final int clinicId = 789; // int |
+final BookingPhoneLookup bookingPhoneLookup = ; // BookingPhoneLookup |
+
+try {
+    final response = api.lookupClinicBookingsByPhone(clinicId, bookingPhoneLookup);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ReceptionApi->lookupClinicBookingsByPhone: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clinicId** | **int**|  |
+ **bookingPhoneLookup** | [**BookingPhoneLookup**](BookingPhoneLookup.md)|  |
+
+### Return type
+
+[**ClinicBookingLookup**](ClinicBookingLookup.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **moveClinicQueueNext**
+> StaffClinicQueue moveClinicQueueNext(clinicId, clinicQueueMoveNext)
+
+
+
+Current owner/office assistant chooses a confirmed-present waiting patient under managed policy. Never mark an absent person present or interrupt a consultation.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getReceptionApi();
+final int clinicId = 789; // int |
+final ClinicQueueMoveNext clinicQueueMoveNext = ; // ClinicQueueMoveNext |
+
+try {
+    final response = api.moveClinicQueueNext(clinicId, clinicQueueMoveNext);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ReceptionApi->moveClinicQueueNext: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clinicId** | **int**|  |
+ **clinicQueueMoveNext** | [**ClinicQueueMoveNext**](ClinicQueueMoveNext.md)|  |
+
+### Return type
+
+[**StaffClinicQueue**](StaffClinicQueue.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rejectClinicAppointmentBooking**
+> StaffAppointment rejectClinicAppointmentBooking(clinicId, appointmentId, clinicBookingRejection)
+
+
+
+Current owner/office assistant rejects an unarrived booking, releases its slot and retains its record for phone follow-up. No automatic call.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getReceptionApi();
+final int clinicId = 789; // int |
+final String appointmentId = appointmentId_example; // String |
+final ClinicBookingRejection clinicBookingRejection = ; // ClinicBookingRejection |
+
+try {
+    final response = api.rejectClinicAppointmentBooking(clinicId, appointmentId, clinicBookingRejection);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ReceptionApi->rejectClinicAppointmentBooking: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clinicId** | **int**|  |
+ **appointmentId** | **String**|  |
+ **clinicBookingRejection** | [**ClinicBookingRejection**](ClinicBookingRejection.md)|  |
+
+### Return type
+
+[**StaffAppointment**](StaffAppointment.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateClinicQueueSettings**
+> ClinicQueueSettings updateClinicQueueSettings(clinicId, clinicQueueUpdate)
+
+
+
+Owner-only policy update with stale-state protection; no other clinic or in-progress consultation changes.
+
+### Example
+```dart
+import 'package:bookwell_sdk/api.dart';
+
+final api = BookwellSdk().getReceptionApi();
+final int clinicId = 789; // int |
+final ClinicQueueUpdate clinicQueueUpdate = ; // ClinicQueueUpdate |
+
+try {
+    final response = api.updateClinicQueueSettings(clinicId, clinicQueueUpdate);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ReceptionApi->updateClinicQueueSettings: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clinicId** | **int**|  |
+ **clinicQueueUpdate** | [**ClinicQueueUpdate**](ClinicQueueUpdate.md)|  |
+
+### Return type
+
+[**ClinicQueueSettings**](ClinicQueueSettings.md)
+
+### Authorization
+
+[FirebaseBearer](../README.md#FirebaseBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -18,7 +18,7 @@
       "format": "int64",
       "minimum": 0,
       "maximum": 9007199254740991,
-      "description": "Physically checked-in patients across the whole clinic, excluding video and completed/cancelled records."
+      "description": "Confirmed-present clinic patients, including office/walk-in records; excludes absent reservations and private identities."
     },
     "inConsultation": {
       "type": "integer",
@@ -36,6 +36,13 @@
       "type": "integer",
       "enum": [
         15
+      ]
+    },
+    "policy": {
+      "type": "string",
+      "enum": [
+        "arrival",
+        "managed"
       ]
     }
   }

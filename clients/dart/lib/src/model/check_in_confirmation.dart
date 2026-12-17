@@ -21,6 +21,10 @@ class CheckInConfirmation {
   CheckInConfirmation({
 
     required  this.confirmPresent,
+
+    required  this.patientPhone,
+
+     this.patientName,
   });
 
       /// Receptionist or owner has verified physical patient presence.
@@ -36,15 +40,45 @@ class CheckInConfirmation {
 
 
 
+      /// Private clinic contact, never AI context or analytics. No SMS ownership verification in early access.
+  @JsonKey(
+
+    name: r'patientPhone',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final String patientPhone;
+
+
+
+      /// Only needed for an older booking without a saved contact name.
+  @JsonKey(
+
+    name: r'patientName',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? patientName;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is CheckInConfirmation &&
-      other.confirmPresent == confirmPresent;
+      other.confirmPresent == confirmPresent &&
+      other.patientPhone == patientPhone &&
+      other.patientName == patientName;
 
     @override
     int get hashCode =>
-        confirmPresent.hashCode;
+        confirmPresent.hashCode +
+        patientPhone.hashCode +
+        patientName.hashCode;
 
   factory CheckInConfirmation.fromJson(Map<String, dynamic> json) => _$CheckInConfirmationFromJson(json);
 

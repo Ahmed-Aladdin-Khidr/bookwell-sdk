@@ -37,9 +37,11 @@ var require_ucs2length = __commonJS({
 // appointment-create.mjs
 var validate = validate10;
 var appointment_create_default = validate10;
-var schema11 = { "type": "object", "additionalProperties": false, "required": ["slotId", "confirmClinicAccess", "requestId"], "properties": { "slotId": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" }, "confirmClinicAccess": { "type": "boolean", "enum": [true] }, "requestId": { "type": "string", "minLength": 16, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" } } };
+var schema11 = { "type": "object", "additionalProperties": false, "required": ["slotId", "confirmClinicAccess", "requestId", "patientName", "patientPhone"], "properties": { "slotId": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" }, "confirmClinicAccess": { "type": "boolean", "enum": [true] }, "requestId": { "type": "string", "minLength": 16, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" }, "patientName": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "\\S" }, "patientPhone": { "type": "string", "minLength": 8, "maxLength": 16, "pattern": "^\\+[1-9][0-9]{6,14}$", "description": "Private clinic contact, never AI context or analytics. No SMS ownership verification in early access." } }, "description": "Reserves the time immediately for the authenticated patient with the exact reviewed clinic contact snapshot. Office booking confirmation and physical arrival are separate; no contact field is sent to AI." };
 var pattern0 = new RegExp("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", "u");
 var pattern1 = new RegExp("^[a-zA-Z0-9_-]+$", "u");
+var pattern2 = new RegExp("\\S", "u");
+var pattern3 = new RegExp("^\\+[1-9][0-9]{6,14}$", "u");
 var func2 = require_ucs2length().default;
 function validate10(data, { instancePath = "", parentData, parentDataProperty, rootData = data } = {}) {
   let vErrors = null;
@@ -47,13 +49,13 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
   if (errors === 0) {
     if (data && typeof data == "object" && !Array.isArray(data)) {
       let missing0;
-      if (data.slotId === void 0 && (missing0 = "slotId") || data.confirmClinicAccess === void 0 && (missing0 = "confirmClinicAccess") || data.requestId === void 0 && (missing0 = "requestId")) {
+      if (data.slotId === void 0 && (missing0 = "slotId") || data.confirmClinicAccess === void 0 && (missing0 = "confirmClinicAccess") || data.requestId === void 0 && (missing0 = "requestId") || data.patientName === void 0 && (missing0 = "patientName") || data.patientPhone === void 0 && (missing0 = "patientPhone")) {
         validate10.errors = [{ instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: missing0 }, message: "must have required property '" + missing0 + "'" }];
         return false;
       } else {
         const _errs1 = errors;
         for (const key0 in data) {
-          if (!(key0 === "slotId" || key0 === "confirmClinicAccess" || key0 === "requestId")) {
+          if (!(key0 === "slotId" || key0 === "confirmClinicAccess" || key0 === "requestId" || key0 === "patientName" || key0 === "patientPhone")) {
             validate10.errors = [{ instancePath, schemaPath: "#/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" }];
             return false;
             break;
@@ -122,6 +124,66 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                 var valid0 = _errs6 === errors;
               } else {
                 var valid0 = true;
+              }
+              if (valid0) {
+                if (data.patientName !== void 0) {
+                  let data3 = data.patientName;
+                  const _errs8 = errors;
+                  if (errors === _errs8) {
+                    if (typeof data3 === "string") {
+                      if (func2(data3) > 100) {
+                        validate10.errors = [{ instancePath: instancePath + "/patientName", schemaPath: "#/properties/patientName/maxLength", keyword: "maxLength", params: { limit: 100 }, message: "must NOT have more than 100 characters" }];
+                        return false;
+                      } else {
+                        if (func2(data3) < 1) {
+                          validate10.errors = [{ instancePath: instancePath + "/patientName", schemaPath: "#/properties/patientName/minLength", keyword: "minLength", params: { limit: 1 }, message: "must NOT have fewer than 1 characters" }];
+                          return false;
+                        } else {
+                          if (!pattern2.test(data3)) {
+                            validate10.errors = [{ instancePath: instancePath + "/patientName", schemaPath: "#/properties/patientName/pattern", keyword: "pattern", params: { pattern: "\\S" }, message: 'must match pattern "\\S"' }];
+                            return false;
+                          }
+                        }
+                      }
+                    } else {
+                      validate10.errors = [{ instancePath: instancePath + "/patientName", schemaPath: "#/properties/patientName/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                      return false;
+                    }
+                  }
+                  var valid0 = _errs8 === errors;
+                } else {
+                  var valid0 = true;
+                }
+                if (valid0) {
+                  if (data.patientPhone !== void 0) {
+                    let data4 = data.patientPhone;
+                    const _errs10 = errors;
+                    if (errors === _errs10) {
+                      if (typeof data4 === "string") {
+                        if (func2(data4) > 16) {
+                          validate10.errors = [{ instancePath: instancePath + "/patientPhone", schemaPath: "#/properties/patientPhone/maxLength", keyword: "maxLength", params: { limit: 16 }, message: "must NOT have more than 16 characters" }];
+                          return false;
+                        } else {
+                          if (func2(data4) < 8) {
+                            validate10.errors = [{ instancePath: instancePath + "/patientPhone", schemaPath: "#/properties/patientPhone/minLength", keyword: "minLength", params: { limit: 8 }, message: "must NOT have fewer than 8 characters" }];
+                            return false;
+                          } else {
+                            if (!pattern3.test(data4)) {
+                              validate10.errors = [{ instancePath: instancePath + "/patientPhone", schemaPath: "#/properties/patientPhone/pattern", keyword: "pattern", params: { pattern: "^\\+[1-9][0-9]{6,14}$" }, message: 'must match pattern "^\\+[1-9][0-9]{6,14}$"' }];
+                              return false;
+                            }
+                          }
+                        }
+                      } else {
+                        validate10.errors = [{ instancePath: instancePath + "/patientPhone", schemaPath: "#/properties/patientPhone/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                        return false;
+                      }
+                    }
+                    var valid0 = _errs10 === errors;
+                  } else {
+                    var valid0 = true;
+                  }
+                }
               }
             }
           }

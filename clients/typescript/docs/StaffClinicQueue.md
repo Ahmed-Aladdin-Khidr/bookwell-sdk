@@ -1,6 +1,7 @@
 
 # StaffClinicQueue
 
+Current staff-authorized merged page of registered/office visits; both arrays share queue ordering and nextAfter pagination. Contacts never enter the public queue projection.
 
 ## Properties
 
@@ -10,6 +11,9 @@ Name | Type
 `arrivalRequests` | number
 `appointments` | [Array&lt;StaffAppointment&gt;](StaffAppointment.md)
 `nextAfter` | string
+`officeAppointments` | [Array&lt;OfficeAppointment&gt;](OfficeAppointment.md)
+`queuePolicy` | string
+`queueRevision` | number
 
 ## Example
 
@@ -22,6 +26,9 @@ const example = {
   "arrivalRequests": null,
   "appointments": null,
   "nextAfter": null,
+  "officeAppointments": null,
+  "queuePolicy": null,
+  "queueRevision": null,
 } satisfies StaffClinicQueue
 
 console.log(example)
