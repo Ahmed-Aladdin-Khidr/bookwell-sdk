@@ -37,11 +37,12 @@ var require_ucs2length = __commonJS({
 // public-clinic.mjs
 var validate = validate10;
 var public_clinic_default = validate10;
-var schema11 = { "type": "object", "additionalProperties": false, "required": ["clinicId", "slug", "timezone", "profile"], "properties": { "clinicId": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991 }, "slug": { "type": "string", "maxLength": 43 }, "timezone": { "type": "string", "maxLength": 64 }, "profile": { "type": "object", "additionalProperties": false, "required": ["name", "nameAr", "specialty", "specialtyAr", "location", "locationAr", "description", "descriptionAr", "publicPhone", "publicEmail"], "properties": { "name": { "type": "string", "minLength": 2, "maxLength": 100 }, "nameAr": { "type": "string", "maxLength": 100 }, "specialty": { "type": "string", "minLength": 2, "maxLength": 80 }, "specialtyAr": { "type": "string", "maxLength": 80 }, "location": { "type": "string", "minLength": 2, "maxLength": 160 }, "locationAr": { "type": "string", "maxLength": 160 }, "description": { "type": "string", "maxLength": 1200 }, "descriptionAr": { "type": "string", "maxLength": 1200 }, "publicPhone": { "type": "string", "maxLength": 30, "pattern": "^[0-9+() .-]*$" }, "publicEmail": { "type": "string", "maxLength": 254, "pattern": "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$" } } }, "queuePolicy": { "type": "string", "enum": ["arrival", "managed"] } } };
+var schema11 = { "type": "object", "additionalProperties": false, "required": ["clinicId", "slug", "timezone", "profile"], "properties": { "clinicId": { "type": "integer", "format": "int64", "minimum": 1, "maximum": 9007199254740991 }, "slug": { "type": "string", "maxLength": 43 }, "timezone": { "type": "string", "maxLength": 64 }, "profile": { "type": "object", "additionalProperties": false, "required": ["name", "nameAr", "specialty", "specialtyAr", "location", "locationAr", "description", "descriptionAr", "publicPhone", "publicEmail"], "properties": { "name": { "type": "string", "minLength": 2, "maxLength": 100 }, "nameAr": { "type": "string", "maxLength": 100 }, "specialty": { "type": "string", "minLength": 2, "maxLength": 80 }, "specialtyAr": { "type": "string", "maxLength": 80 }, "location": { "type": "string", "minLength": 2, "maxLength": 160 }, "locationAr": { "type": "string", "maxLength": 160 }, "description": { "type": "string", "maxLength": 1200 }, "descriptionAr": { "type": "string", "maxLength": 1200 }, "publicPhone": { "type": "string", "maxLength": 30, "pattern": "^[0-9+() .-]*$" }, "additionalPublicPhones": { "type": "array", "maxItems": 4, "uniqueItems": true, "description": "Optional additional owner-published clinic numbers. The legacy publicPhone stays the primary number; absent means unchanged on older profile writes.", "items": { "type": "string", "minLength": 1, "maxLength": 30, "pattern": "^(?=.*[0-9])[0-9+() .-]+$" } }, "publicEmail": { "type": "string", "maxLength": 254, "pattern": "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$" } } }, "queuePolicy": { "type": "string", "enum": ["arrival", "managed"] } } };
 var func2 = require_ucs2length().default;
 var func4 = Object.prototype.hasOwnProperty;
 var pattern0 = new RegExp("^[0-9+() .-]*$", "u");
-var pattern1 = new RegExp("^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$", "u");
+var pattern1 = new RegExp("^(?=.*[0-9])[0-9+() .-]+$", "u");
+var pattern2 = new RegExp("^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$", "u");
 function validate10(data, { instancePath = "", parentData, parentDataProperty, rootData = data } = {}) {
   let vErrors = null;
   let errors = 0;
@@ -334,28 +335,100 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                                             var valid1 = true;
                                           }
                                           if (valid1) {
-                                            if (data3.publicEmail !== void 0) {
-                                              let data13 = data3.publicEmail;
+                                            if (data3.additionalPublicPhones !== void 0) {
+                                              let data13 = data3.additionalPublicPhones;
                                               const _errs29 = errors;
                                               if (errors === _errs29) {
-                                                if (typeof data13 === "string") {
-                                                  if (func2(data13) > 254) {
-                                                    validate10.errors = [{ instancePath: instancePath + "/profile/publicEmail", schemaPath: "#/properties/profile/properties/publicEmail/maxLength", keyword: "maxLength", params: { limit: 254 }, message: "must NOT have more than 254 characters" }];
+                                                if (Array.isArray(data13)) {
+                                                  if (data13.length > 4) {
+                                                    validate10.errors = [{ instancePath: instancePath + "/profile/additionalPublicPhones", schemaPath: "#/properties/profile/properties/additionalPublicPhones/maxItems", keyword: "maxItems", params: { limit: 4 }, message: "must NOT have more than 4 items" }];
                                                     return false;
                                                   } else {
-                                                    if (!pattern1.test(data13)) {
-                                                      validate10.errors = [{ instancePath: instancePath + "/profile/publicEmail", schemaPath: "#/properties/profile/properties/publicEmail/pattern", keyword: "pattern", params: { pattern: "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$" }, message: 'must match pattern "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$"' }];
-                                                      return false;
+                                                    var valid2 = true;
+                                                    const len0 = data13.length;
+                                                    for (let i0 = 0; i0 < len0; i0++) {
+                                                      let data14 = data13[i0];
+                                                      const _errs31 = errors;
+                                                      if (errors === _errs31) {
+                                                        if (typeof data14 === "string") {
+                                                          if (func2(data14) > 30) {
+                                                            validate10.errors = [{ instancePath: instancePath + "/profile/additionalPublicPhones/" + i0, schemaPath: "#/properties/profile/properties/additionalPublicPhones/items/maxLength", keyword: "maxLength", params: { limit: 30 }, message: "must NOT have more than 30 characters" }];
+                                                            return false;
+                                                          } else {
+                                                            if (func2(data14) < 1) {
+                                                              validate10.errors = [{ instancePath: instancePath + "/profile/additionalPublicPhones/" + i0, schemaPath: "#/properties/profile/properties/additionalPublicPhones/items/minLength", keyword: "minLength", params: { limit: 1 }, message: "must NOT have fewer than 1 characters" }];
+                                                              return false;
+                                                            } else {
+                                                              if (!pattern1.test(data14)) {
+                                                                validate10.errors = [{ instancePath: instancePath + "/profile/additionalPublicPhones/" + i0, schemaPath: "#/properties/profile/properties/additionalPublicPhones/items/pattern", keyword: "pattern", params: { pattern: "^(?=.*[0-9])[0-9+() .-]+$" }, message: 'must match pattern "^(?=.*[0-9])[0-9+() .-]+$"' }];
+                                                                return false;
+                                                              }
+                                                            }
+                                                          }
+                                                        } else {
+                                                          validate10.errors = [{ instancePath: instancePath + "/profile/additionalPublicPhones/" + i0, schemaPath: "#/properties/profile/properties/additionalPublicPhones/items/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                                          return false;
+                                                        }
+                                                      }
+                                                      var valid2 = _errs31 === errors;
+                                                      if (!valid2) {
+                                                        break;
+                                                      }
+                                                    }
+                                                    if (valid2) {
+                                                      let i1 = data13.length;
+                                                      let j0;
+                                                      if (i1 > 1) {
+                                                        const indices0 = {};
+                                                        for (; i1--; ) {
+                                                          let item0 = data13[i1];
+                                                          if (typeof item0 !== "string") {
+                                                            continue;
+                                                          }
+                                                          if (typeof indices0[item0] == "number") {
+                                                            j0 = indices0[item0];
+                                                            validate10.errors = [{ instancePath: instancePath + "/profile/additionalPublicPhones", schemaPath: "#/properties/profile/properties/additionalPublicPhones/uniqueItems", keyword: "uniqueItems", params: { i: i1, j: j0 }, message: "must NOT have duplicate items (items ## " + j0 + " and " + i1 + " are identical)" }];
+                                                            return false;
+                                                            break;
+                                                          }
+                                                          indices0[item0] = i1;
+                                                        }
+                                                      }
                                                     }
                                                   }
                                                 } else {
-                                                  validate10.errors = [{ instancePath: instancePath + "/profile/publicEmail", schemaPath: "#/properties/profile/properties/publicEmail/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                                  validate10.errors = [{ instancePath: instancePath + "/profile/additionalPublicPhones", schemaPath: "#/properties/profile/properties/additionalPublicPhones/type", keyword: "type", params: { type: "array" }, message: "must be array" }];
                                                   return false;
                                                 }
                                               }
                                               var valid1 = _errs29 === errors;
                                             } else {
                                               var valid1 = true;
+                                            }
+                                            if (valid1) {
+                                              if (data3.publicEmail !== void 0) {
+                                                let data15 = data3.publicEmail;
+                                                const _errs33 = errors;
+                                                if (errors === _errs33) {
+                                                  if (typeof data15 === "string") {
+                                                    if (func2(data15) > 254) {
+                                                      validate10.errors = [{ instancePath: instancePath + "/profile/publicEmail", schemaPath: "#/properties/profile/properties/publicEmail/maxLength", keyword: "maxLength", params: { limit: 254 }, message: "must NOT have more than 254 characters" }];
+                                                      return false;
+                                                    } else {
+                                                      if (!pattern2.test(data15)) {
+                                                        validate10.errors = [{ instancePath: instancePath + "/profile/publicEmail", schemaPath: "#/properties/profile/properties/publicEmail/pattern", keyword: "pattern", params: { pattern: "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$" }, message: 'must match pattern "^(?:$|[^\\s@]+@(?=[^\\s@].*\\.[^\\s@])[^\\s@]+)$"' }];
+                                                        return false;
+                                                      }
+                                                    }
+                                                  } else {
+                                                    validate10.errors = [{ instancePath: instancePath + "/profile/publicEmail", schemaPath: "#/properties/profile/properties/publicEmail/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                                    return false;
+                                                  }
+                                                }
+                                                var valid1 = _errs33 === errors;
+                                              } else {
+                                                var valid1 = true;
+                                              }
                                             }
                                           }
                                         }
@@ -379,17 +452,17 @@ function validate10(data, { instancePath = "", parentData, parentDataProperty, r
                 }
                 if (valid0) {
                   if (data.queuePolicy !== void 0) {
-                    let data14 = data.queuePolicy;
-                    const _errs31 = errors;
-                    if (typeof data14 !== "string") {
+                    let data16 = data.queuePolicy;
+                    const _errs35 = errors;
+                    if (typeof data16 !== "string") {
                       validate10.errors = [{ instancePath: instancePath + "/queuePolicy", schemaPath: "#/properties/queuePolicy/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
                       return false;
                     }
-                    if (!(data14 === "arrival" || data14 === "managed")) {
+                    if (!(data16 === "arrival" || data16 === "managed")) {
                       validate10.errors = [{ instancePath: instancePath + "/queuePolicy", schemaPath: "#/properties/queuePolicy/enum", keyword: "enum", params: { allowedValues: schema11.properties.queuePolicy.enum }, message: "must be equal to one of the allowed values" }];
                       return false;
                     }
-                    var valid0 = _errs31 === errors;
+                    var valid0 = _errs35 === errors;
                   } else {
                     var valid0 = true;
                   }

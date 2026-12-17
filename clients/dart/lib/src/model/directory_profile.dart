@@ -38,6 +38,8 @@ class DirectoryProfile {
 
     required  this.publicPhone,
 
+     this.additionalPublicPhones,
+
     required  this.publicEmail,
   });
 
@@ -149,6 +151,19 @@ class DirectoryProfile {
 
 
 
+      /// Optional additional owner-published clinic numbers. The legacy publicPhone stays the primary number; absent means unchanged on older profile writes.
+  @JsonKey(
+
+    name: r'additionalPublicPhones',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Set<String>? additionalPublicPhones;
+
+
+
   @JsonKey(
 
     name: r'publicEmail',
@@ -174,6 +189,7 @@ class DirectoryProfile {
       other.description == description &&
       other.descriptionAr == descriptionAr &&
       other.publicPhone == publicPhone &&
+      other.additionalPublicPhones == additionalPublicPhones &&
       other.publicEmail == publicEmail;
 
     @override
@@ -187,6 +203,7 @@ class DirectoryProfile {
         description.hashCode +
         descriptionAr.hashCode +
         publicPhone.hashCode +
+        additionalPublicPhones.hashCode +
         publicEmail.hashCode;
 
   factory DirectoryProfile.fromJson(Map<String, dynamic> json) => _$DirectoryProfileFromJson(json);

@@ -21,6 +21,8 @@ abstract class _$AppointmentClinicCWProxy {
 
   AppointmentClinic publicPhone(String publicPhone);
 
+  AppointmentClinic additionalPublicPhones(Set<String>? additionalPublicPhones);
+
   AppointmentClinic publicEmail(String publicEmail);
 
   AppointmentClinic timezone(String timezone);
@@ -41,6 +43,7 @@ abstract class _$AppointmentClinicCWProxy {
     String location,
     String locationAr,
     String publicPhone,
+    Set<String>? additionalPublicPhones,
     String publicEmail,
     String timezone,
   });
@@ -77,6 +80,11 @@ class _$AppointmentClinicCWProxyImpl implements _$AppointmentClinicCWProxy {
       call(publicPhone: publicPhone);
 
   @override
+  AppointmentClinic additionalPublicPhones(
+    Set<String>? additionalPublicPhones,
+  ) => call(additionalPublicPhones: additionalPublicPhones);
+
+  @override
   AppointmentClinic publicEmail(String publicEmail) =>
       call(publicEmail: publicEmail);
 
@@ -100,6 +108,7 @@ class _$AppointmentClinicCWProxyImpl implements _$AppointmentClinicCWProxy {
     Object? location = const $CopyWithPlaceholder(),
     Object? locationAr = const $CopyWithPlaceholder(),
     Object? publicPhone = const $CopyWithPlaceholder(),
+    Object? additionalPublicPhones = const $CopyWithPlaceholder(),
     Object? publicEmail = const $CopyWithPlaceholder(),
     Object? timezone = const $CopyWithPlaceholder(),
   }) {
@@ -134,6 +143,11 @@ class _$AppointmentClinicCWProxyImpl implements _$AppointmentClinicCWProxy {
           ? _value.publicPhone
           // ignore: cast_nullable_to_non_nullable
           : publicPhone as String,
+      additionalPublicPhones:
+          additionalPublicPhones == const $CopyWithPlaceholder()
+          ? _value.additionalPublicPhones
+          // ignore: cast_nullable_to_non_nullable
+          : additionalPublicPhones as Set<String>?,
       publicEmail:
           publicEmail == const $CopyWithPlaceholder() || publicEmail == null
           ? _value.publicEmail
@@ -183,6 +197,10 @@ AppointmentClinic _$AppointmentClinicFromJson(Map<String, dynamic> json) =>
         location: $checkedConvert('location', (v) => v as String),
         locationAr: $checkedConvert('locationAr', (v) => v as String),
         publicPhone: $checkedConvert('publicPhone', (v) => v as String),
+        additionalPublicPhones: $checkedConvert(
+          'additionalPublicPhones',
+          (v) => (v as List<dynamic>?)?.map((e) => e as String).toSet(),
+        ),
         publicEmail: $checkedConvert('publicEmail', (v) => v as String),
         timezone: $checkedConvert('timezone', (v) => v as String),
       );
@@ -198,6 +216,7 @@ Map<String, dynamic> _$AppointmentClinicToJson(AppointmentClinic instance) =>
       'location': instance.location,
       'locationAr': instance.locationAr,
       'publicPhone': instance.publicPhone,
+      'additionalPublicPhones': ?instance.additionalPublicPhones?.toList(),
       'publicEmail': instance.publicEmail,
       'timezone': instance.timezone,
     };

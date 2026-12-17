@@ -78,6 +78,18 @@
           "maxLength": 30,
           "pattern": "^[0-9+() .-]*$"
         },
+        "additionalPublicPhones": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "description": "Optional additional owner-published clinic numbers. The legacy publicPhone stays the primary number; absent means unchanged on older profile writes.",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "pattern": "^(?=.*[0-9])[0-9+() .-]+$"
+          }
+        },
         "publicEmail": {
           "type": "string",
           "maxLength": 254,

@@ -34,6 +34,8 @@ class AppointmentClinic {
 
     required  this.publicPhone,
 
+     this.additionalPublicPhones,
+
     required  this.publicEmail,
 
     required  this.timezone,
@@ -125,6 +127,19 @@ class AppointmentClinic {
 
 
 
+      /// Optional additional owner-published clinic numbers. The legacy publicPhone stays the primary number; absent means unchanged on older profile writes.
+  @JsonKey(
+
+    name: r'additionalPublicPhones',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Set<String>? additionalPublicPhones;
+
+
+
   @JsonKey(
 
     name: r'publicEmail',
@@ -160,6 +175,7 @@ class AppointmentClinic {
       other.location == location &&
       other.locationAr == locationAr &&
       other.publicPhone == publicPhone &&
+      other.additionalPublicPhones == additionalPublicPhones &&
       other.publicEmail == publicEmail &&
       other.timezone == timezone;
 
@@ -172,6 +188,7 @@ class AppointmentClinic {
         location.hashCode +
         locationAr.hashCode +
         publicPhone.hashCode +
+        additionalPublicPhones.hashCode +
         publicEmail.hashCode +
         timezone.hashCode;
 

@@ -15,6 +15,7 @@ Name | Type
 `description` | string
 `descriptionAr` | string
 `publicPhone` | string
+`additionalPublicPhones` | Set&lt;string&gt;
 `publicEmail` | string
 
 ## Example
@@ -33,6 +34,7 @@ const example = {
   "description": null,
   "descriptionAr": null,
   "publicPhone": null,
+  "additionalPublicPhones": null,
   "publicEmail": null,
 } satisfies DirectoryProfile
 
