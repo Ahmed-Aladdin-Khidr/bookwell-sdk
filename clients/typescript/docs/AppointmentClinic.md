@@ -14,6 +14,7 @@ Name | Type
 `location` | string
 `locationAr` | string
 `publicPhone` | string
+`additionalPublicPhones` | Set&lt;string&gt;
 `publicEmail` | string
 `timezone` | string
 
@@ -31,6 +32,7 @@ const example = {
   "location": null,
   "locationAr": null,
   "publicPhone": null,
+  "additionalPublicPhones": null,
   "publicEmail": null,
   "timezone": null,
 } satisfies AppointmentClinic

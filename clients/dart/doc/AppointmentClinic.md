@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **location** | **String** |  |
 **locationAr** | **String** |  |
 **publicPhone** | **String** |  |
+**additionalPublicPhones** | **Set&lt;String&gt;** | Optional additional owner-published clinic numbers. The legacy publicPhone stays the primary number; absent means unchanged on older profile writes. | [optional]
 **publicEmail** | **String** |  |
 **timezone** | **String** |  |
 

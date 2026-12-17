@@ -25,6 +25,8 @@ abstract class _$DirectoryProfileCWProxy {
 
   DirectoryProfile publicPhone(String publicPhone);
 
+  DirectoryProfile additionalPublicPhones(Set<String>? additionalPublicPhones);
+
   DirectoryProfile publicEmail(String publicEmail);
 
   /// Creates a new instance with the provided field values.
@@ -45,6 +47,7 @@ abstract class _$DirectoryProfileCWProxy {
     String description,
     String descriptionAr,
     String publicPhone,
+    Set<String>? additionalPublicPhones,
     String publicEmail,
   });
 }
@@ -89,6 +92,11 @@ class _$DirectoryProfileCWProxyImpl implements _$DirectoryProfileCWProxy {
       call(publicPhone: publicPhone);
 
   @override
+  DirectoryProfile additionalPublicPhones(
+    Set<String>? additionalPublicPhones,
+  ) => call(additionalPublicPhones: additionalPublicPhones);
+
+  @override
   DirectoryProfile publicEmail(String publicEmail) =>
       call(publicEmail: publicEmail);
 
@@ -111,6 +119,7 @@ class _$DirectoryProfileCWProxyImpl implements _$DirectoryProfileCWProxy {
     Object? description = const $CopyWithPlaceholder(),
     Object? descriptionAr = const $CopyWithPlaceholder(),
     Object? publicPhone = const $CopyWithPlaceholder(),
+    Object? additionalPublicPhones = const $CopyWithPlaceholder(),
     Object? publicEmail = const $CopyWithPlaceholder(),
   }) {
     return DirectoryProfile(
@@ -155,6 +164,11 @@ class _$DirectoryProfileCWProxyImpl implements _$DirectoryProfileCWProxy {
           ? _value.publicPhone
           // ignore: cast_nullable_to_non_nullable
           : publicPhone as String,
+      additionalPublicPhones:
+          additionalPublicPhones == const $CopyWithPlaceholder()
+          ? _value.additionalPublicPhones
+          // ignore: cast_nullable_to_non_nullable
+          : additionalPublicPhones as Set<String>?,
       publicEmail:
           publicEmail == const $CopyWithPlaceholder() || publicEmail == null
           ? _value.publicEmail
@@ -202,6 +216,10 @@ DirectoryProfile _$DirectoryProfileFromJson(Map<String, dynamic> json) =>
         description: $checkedConvert('description', (v) => v as String),
         descriptionAr: $checkedConvert('descriptionAr', (v) => v as String),
         publicPhone: $checkedConvert('publicPhone', (v) => v as String),
+        additionalPublicPhones: $checkedConvert(
+          'additionalPublicPhones',
+          (v) => (v as List<dynamic>?)?.map((e) => e as String).toSet(),
+        ),
         publicEmail: $checkedConvert('publicEmail', (v) => v as String),
       );
       return val;
@@ -218,5 +236,6 @@ Map<String, dynamic> _$DirectoryProfileToJson(DirectoryProfile instance) =>
       'description': instance.description,
       'descriptionAr': instance.descriptionAr,
       'publicPhone': instance.publicPhone,
+      'additionalPublicPhones': ?instance.additionalPublicPhones?.toList(),
       'publicEmail': instance.publicEmail,
     };

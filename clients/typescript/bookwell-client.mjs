@@ -1101,6 +1101,7 @@ function AppointmentClinicFromJSONTyped(json, ignoreDiscriminator) {
     "location": json["location"],
     "locationAr": json["locationAr"],
     "publicPhone": json["publicPhone"],
+    "additionalPublicPhones": json["additionalPublicPhones"] == null ? void 0 : new Set(json["additionalPublicPhones"]),
     "publicEmail": json["publicEmail"],
     "timezone": json["timezone"]
   };
@@ -1120,6 +1121,7 @@ function AppointmentClinicToJSONTyped(value, ignoreDiscriminator = false) {
     "location": value["location"],
     "locationAr": value["locationAr"],
     "publicPhone": value["publicPhone"],
+    "additionalPublicPhones": value["additionalPublicPhones"] == null ? void 0 : Array.from(value["additionalPublicPhones"]),
     "publicEmail": value["publicEmail"],
     "timezone": value["timezone"]
   };
@@ -2853,6 +2855,7 @@ function DirectoryProfileFromJSONTyped(json, ignoreDiscriminator) {
     "description": json["description"],
     "descriptionAr": json["descriptionAr"],
     "publicPhone": json["publicPhone"],
+    "additionalPublicPhones": json["additionalPublicPhones"] == null ? void 0 : new Set(json["additionalPublicPhones"]),
     "publicEmail": json["publicEmail"]
   };
 }
@@ -2873,6 +2876,7 @@ function DirectoryProfileToJSONTyped(value, ignoreDiscriminator = false) {
     "description": value["description"],
     "descriptionAr": value["descriptionAr"],
     "publicPhone": value["publicPhone"],
+    "additionalPublicPhones": value["additionalPublicPhones"] == null ? void 0 : Array.from(value["additionalPublicPhones"]),
     "publicEmail": value["publicEmail"]
   };
 }
