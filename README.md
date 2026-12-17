@@ -1,6 +1,13 @@
 # Bookwell API contract and generated clients
 
-Versioned OpenAPI is the shared network contract for the JavaScript API, React and native Flutter clients. Generated TypeScript Fetch and Dart Dio clients are consumed through reviewed Git commits. The contract covers implemented account, clinic, availability, booking, reception, queue, scheduled-video and notification operations.
+Versioned OpenAPI is the shared network contract for the JavaScript API, React and native Flutter clients. Generated TypeScript Fetch and Dart Dio clients are consumed through reviewed Git commits. The contract covers implemented account, clinic, availability, booking, reception, queue, scheduled-video and notification operations, plus typed AI proposals and provider/privacy disclosures. Generated clients do not replace server authorization or execute bookings automatically.
+
+## AI-assisted booking
+Bookwell adds an AI Assistant to the patient booking journey on web and native mobile. Ask for help, review an editable suggestion, then choose Accept or Reject before the normal booking confirmation. Provider/model and privacy details appear before sending. CTAs follow the UI language; required booking name and phone remain outside AI prompts and analytics.
+
+Clinic owners invite their team with expiring, revocable email-bound invitations. Authorized office assistants can find bookings by phone, confirm ahead or at arrival, enter manual appointments/walk-ins and manage the clinic queue. Patients reserve their selected time immediately. Published clinic links and owner-selected contact numbers help campaign visitors reach the right clinic.
+
+**What’s next?** Staff booking for patients through the AI Assistant. That AI workflow is planned for release two; manual staff booking is available in release one.
 
 ## Try Bookwell
 
